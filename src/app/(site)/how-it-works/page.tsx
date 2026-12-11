@@ -45,7 +45,7 @@ export default function HowItWorksPage() {
         <Container size="reading">
           <ol className="space-y-6">
             {steps.map((s, i) => (
-              <li key={s.id} id={s.id} className="scroll-mt-28 rounded-md border border-line bg-surface p-7">
+              <li key={s.id} id={s.id} className="scroll-mt-28 tbg-card p-7">
                 <p className="mb-2 font-display text-sm text-accent">{String(i + 1).padStart(2, "0")}</p>
                 <h2 className="text-[1.75rem] leading-tight">{s.title}</h2>
                 <p className="mt-3 leading-relaxed text-fg/85">{s.text}</p>

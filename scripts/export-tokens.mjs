@@ -51,7 +51,7 @@ export function buildTokens(css, primitivesSrc) {
     (core.color[family] ??= {})[step] = { value: v.toLowerCase(), type: "color" };
   }
   for (const [k, v] of Object.entries(theme)) if (k.startsWith("radius-")) core.borderRadius[k.slice(7)] = { value: v, type: "borderRadius" };
-  core.fontFamilies.display = { value: "Fraunces", type: "fontFamilies" };
+  core.fontFamilies.display = { value: "Geist", type: "fontFamilies" };
   core.fontFamilies.text = { value: "Inter", type: "fontFamilies" };
   core.letterSpacing.eyebrow = { value: theme["text-eyebrow--letter-spacing"], type: "letterSpacing" };
   core.fontSizes.eyebrow = { value: theme["text-eyebrow"], type: "fontSizes" };

@@ -239,7 +239,7 @@ function DeliveryWorkspace({ kind }: { kind: "leads" | "onboarding" | "content" 
             </table>
             {rows.length === 0 && <p className="py-4 text-muted">No matching sample records.</p>}
           </div>
-          <div className="mt-5 border-l-2 border-primary bg-bg p-4">
+          <div className="mt-5 rounded-lg border border-primary/40 bg-bg p-4">
             <p className="mb-2 text-[10px] text-accent">{kind === "content" ? "CONTENT LEAD / PERSON" : "TEAM HANDOFF / PERSON"}</p>
             <p>{kind === "leads" ? "Mira's reply is in. Review the scope before Wednesday's call." : kind === "onboarding" ? "Elm Studio is missing brand files. Everything else is ready for kickoff." : approved ? "Article approved. Added to Tuesday's publishing queue." : "The article draft is ready for Jules to review."}</p>
             {kind === "content" && <button type="button" className="tbg-sys-btn mt-3" disabled={approved} onClick={() => setApproved(true)}><Check aria-hidden />{approved ? "Approved" : "Approve sample draft"}</button>}

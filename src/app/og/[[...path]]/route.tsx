@@ -19,7 +19,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
   const route = allRoutes().find((r) => r.path === pagePath);
   if (!route) return new Response("Not found", { status: 404 });
   const [display, sans, logo] = await Promise.all([
-    font("Fraunces-Light.ttf"),
+    font("Geist-Medium.ttf"),
     font("Inter-Medium.ttf"),
     readFile(path.join(process.cwd(), "public/images/tbg-logo.png")),
   ]);
@@ -30,14 +30,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <img src={`data:image/png;base64,${logo.toString("base64")}`} width={64} height={64} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 30, fontFamily: "Fraunces" }}>Baldo Garza</span>
+            <span style={{ fontSize: 30, fontFamily: "Geist", letterSpacing: -0.5 }}>Baldo Garza</span>
             <span style={{ fontSize: 18, letterSpacing: 4, textTransform: "uppercase", color: "#b8b2a7" }}>Automation &amp; Operations Systems</span>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ display: "flex", width: 64, height: 3, background: "#da4a29" }} />
           <span style={{ fontSize: 22, letterSpacing: 5, textTransform: "uppercase", color: "#e3603f" }}>{route.eyebrow}</span>
-          <span style={{ fontSize: title.length > 60 ? 56 : 66, lineHeight: 1.08, fontFamily: "Fraunces", maxWidth: 1000 }}>{title}</span>
+          <span style={{ fontSize: title.length > 60 ? 56 : 66, lineHeight: 1.04, fontFamily: "Geist", letterSpacing: -2.5, maxWidth: 1000 }}>{title}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#b8b2a7" }}>
           <span>thebaldogarza.com{route.path === "/" ? "" : route.path}</span>
@@ -45,6 +45,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ path?: 
         </div>
       </div>
     ),
-    { width: 1200, height: 630, fonts: [{ name: "Fraunces", data: display, weight: 300 }, { name: "Inter", data: sans, weight: 500 }] },
+    { width: 1200, height: 630, fonts: [{ name: "Geist", data: display, weight: 500 }, { name: "Inter", data: sans, weight: 500 }] },
   );
 }

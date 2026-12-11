@@ -28,7 +28,7 @@ function initialState(): State {
 }
 
 const prompts = ["About you", "What kind of business is it?", "What's your annual revenue?", "How many people are on your team, including contractors?", "Where does work wait on you most?", "About how many hours a week do you personally spend on those?", "What does your team use today?", "What have you already tried?", "If this isn't fixed in the next 90 days, what will you have to do instead?", "Last step"];
-const inputClass = "w-full min-h-14 rounded-sm border border-line bg-transparent px-4 focus:border-primary focus:outline-none";
+const inputClass = "w-full min-h-14 rounded-xl border border-line bg-transparent px-4 focus:border-primary focus:outline-none";
 
 function Questions({ step, answers: a, setAnswers }: { step: number; answers: Answers; setAnswers: (patch: Partial<Answers>) => void }) {
   const choose = (key: keyof typeof OPTIONS, max?: number) => {
@@ -40,7 +40,7 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
           const disabled = Array.isArray(val) && Boolean(max) && val.length >= Number(max) && !selected;
           return (
             <button type="button" key={option} disabled={disabled} aria-pressed={selected}
-              className={cx("flex min-h-14 w-full items-center justify-between gap-3 rounded-sm border px-5 py-4 text-left text-base transition-colors disabled:opacity-40 md:text-lg", selected ? "border-primary bg-primary/10" : "border-line hover:border-fg/50")}
+              className={cx("flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border px-5 py-4 text-left text-base transition-colors disabled:opacity-40 md:text-lg", selected ? "border-primary bg-primary/10" : "border-line hover:border-fg/50")}
               onClick={() => setAnswers({ [key]: Array.isArray(val) ? (selected ? val.filter((v) => v !== option) : [...val, option]) : option } as Partial<Answers>)}>
               {option}{selected && <span aria-hidden>✓</span>}
             </button>
@@ -56,7 +56,7 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
   );
   const written = (key: "happened" | "consequence", label: string, max: number, required: boolean) => (
     <label className="mt-8 block"><span className="mb-3 block">{label}</span>
-      <textarea aria-describedby={`${key}-helper`} required={required} maxLength={max} rows={4} placeholder={key === "consequence" ? "Keep doing it myself and keep skipping vacations" : undefined} value={a[key]} onChange={(e) => setAnswers({ [key]: e.target.value })} className="w-full rounded-sm border border-line bg-transparent p-4 focus:border-primary focus:outline-none" />
+      <textarea aria-describedby={`${key}-helper`} required={required} maxLength={max} rows={4} placeholder={key === "consequence" ? "Keep doing it myself and keep skipping vacations" : undefined} value={a[key]} onChange={(e) => setAnswers({ [key]: e.target.value })} className="w-full rounded-xl border border-line bg-transparent p-4 focus:border-primary focus:outline-none" />
       <span id={`${key}-helper`} className="mt-2 block text-sm text-muted">No patient or client names, please.</span>
       <span className="block text-right text-sm text-muted">{a[key].length}/{max}</span>
     </label>
@@ -74,7 +74,7 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
       {step === 8 && <><p className="mb-5 text-muted">Pick all that apply.</p>{choose("tried")}{written("happened", "What happened?", 300, false)}</>}
       {step === 9 && <><p className="mb-5 text-muted">Pick up to 2.</p>{choose("alternatives", 2)}{written("consequence", "In your own words, what would that look like for you?", 400, true)}
         <fieldset className="mt-8"><legend className="mb-4">How much does fixing this matter right now?</legend>
-          <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">{Array.from({ length: 10 }, (_, i) => i + 1).map((value) => <button key={value} type="button" aria-pressed={a.importance === value} onClick={() => setAnswers({ importance: value })} className={cx("h-12 rounded-sm border", a.importance === value ? "border-primary bg-primary-fill text-on-primary" : "border-line")}>{value}</button>)}</div>
+          <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">{Array.from({ length: 10 }, (_, i) => i + 1).map((value) => <button key={value} type="button" aria-pressed={a.importance === value} onClick={() => setAnswers({ importance: value })} className={cx("h-12 rounded-xl border", a.importance === value ? "border-primary bg-primary-fill text-on-primary" : "border-line")}>{value}</button>)}</div>
           <div className="mt-3 flex justify-between text-sm text-muted"><span>1 Not much</span><span>10 A lot</span></div>
         </fieldset></>}
       {step === 10 && <><p className="mb-4 text-lg">When could you start?</p>{choose("start")}<p className="mb-5 mt-10 text-lg">Most owners come in with one problem and find out it&apos;s connected to three or four others. If we found that here, what would you be ready to invest to fix it properly?</p>{choose("budget")}<p className="mb-5 mt-10 text-lg">Who else needs to say yes?</p>{choose("signoff")}</>}
@@ -169,7 +169,7 @@ export function ApplyFlow() {
       {o && (
         <>
           {o.result && !o.early && (
-            <article className="mb-10 rounded-md border border-line bg-surface p-6 md:p-8">
+            <article className="mb-10 tbg-card p-6 md:p-8">
               <p className="mb-3 text-sm text-muted">Your top leak</p>
               <p className="mb-5 font-display text-3xl md:text-4xl">{o.result.topLeak}</p>
               <p className="text-lg leading-relaxed">{o.result.line}</p>

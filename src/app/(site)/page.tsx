@@ -6,7 +6,9 @@ import { applyHref, site } from "@/content/site";
 import { EntryGrid, FeatureCard } from "@/design-system/components/Cards";
 import { CTABand } from "@/design-system/components/CTACard";
 import { FAQ } from "@/design-system/components/FAQ";
+import { HeroField } from "@/design-system/components/HeroField";
 import { LogoMarquee } from "@/design-system/components/Logos";
+import { RevealHeading } from "@/design-system/components/RevealHeading";
 import { IndustryShowcase } from "@/design-system/components/visuals/IndustryShowcase";
 import { OperatingMaps } from "@/design-system/components/visuals/OperatingMaps";
 import { SystemExamples } from "@/design-system/components/visuals/SystemExamples";
@@ -44,25 +46,24 @@ export default function HomePage() {
     <>
       <JsonLd data={webPageLd("/", p.title, p.description)} />
 
-      <Section tone="dark" spacing="hero" className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_srgb,var(--color-clay-500)_18%,transparent),transparent_65%)]" />
-        <Container className="relative">
-          <div className="max-w-4xl">
-            <Eyebrow>{site.tagline}</Eyebrow>
-            <Heading level={1} size="display">AI-powered systems that multiply what your business can do.</Heading>
-            <Text size="lg" className="mt-6">Give your team more reach, or add the department you haven&apos;t hired yet. We build AI automation and operations systems for growing service businesses with 5 to 30 people, where work still waits on one person.</Text>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <ButtonLink href={applyHref("home-hero")} size="lg">{site.cta.label} <Arrow /></ButtonLink>
-              <ButtonLink href="/work" variant="secondary" size="lg">See the work</ButtonLink>
-            </div>
-            <p className="mt-3 text-sm text-muted">{site.cta.note}</p>
+      <Section tone="dark" spacing="hero" className="relative isolate overflow-hidden">
+        <HeroField />
+        <Container className="relative text-center">
+          <Eyebrow align="center" className="tbg-fade-up [--d:0ms]">{site.tagline}</Eyebrow>
+          <RevealHeading text="AI-powered systems that multiply what your business *can do.*" className="mx-auto max-w-5xl text-[2.75rem] leading-[1.02] md:text-[5.25rem]" />
+          <p className="tbg-fade-up mx-auto mt-7 max-w-2xl text-lg leading-[1.6] text-muted md:text-xl">Give your team more reach, or add the department you haven&apos;t hired yet. We build AI automation and operations systems for growing service businesses with 5 to 30 people, where work still waits on one person.</p>
+          <div className="tbg-fade-up mt-10 flex flex-wrap items-center justify-center gap-3 [--d:850ms]">
+            <ButtonLink href={applyHref("home-hero")} size="lg">{site.cta.label} <Arrow /></ButtonLink>
+            <ButtonLink href="/work" variant="secondary" size="lg">See the work</ButtonLink>
           </div>
+          <p className="tbg-fade-up mt-4 text-sm text-muted [--d:950ms]">{site.cta.note}</p>
+          <div className="h-24 md:h-40" />
         </Container>
       </Section>
 
       <Section tone="dark-alt" spacing="sm" labelledBy="trusted">
         <Container>
-          <h2 id="trusted" className="mb-6 text-center font-sans text-sm uppercase tracking-[0.2em] text-muted">Trusted by teams like these, since 2016</h2>
+          <h2 id="trusted" className="mb-8 text-center font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">Trusted by teams like these, since 2016</h2>
           <LogoMarquee />
         </Container>
       </Section>
@@ -71,7 +72,7 @@ export default function HomePage() {
         <Container>
           <div className="mb-10 max-w-3xl">
             <Eyebrow>What we build</Eyebrow>
-            <Heading level={2} id="services-heading" accent>Operations rebuilt as software your team actually uses.</Heading>
+            <Heading level={2} id="services-heading">Operations rebuilt as software your team *actually uses.*</Heading>
             <Text muted className="mt-5">Each one runs inside the tools your team already uses. AI handles the routine steps, and anything unusual goes to the right person.</Text>
           </div>
           <SystemExamples />
@@ -111,13 +112,13 @@ export default function HomePage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow>How we work</Eyebrow>
-            <Heading level={2} id="process-heading" accent>From the first conversation to ongoing support</Heading>
+            <Heading level={2} id="process-heading">From the first conversation to *ongoing support*</Heading>
           </div>
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
+          <ol className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
             {process.map(([title, text], i) => (
-              <li key={title} className="border-t border-primary/60 pt-5">
-                <p className="mb-3 font-display text-sm text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="text-xl text-accent">{title}</h3>
+              <li key={title} className="tbg-card p-6">
+                <p className="mb-5 inline-flex size-8 items-center justify-center rounded-full border border-primary/50 text-xs font-medium text-accent lg:mb-10">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="text-xl">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
                 {title === "Map" && <p className="mt-3"><a href="#living-map" className="text-sm text-accent hover:underline">See what a map looks like</a></p>}
               </li>
@@ -134,7 +135,7 @@ export default function HomePage() {
         <Container>
           <div className="mb-8 max-w-3xl">
             <Eyebrow>Example maps</Eyebrow>
-            <Heading level={2} id="maps-heading" accent>What your map looks like.</Heading>
+            <Heading level={2} id="maps-heading">What your *map* looks like.</Heading>
             <Text muted className="mt-5">Whatever you need solved gets a map like this. We walk through it together and you approve it before we build anything. Every build is custom, so yours won&apos;t look exactly like these.</Text>
           </div>
           <OperatingMaps />
@@ -144,7 +145,7 @@ export default function HomePage() {
       <Section tone="dark" spacing="lg" labelledBy="tools-heading">
         <Container>
           <Eyebrow>Your stack</Eyebrow>
-          <Heading level={2} id="tools-heading" accent className="mb-4 max-w-3xl">We work in the tools you already use.</Heading>
+          <Heading level={2} id="tools-heading" className="mb-4 max-w-3xl">We work in the tools *you already use.*</Heading>
           <Text muted className="mb-8">No new software you have to buy. Plus anything else through APIs, custom code and webhooks. See how we build in <Link href="/integrations/klaviyo" className="text-accent underline underline-offset-4">Klaviyo</Link>, <Link href="/integrations/n8n" className="text-accent underline underline-offset-4">n8n</Link>, <Link href="/integrations/zapier" className="text-accent underline underline-offset-4">Zapier</Link>, <Link href="/integrations/clickup" className="text-accent underline underline-offset-4">ClickUp</Link> and <Link href="/integrations/hubspot" className="text-accent underline underline-offset-4">HubSpot</Link>.</Text>
           <ToolStack />
           <p className="mt-6"><Link href="/integrations" className="inline-flex items-center gap-2 text-accent hover:underline">All integrations <Arrow /></Link></p>
@@ -155,13 +156,13 @@ export default function HomePage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow>Industries</Eyebrow>
-            <Heading level={2} id="industries-heading" accent>Industries we serve</Heading>
+            <Heading level={2} id="industries-heading">Industries *we serve*</Heading>
           </div>
           <IndustryShowcase applyHref={applyHref("home-industries")} />
           <p className="mx-auto mt-12 max-w-[65ch] text-center text-muted md:text-lg">Every industry calls it something different. The leaks look the same.</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Industry pages">
             {entries("industry").map((e) => (
-              <li key={e.slug}><Link href={entryPath(e)} className="inline-flex min-h-10 items-center rounded-sm border border-line px-3 text-sm text-muted hover:border-accent hover:text-accent">{e.name}</Link></li>
+              <li key={e.slug}><Link href={entryPath(e)} className="inline-flex min-h-10 items-center rounded-full border border-line px-4 text-sm text-muted hover:border-accent hover:text-accent">{e.name}</Link></li>
             ))}
             <li><Link href="/industries" className="inline-flex min-h-10 items-center gap-2 px-3 text-sm text-accent hover:underline">All industries <Arrow /></Link></li>
           </ul>
@@ -172,10 +173,10 @@ export default function HomePage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow>Proof</Eyebrow>
-            <Heading level={2} id="proof-heading" accent>What changes when the work stops waiting on one person.</Heading>
+            <Heading level={2} id="proof-heading">What changes when the work *stops waiting on one person.*</Heading>
           </div>
           <EntryGrid items={cases.slice(0, 3)} />
-          <div className="mt-10 rounded-md border-l-2 border-primary bg-surface p-6">
+          <div className="mt-10 tbg-card border-primary/40 p-6">
             <p className="font-display text-xl">We run TBG on the same systems we sell.</p>
             <p className="mt-2 text-muted">In one week our own system shipped a podcast episode, 6 shorts, an email to 20,900-plus subscribers, 35 prospecting emails and 3 client newsletters.</p>
           </div>
@@ -185,7 +186,7 @@ export default function HomePage() {
 
       <Section tone="dark-alt" spacing="lg" labelledBy="about-heading">
         <Container className="grid gap-10 md:grid-cols-[16rem_1fr] md:items-center">
-          <Image src="/images/baldo-garza.jpg" alt="Baldo Garza, founder of TBG" width={400} height={400} className="w-48 rounded-md md:w-64" />
+          <Image src="/images/baldo-garza.jpg" alt="Baldo Garza, founder of TBG" width={400} height={400} className="w-48 rounded-2xl md:w-64" />
           <div>
             <Eyebrow>About</Eyebrow>
             <Heading level={2} id="about-heading">Baldo Garza</Heading>
@@ -200,7 +201,7 @@ export default function HomePage() {
       <Section tone="tint" spacing="lg" labelledBy="ways-heading">
         <Container>
           <Eyebrow>Two ways to work with us</Eyebrow>
-          <Heading level={2} id="ways-heading" className="mb-10">Both start with a free Leak Review.</Heading>
+          <Heading level={2} id="ways-heading" className="mb-10">Both start with a *free Leak Review.*</Heading>
           <Grid cols={2}>
             <FeatureCard title="Fixed fee project">We build the systems you approve, inside the tools you already use. One fixed fee, scoped after your Leak Review. Everything lives in your accounts and is documented, so it&apos;s yours.</FeatureCard>
             <FeatureCard title="Fractional team">Ongoing monthly support, like a <Link href="/services/fractional-operations" className="text-accent underline underline-offset-4">fractional operations team</Link> without the hire. We keep your systems current and add a new system each month.</FeatureCard>

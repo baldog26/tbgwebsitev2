@@ -26,7 +26,7 @@ export default async function QuietLeadsPage({ searchParams }: { searchParams: P
           <p>Most businesses can&apos;t say how many leads went quiet last month. You can&apos;t fix a number you&apos;ve never looked at.</p>
           <p>This guide gets you that number, and shows you the stage where your leads stop moving. All you need is last month&apos;s leads and Claude or ChatGPT.</p>
         </div>
-        <div className="mt-12 flex flex-col gap-6 rounded-md border border-line bg-surface p-6 sm:flex-row sm:items-start md:p-8">
+        <div className="mt-12 flex flex-col gap-6 tbg-card p-6 sm:flex-row sm:items-start md:p-8">
           <Image src="/images/ops-and-om-logo.png" alt="Ops & Om" width={112} height={63} className="h-14 w-auto shrink-0 self-start" />
           <div className="min-w-0 flex-1">
             <OptinForm list="quiet-leads" src={src} next="/quiet-leads/guide" submitLabel="Get the guide" consent="You'll also get Ops & Om, my weekly newsletter. Unsubscribe anytime." />

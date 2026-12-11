@@ -85,13 +85,13 @@ export function SystemExamples() {
             className="focus-visible:outline-2"
           >
             <div className="mb-7">
-              <h3 id={index === 0 ? "sample-heading" : `system-${example.kind}-heading`} className="mb-3 text-[1.375rem] leading-snug text-accent md:text-[1.625rem]">{example.title}</h3>
+              <h3 id={index === 0 ? "sample-heading" : `system-${example.kind}-heading`} className="mb-3 text-[1.375rem] leading-snug md:text-[1.625rem]">{example.title}</h3>
               <p className="max-w-3xl text-sm leading-relaxed text-muted md:text-base">{example.problem}</p>
             </div>
             {isActive && <DarkFrame><SystemVisuals kind={example.kind} /></DarkFrame>}
             <div className="mt-7 grid items-start gap-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12">
               <div className="min-w-0">
-                <p className="mt-6 border-l-2 border-primary pl-4 text-sm leading-relaxed text-muted">{example.benefit}</p>
+                <p className="mt-6 rounded-xl border border-line bg-surface/60 p-4 text-sm leading-relaxed text-muted">{example.benefit}</p>
                 <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
                   {example.stats.map(([label, value]) => <div key={label}><dt className="mb-2 text-xs text-muted">{label}</dt><dd className="text-base font-medium">{value}</dd></div>)}
                 </dl>

@@ -33,10 +33,10 @@ export function Header({ ctaSrc = "header" }: { ctaSrc?: string }) {
         <div className="flex items-center gap-3">
           <ButtonLink href={applyHref(ctaSrc)} className="hidden sm:inline-flex">{site.cta.label}</ButtonLink>
           <MobileMenu className="group relative lg:hidden">
-            <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-sm border border-line [&::-webkit-details-marker]:hidden" aria-label="Open menu">
+            <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-line [&::-webkit-details-marker]:hidden" aria-label="Open menu">
               <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
             </summary>
-            <nav aria-label="Mobile" className="absolute right-0 top-14 w-72 rounded-md border border-line bg-surface p-4 shadow-card">
+            <nav aria-label="Mobile" className="absolute right-0 top-14 w-72 tbg-card p-4 shadow-card">
               <ul className="flex flex-col">
                 {mainNav.map((item) => (
                   <li key={item.href}><Link href={item.href} className="block py-3 text-base">{item.label}</Link></li>

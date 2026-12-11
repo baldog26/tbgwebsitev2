@@ -63,12 +63,12 @@ export function OperatingMaps() {
               className={cx("tbg-opmap-panel grid items-start gap-6 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.85fr)] lg:gap-8", isActive && "is-active")}
             >
               <DarkFrame>
-                <div className="overflow-hidden rounded-sm border border-line bg-surface">
+                <div className="overflow-hidden tbg-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={map.image} width={1600} height={900} loading={index === 0 ? "eager" : "lazy"} alt={`Example operating map for ${map.industry.toLowerCase()}, sample`} className="block h-auto w-full" />
                 </div>
               </DarkFrame>
-              <aside className="min-w-0 rounded-sm border border-line bg-surface p-6 md:p-8">
+              <aside className="min-w-0 tbg-card p-6 md:p-8">
                 <p className="mb-3 text-xs font-semibold uppercase text-accent">{String(index + 1).padStart(2, "0")} / Example map</p>
                 <h3 className="mb-3 text-2xl leading-snug">{map.industry}</h3>
                 <p className="text-sm leading-relaxed text-muted">{map.summary}</p>

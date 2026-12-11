@@ -23,7 +23,7 @@ function IndustryGraphic({ id, eager }: { id: string; eager?: boolean }) {
   }, [ghost, current]);
 
   return (
-    <div className="tbg-ind-frame overflow-hidden rounded-sm border border-line bg-surface">
+    <div className="tbg-ind-frame overflow-hidden tbg-card">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {ghost && <img src={industryImage(ghost)} alt="" aria-hidden width={1120} height={660} decoding="async" className="tbg-ind-ghost block aspect-[56/33] w-full" />}
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -108,7 +108,7 @@ export function IndustryShowcase({ applyHref }: { applyHref: string }) {
         </div>
         <div role="tabpanel" id="industry-panel" aria-labelledby={`industry-tab-${selected.id}`} tabIndex={0} className="min-w-0 focus-visible:outline-2">
           <DarkFrame><IndustryGraphic id={selected.id} eager /></DarkFrame>
-          <h3 className="mb-5 mt-6 text-[1.5rem] leading-snug text-accent">{selected.name}</h3>
+          <h3 className="mb-5 mt-6 text-[1.5rem] leading-snug">{selected.name}</h3>
           <IndustryContent industry={selected} applyHref={applyHref} />
         </div>
       </div>

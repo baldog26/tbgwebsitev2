@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { applyHref, site } from "@/content/site";
-import { Arrow, ButtonLink, Container, cx, Section } from "../primitives";
+import { Arrow, ButtonLink, Container, cx, Eyebrow, Section } from "../primitives";
 
 /**
  * CTA cards matched to search intent.
@@ -15,8 +15,8 @@ export function CTABand({ src, heading, text }: { src: string; heading?: string;
     <Section tone="accent" spacing="md" labelledBy={`cta-${src}`} className="cta-band">
       <Container className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
-          <p className="mb-3 text-eyebrow font-medium uppercase tracking-[0.22em]">Free {site.cta.offerName}</p>
-          <h2 id={`cta-${src}`} className="text-[1.875rem] leading-[1.15] md:text-[2.5rem]">{heading ?? "See where work waits on your team."}</h2>
+          <Eyebrow>Free {site.cta.offerName}</Eyebrow>
+          <h2 id={`cta-${src}`} className="text-[2rem] leading-[1.06] md:text-[3.25rem]">{heading ?? "See where work waits on your team."}</h2>
           <p className="mt-4 text-lg">{text ?? "We walk through how work really moves through your business, where it stalls, and what to build first. You keep the leak summary and the plan, whether or not we work together."}</p>
         </div>
         <div className="shrink-0">
@@ -53,7 +53,7 @@ export function CTAInline({ variant, src, className }: { variant: "leak-review" 
     },
   }[variant];
   return (
-    <aside className={cx("not-prose my-10 flex flex-col gap-5 rounded-md border border-line bg-surface p-6 md:flex-row md:items-center md:gap-8 md:p-8", className)}>
+    <aside className={cx("not-prose my-10 flex flex-col gap-5 tbg-card p-6 md:flex-row md:items-center md:gap-8 md:p-8", className)}>
       {variant === "desk" && <Image src="/images/off-your-desk-cover.png" alt="Off Your Desk playbook cover" width={96} height={136} className="hidden shrink-0 rounded-sm md:block" />}
       <div className="flex-1">
         <p className="mb-2 text-eyebrow font-medium uppercase tracking-[0.22em] text-accent">{content.kicker}</p>

@@ -13,7 +13,7 @@ export function CopyButton({ text }: { text: string }) {
     }
   }
   return (
-    <button type="button" onClick={copy} className="inline-flex items-center gap-2 rounded-sm border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-fg">
+    <button type="button" onClick={copy} className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-xs text-muted transition-colors hover:border-accent hover:text-fg">
       <span aria-live="polite">{copied ? "Copied" : "Copy prompt"}</span>
     </button>
   );

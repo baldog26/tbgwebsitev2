@@ -44,7 +44,7 @@ export function BlockView({ block }: { block: Block }) {
       return (
         <ol className="!list-none !pl-0 space-y-5">
           {block.items.map((s, i) => (
-            <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-4 rounded-md border border-line bg-surface p-5">
+            <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-4 tbg-card p-5">
               <span aria-hidden className="font-display text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
               <div>
                 <p className="font-display text-xl !text-fg">{s.title}</p>
@@ -58,7 +58,7 @@ export function BlockView({ block }: { block: Block }) {
       return <div className="not-prose py-2"><StatRow items={block.items} /></div>;
     case "callout":
       return (
-        <div className="rounded-md border-l-2 border-primary bg-surface p-5">
+        <div className="tbg-card border-primary/40 p-5">
           {block.title && <p className="font-display text-lg !text-fg">{block.title}</p>}
           <p className={block.title ? "mt-1.5" : ""}><Rich text={block.text} /></p>
         </div>

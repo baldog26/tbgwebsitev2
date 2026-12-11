@@ -1,3 +1,5 @@
 /* /links: the old site's "site-secondary" utility, used only by the Links page. */
 .links-secondary { display: flex; align-items: center; gap: 0.5rem; color: var(--tone-primary); font-size: 0.875rem; line-height: 1.5; text-decoration: none; text-underline-offset: 4px; }
 .links-secondary:hover { text-decoration: underline; }
+.links-page .font-display { font-family: var(--font-fraunces), Georgia, serif; }
+.links-page h1 { letter-spacing: 0; font-weight: 300; }

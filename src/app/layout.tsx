@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Geist, Inter } from "next/font/google";
 import Script from "next/script";
 import { site } from "@/content/site";
 import { JsonLd, organizationLd, personLd, websiteLd } from "@/lib/seo/jsonld";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"], style: ["normal", "italic"] });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -27,7 +27,7 @@ const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-US" className={`${inter.variable} ${fraunces.variable}`}>
+    <html lang="en-US" className={`${inter.variable} ${geist.variable}`}>
       <body>
         {children}
         <JsonLd data={[organizationLd(), personLd(), websiteLd()]} />

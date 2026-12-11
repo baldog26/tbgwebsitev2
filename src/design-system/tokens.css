@@ -1,7 +1,7 @@
 /*
  * TBG design tokens. One source for color, type, space, radius and motion.
  * Brand carried over from the Lovable site: warm near-black, warm off-white,
- * terracotta primary, Fraunces display + Inter text, small radii.
+ * terracotta primary, Geist display + Inter text, pill controls, soft 14px cards.
  *
  * Surfaces are themed with data-tone on a section ("dark" | "dark-alt" | "light" | "tint" | "accent").
  * Components only ever read the semantic variables, so they adapt to any tone.
@@ -28,7 +28,7 @@
 
   /* Type */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --text-eyebrow: 0.75rem;
   --text-eyebrow--letter-spacing: 0.22em;
 
@@ -36,7 +36,8 @@
   --radius-sm: 2px;
   --radius-md: 4px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 20px;
   --shadow-card: 0 1px 0 rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.35);
 
   /* Layout */
@@ -133,14 +134,15 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    font-weight: 300;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: -0.035em;
     text-wrap: balance;
     overflow-wrap: break-word;
   }
-  h1 em, h2 em, h3 em {
-    font-style: italic;
-  }
+  h3, h4 { letter-spacing: -0.02em; }
+  /* Accent words inside a heading: *like this* in Heading children. */
+  .accent-word { color: var(--tone-primary); font-style: normal; }
+  [data-tone="dark"] .accent-word, [data-tone="dark-alt"] .accent-word { color: var(--color-clay-400); }
   a {
     color: inherit;
   }
@@ -168,7 +170,7 @@
   .prose-tbg section > * + * { margin-top: 1.25rem; }
   .prose-tbg > :first-child > section:first-child > h2:first-child,
   .prose-tbg > h2:first-child { margin-top: 0; }
-  .prose-tbg h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.18; margin-top: 3.5rem; color: var(--tone-accent); scroll-margin-top: 6rem; }
+  .prose-tbg h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.12; margin-top: 3.5rem; color: var(--tone-fg); scroll-margin-top: 6rem; }
   .prose-tbg h3 { font-size: 1.375rem; line-height: 1.3; margin-top: 2.25rem; scroll-margin-top: 6rem; }
   .prose-tbg p, .prose-tbg li { color: color-mix(in srgb, var(--tone-fg) 88%, var(--tone-muted)); }
   .prose-tbg ul { list-style: disc; padding-left: 1.25rem; }
@@ -201,3 +203,54 @@
 /* A page that already ends on the full CTA band doesn't repeat the same ask in the footer. */
 body:has(.cta-band) .footer-cta { display: none; }
 body:has(.cta-band) .site-footer { padding-top: 0; }
+
+/* Card surface: hairline border, soft top light, lifts its border on hover. */
+@layer components {
+  .tbg-card {
+    border: 1px solid var(--tone-line);
+    border-radius: var(--radius-xl);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--tone-fg) 4%, transparent), transparent 45%),
+      var(--tone-surface);
+    transition: border-color 200ms ease-out, transform 200ms ease-out;
+  }
+  a.tbg-card:hover, .tbg-card:has(> a:hover) { border-color: color-mix(in srgb, var(--tone-fg) 28%, var(--tone-line)); }
+}
+
+/* Hero: words rise in one by one. Hidden only by the animation's own first frame, so with motion
+   off (or CSS animations unsupported) the heading is simply there. */
+.tbg-reveal-word {
+  display: inline-block;
+  animation: tbg-word-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+@keyframes tbg-word-in {
+  from { opacity: 0; transform: translateY(0.35em); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.tbg-fade-up { animation: tbg-fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 700ms); }
+@keyframes tbg-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.tbg-hero-dot { fill: var(--tone-fg); opacity: 0.35; animation: tbg-twinkle 6s ease-in-out infinite; }
+@keyframes tbg-twinkle { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.7; } }
+.tbg-hero-line {
+  position: absolute; top: 12%; height: 46%; width: 1px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--tone-fg) 22%, transparent), transparent);
+  animation: tbg-line 7s ease-in-out infinite;
+}
+@keyframes tbg-line { 0%, 100% { opacity: 0.25; transform: translateY(-6%); } 50% { opacity: 0.8; transform: translateY(6%); } }
+
+/* Every dark hero: a low clay glow from the top and two faint edge lines. The home hero adds its dot field instead. */
+.tbg-hero { position: relative; isolation: isolate; overflow: hidden; }
+.tbg-hero:not(:has(.tbg-hero-field))::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 34rem; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 55% 60% at 50% 0%, color-mix(in srgb, var(--color-clay-500) 16%, transparent), transparent 70%);
+}
+.tbg-hero:not(:has(.tbg-hero-field))::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: max(1.5rem, calc(50% - 38rem)); right: max(1.5rem, calc(50% - 38rem));
+  z-index: -1; pointer-events: none;
+  border-inline: 1px solid color-mix(in srgb, var(--tone-fg) 6%, transparent);
+  mask-image: linear-gradient(180deg, transparent, black 30%, black 60%, transparent);
+}
+@media (max-width: 767px) { .tbg-hero:not(:has(.tbg-hero-field))::after { display: none; } }
+[data-tone="accent"] .tbg-chip { background: transparent; color: var(--tone-fg); }

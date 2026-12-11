@@ -25,7 +25,7 @@ export default function AboutPage() {
             <Heading level={1} size="display">Baldo Garza</Heading>
             <Text size="lg" className="mt-6">Founder of TBG. Automation &amp; Operations Systems. AI-powered systems that multiply what your business can do. Based in Austin, Texas.</Text>
           </div>
-          <Image src="/images/baldo-garza.jpg" alt="Baldo Garza" width={640} height={640} priority className="w-full max-w-xs rounded-md" />
+          <Image src="/images/baldo-garza.jpg" alt="Baldo Garza" width={640} height={640} priority className="w-full max-w-xs rounded-2xl" />
         </Container>
       </Section>
 

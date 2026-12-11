@@ -4,7 +4,7 @@ import { useCallback, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "../../primitives";
 import { BotCheck } from "./BotCheck";
 
-const fieldClass = "w-full min-h-12 rounded-sm border border-line bg-bg px-4 text-fg placeholder:text-muted focus:border-primary focus:outline-none";
+const fieldClass = "w-full min-h-12 rounded-xl border border-line bg-bg px-4 text-fg placeholder:text-muted focus:border-primary focus:outline-none";
 
 /**
  * Name + email opt-in shared by Desk, Quiet Leads and the newsletter page.

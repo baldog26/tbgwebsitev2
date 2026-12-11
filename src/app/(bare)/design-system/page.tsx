@@ -112,7 +112,7 @@ export default function DesignSystemPage() {
 
       <Section tone="light" spacing="md">
         <Container>
-          <Block title="Type" note="Fraunces for display, Inter for text. Mobile size, then desktop size.">
+          <Block title="Type" note="Geist for display, Inter for text. Mobile size, then desktop size.">
             <div className="space-y-6">
               <Heading level={2} size="display">Display 2.5rem / 4.25rem</Heading>
               <Heading level={2} size="h1">Heading 1 2.25rem / 3.5rem</Heading>

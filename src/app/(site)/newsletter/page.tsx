@@ -56,7 +56,7 @@ export default async function NewsletterPage() {
             <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {posts.map((post) => (
                 <li key={post.id}>
-                  <a href={post.url} rel="noopener" className="group block h-full overflow-hidden rounded-md border border-line bg-surface transition-colors hover:border-accent">
+                  <a href={post.url} rel="noopener" className="group block h-full overflow-hidden tbg-card transition-colors hover:border-accent">
                     {post.image && <img src={post.image} alt="" loading="lazy" className="aspect-video w-full object-cover" />}
                     <div className="p-6">
                       {post.publishedAt && <p className="mb-2 text-sm text-muted">{fmt(post.publishedAt)}</p>}

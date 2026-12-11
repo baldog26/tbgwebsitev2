@@ -47,7 +47,7 @@ export default function FaqPage() {
           <Heading level={1}>{p.h1}</Heading>
           <Text size="lg" className="mt-6">About the free Leak Review, how projects are scoped, tools, data and working together. Service-specific questions are answered on each <Link href="/services" className="text-accent underline underline-offset-4">service page</Link>.</Text>
           <nav aria-label="FAQ topics" className="mt-8 flex flex-wrap gap-3 text-sm">
-            {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="rounded-sm border border-line px-3 py-1.5 hover:border-accent">{g.heading}</a>)}
+            {groups.map((g) => <a key={g.id} href={`#${g.id}`} className="rounded-full border border-line px-4 py-1.5 hover:border-accent">{g.heading}</a>)}
           </nav>
         </Container>
       </Section>
