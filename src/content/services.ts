@@ -340,7 +340,7 @@ export const services: EntryInput[] = [
     stats: [
       { value: "80%", label: "of routine inquiries handled by an AI chatbot and email flows" },
       { value: "30%", label: "lower support costs at the same company" },
-      { value: "~14", label: "AI agents running TBG's own back office" },
+      { value: "~20", label: "AI agents running TBG's own back office" },
     ],
     sections: [
       {
@@ -393,7 +393,7 @@ export const services: EntryInput[] = [
               { title: "Log everything.", text: "Every action is recorded in your accounts, so you can see what it did and why." },
             ],
           },
-          { type: "p", text: "We run our own agency this way. Our back office runs on about 14 AI agents, organized on the same org chart we use for people, each with one job and one owner." },
+          { type: "p", text: "We run our own agency this way. Our back office runs on about 20 AI agents, organized on the same org chart we use for people, each with one job and one owner." },
         ],
       },
       {

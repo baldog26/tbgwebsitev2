@@ -14,9 +14,9 @@ All new page copy is a **DRAFT**. It was written from the live site, the tbg-bra
 
 ## Facts to confirm
 
-1. **Austin and on-site implementation** (your answer on Dec 10): the site says you're based in Austin, work mostly remotely across the US, and travel for 2 to 3 days on site. Is a public "Austin, TX" (no street address) OK?
-2. **Spanish:** the FAQ and Austin page say Spanish-speaking owners and teams are welcome, since you speak Spanish fluently. Do you want to offer Spanish training?
-3. **"About 14 AI agents run TBG's back office"** comes from Ops & Om #27 ("about 14 Grok bots"). Still accurate?
+1. **Austin and on-site implementation:** confirmed by Baldo (Dec 11). Austin, TX is public; no street address.
+2. **Spanish:** confirmed by Baldo (Dec 11).
+3. **AI agents:** updated to "about 20" (Baldo, Dec 11).
 4. **Leak Review length:** the live homepage says "free 60-minute" call. The new copy says "about an hour on Zoom or in person in Austin."
 5. **Tools:** Pipedrive is named on the CRM page (its logo is in the Lovable asset library). The industry pages leave out Jane App, Buildertrend, Housecall Pro, Kajabi and Teachable because they weren't in the approved tool list. Add any you actually build in.
 6. **HubSpot and home services/agencies** have no dedicated case study. Those pages say so and point to the closest proof.
