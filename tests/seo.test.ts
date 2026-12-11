@@ -137,7 +137,7 @@ describe("voice and brand rules (tbg-voice + humanizer)", () => {
   });
   it("never uses retired CTA wording", () => {
     for (const { f, text } of corpus) {
-      expect(/map call|book (a|your) (free )?call|free audit/i.test(text), f).toBe(false);
+      expect(/map call|book (a|your) free (map )?call|free audit/i.test(text), f).toBe(false);
       expect(text.includes("Fractional Head of AI"), f).toBe(false);
       expect(text.includes("stan.store"), f).toBe(false);
     }

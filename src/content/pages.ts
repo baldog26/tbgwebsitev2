@@ -75,7 +75,7 @@ export const staticPages = {
     path: "/industries",
     name: "Industries",
     title: "Industries We Build Automation Systems For",
-    description: "Automation and AI systems for health and wellness practices, construction, home services, marketing agencies and training businesses. Same leaks, different names.",
+    description: "Automation and AI systems for health and wellness practices, construction, home services, agencies and training businesses. Same leaks, different names.",
     h1: "Every industry calls it something different. The leaks look the same.",
     index: true,
     updated,
