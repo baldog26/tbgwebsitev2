@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 export function GET() {
   const section = (title: string, kind: Kind) =>
     `## ${title}\n\n${entries(kind).map((e) => `- [${e.name}](${absoluteUrl(entryPath(e))}): ${e.summary}`).join("\n")}`;
-  const body = `# ${site.legalName} (${site.brand})
+  const body = `# ${site.legalName}
 
 > ${site.tagline}. ${site.description}
 

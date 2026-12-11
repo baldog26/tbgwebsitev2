@@ -832,7 +832,7 @@ export const industries: EntryInput[] = [
   {
     kind: "industry",
     slug: "training-education",
-    title: "Automation for Coaches and Training Businesses",
+    title: "Coach and Training Business Automation",
     description:
       "Automation for coaches and expert-led training businesses: launches, member onboarding, cohorts and content that run without you. Apply for a Leak Review.",
     h1: "Coaching and training business automation that runs launches without you",

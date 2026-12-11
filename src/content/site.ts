@@ -3,8 +3,8 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://thebaldogarza.com").replace(/\/$/, ""),
   name: "TBG",
   legalName: "The Baldo Garza",
-  brand: "Baldo Garza",
-  titleSuffix: " | Baldo Garza",
+  brand: "The Baldo Garza",
+  titleSuffix: " | The Baldo Garza",
   tagline: "Automation & Operations Systems",
   description:
     "AI-powered systems that multiply what your business can do. Operations, automation and AI agents for growing service businesses, built inside the tools your team already uses.",

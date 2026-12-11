@@ -21,7 +21,7 @@ export const staticPages = {
   home: {
     path: "/",
     name: "Home",
-    title: "AI Automation & Operations Systems | Baldo Garza",
+    title: "AI Automation & Operations Systems | The Baldo Garza",
     absoluteTitle: true,
     description: "AI automation and operations systems for growing service businesses. Lead follow-up, onboarding, reporting and HR built in your tools. Apply for a Leak Review.",
     h1: "AI-powered systems that multiply what your business can do.",
@@ -94,7 +94,7 @@ export const staticPages = {
   work: {
     path: "/work",
     name: "Work",
-    title: "Case Studies: Systems for Founder-Led Companies",
+    title: "Case Studies: Systems for Founder-Led Teams",
     description: "Case studies of operations, automation and AI systems that took founder-led companies from founder-dependent to system-run, with the numbers behind each.",
     h1: "Systems that outlive the founder",
     index: true,

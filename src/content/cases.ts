@@ -774,7 +774,7 @@ export const cases: EntryInput[] = [
   {
     kind: "case",
     slug: "solo-newsletter-rhythm",
-    title: "Newsletter Case Study: Solo Founder on Beehiiv",
+    title: "Beehiiv Newsletter Case Study: Solo Founder",
     description:
       "Newsletter case study: a solo founder sends a weekly Beehiiv newsletter every Tuesday, even when input is late. 4,450 subscribers and a 55% open rate.",
     h1: "A weekly newsletter that ships every Tuesday, even when input is late",
