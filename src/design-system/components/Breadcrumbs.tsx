@@ -12,7 +12,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             const last = i === trail.length - 1;
             return (
               <li key={c.path} className="flex items-center gap-2">
-                {last ? <span aria-current="page" className="text-fg/90">{c.name}</span> : <Link href={c.path} className="hover:text-fg">{c.name}</Link>}
+                {last ? <span aria-current="page" className="text-fg/90">{c.name}</span> : <Link href={c.path} className="inline-flex min-h-8 items-center hover:text-fg">{c.name}</Link>}
                 {!last && <span aria-hidden className="text-line">/</span>}
               </li>
             );

@@ -55,7 +55,7 @@ type ButtonVariant = "primary" | "secondary" | "ghost";
 const buttonClass = (variant: ButtonVariant, size: "md" | "lg") => cx(
   "inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-colors duration-150 focus-visible:outline-2",
   size === "lg" ? "min-h-14 px-7 text-base" : "min-h-11 px-5 text-sm",
-  variant === "primary" && "bg-primary text-on-primary hover:brightness-110",
+  variant === "primary" && "bg-primary-fill text-on-primary hover:brightness-90",
   variant === "secondary" && "border border-fg/40 text-fg hover:border-fg",
   variant === "ghost" && "text-accent underline-offset-4 hover:underline px-0 min-h-0",
 );

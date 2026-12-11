@@ -21,6 +21,8 @@
   --color-sand-300: #d6cfc3;
   --color-clay-400: #e3603f;
   --color-clay-500: #da4a29;
+  /* Button fill: cream text on clay-500 is 3.9:1; on clay-600 it is 4.7:1 (WCAG AA). */
+  --color-clay-600: #c64122;
   --color-clay-700: #9e3216;
   --color-moss-500: #2fb82f;
 
@@ -58,6 +60,7 @@
   --color-accent: var(--tone-accent);
   --color-primary: var(--tone-primary);
   --color-on-primary: var(--tone-on-primary);
+  --color-primary-fill: var(--tone-primary-fill);
 }
 
 /* Tones */
@@ -69,6 +72,7 @@
   --tone-muted: #b8b2a7;
   --tone-line: var(--color-ink-700);
   --tone-primary: var(--color-clay-500);
+  --tone-primary-fill: var(--color-clay-600);
   --tone-on-primary: var(--color-sand-50);
   --tone-accent: color-mix(in srgb, var(--color-clay-500) 75%, var(--color-sand-200));
 }
@@ -83,6 +87,7 @@
   --tone-muted: #4f4a42;
   --tone-line: var(--color-sand-300);
   --tone-primary: var(--color-clay-700);
+  --tone-primary-fill: var(--color-clay-700);
   --tone-on-primary: var(--color-sand-50);
   --tone-accent: var(--color-clay-700);
 }
@@ -93,6 +98,7 @@
   --tone-muted: #4a3a30;
   --tone-line: #dcc0ac;
   --tone-primary: var(--color-clay-700);
+  --tone-primary-fill: var(--color-clay-700);
   --tone-on-primary: var(--color-sand-50);
   --tone-accent: var(--color-clay-700);
 }
@@ -104,6 +110,7 @@
   --tone-muted: #0d0d0d;
   --tone-line: #1a1a1a;
   --tone-primary: var(--color-ink-900);
+  --tone-primary-fill: var(--color-ink-900);
   --tone-on-primary: var(--color-sand-50);
   --tone-accent: #0d0d0d;
 }
@@ -190,3 +197,7 @@
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+/* A page that already ends on the full CTA band doesn't repeat the same ask in the footer. */
+body:has(.cta-band) .footer-cta { display: none; }
+body:has(.cta-band) .site-footer { padding-top: 0; }

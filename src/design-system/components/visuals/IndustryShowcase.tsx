@@ -43,13 +43,13 @@ function IndustryContent({ industry, applyHref }: { industry: Industry; applyHre
       <div className="space-y-4">
         {industry.sentences.map((s) => <p key={s} className="max-w-[65ch] leading-[1.65] text-muted md:text-lg">{s}</p>)}
       </div>
-      <p className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+      <p className="mt-7 flex flex-wrap gap-x-6 gap-y-1 text-sm">
         {industry.slug && (
-          <Link href={`/industries/${industry.slug}`} className="inline-flex items-center gap-2 text-accent hover:underline underline-offset-4">
+          <Link href={`/industries/${industry.slug}`} className="inline-flex min-h-10 items-center gap-2 text-accent hover:underline underline-offset-4">
             How we work with {industry.name.toLowerCase()} <ArrowRight aria-hidden className="size-4" />
           </Link>
         )}
-        <Link href={applyHref} className="inline-flex items-center gap-2 text-accent hover:underline underline-offset-4">
+        <Link href={applyHref} className="inline-flex min-h-10 items-center gap-2 text-accent hover:underline underline-offset-4">
           Find the leaks in yours <ArrowRight aria-hidden className="size-4" />
         </Link>
       </p>

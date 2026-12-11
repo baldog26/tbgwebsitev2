@@ -95,7 +95,7 @@ export function SystemExamples() {
                 <dl className="mt-6 grid grid-cols-3 gap-4 border-t border-line pt-5">
                   {example.stats.map(([label, value]) => <div key={label}><dt className="mb-2 text-xs text-muted">{label}</dt><dd className="text-base font-medium">{value}</dd></div>)}
                 </dl>
-                <p className="mt-6"><Link href={example.service.href} className="inline-flex items-center gap-2 text-sm text-accent underline-offset-4 hover:underline">{example.service.label} <ArrowRight aria-hidden className="size-4" /></Link></p>
+                <p className="mt-6"><Link href={example.service.href} className="inline-flex min-h-10 items-center gap-2 text-sm text-accent underline-offset-4 hover:underline">{example.service.label} <ArrowRight aria-hidden className="size-4" /></Link></p>
               </div>
               <div className="min-w-0">
                 <p className="mb-3 text-sm font-medium">Here&apos;s what happens</p>

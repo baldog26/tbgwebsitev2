@@ -24,9 +24,9 @@ export function Footer() {
     },
   ];
   return (
-    <footer data-tone="dark-alt" className="border-t border-line pb-10 pt-16 md:pt-20">
+    <footer data-tone="dark-alt" className="site-footer border-t border-line pb-10 pt-16 md:pt-20">
       <Container>
-        <div className="flex flex-col gap-8 border-b border-line pb-12 md:flex-row md:items-end md:justify-between">
+        <div className="footer-cta flex flex-col gap-8 border-b border-line pb-12 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
             <p className="font-display text-2xl leading-snug md:text-3xl">See where work waits on your team.</p>
             <p className="mt-3 text-muted">Start with a free {site.cta.offerName}. {site.cta.note}</p>

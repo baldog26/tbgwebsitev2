@@ -112,7 +112,7 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
             <Container>
               <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                 <Heading level={2} size="h3" id={`related-${key}`}>{relatedTitles[key]}</Heading>
-                <Link href={kindHub[relatedKind[key]].path} className="text-sm text-accent hover:underline">View all {relatedTitles[key].toLowerCase().replace(/^related /, "")}</Link>
+                <Link href={kindHub[relatedKind[key]].path} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all {relatedTitles[key].toLowerCase().replace(/^related /, "")}</Link>
               </div>
               <EntryGrid items={items} />
             </Container>

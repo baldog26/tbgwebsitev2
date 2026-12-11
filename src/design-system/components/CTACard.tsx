@@ -12,7 +12,7 @@ import { Arrow, ButtonLink, Container, cx, Section } from "../primitives";
  */
 export function CTABand({ src, heading, text }: { src: string; heading?: string; text?: string }) {
   return (
-    <Section tone="accent" spacing="md" labelledBy={`cta-${src}`}>
+    <Section tone="accent" spacing="md" labelledBy={`cta-${src}`} className="cta-band">
       <Container className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <p className="mb-3 text-eyebrow font-medium uppercase tracking-[0.22em]">Free {site.cta.offerName}</p>
