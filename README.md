@@ -33,6 +33,13 @@ npm run build
 
 The route, canonical, breadcrumbs, schema, OG image, sitemap entry, llms.txt line and hub card all come from that one entry.
 
+## Design system and Figma
+
+- Tokens live in `src/design-system/tokens.css`. `npm run tokens` writes `design/tokens.json` for Figma (Tokens Studio).
+- `/design-system` shows every token and component in every tone (noindex). Import it with html.to.design.
+- `/desk`, `/desk/thanks` and `/links` are verbatim ports of the original landing pages, with no site header or footer. Keep them as is.
+- Steps: `design/README.md`.
+
 ## SEO built in
 
 - Unique title, description, canonical, Open Graph and Twitter tags per page (`src/lib/seo/metadata.ts`).
