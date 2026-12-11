@@ -19,9 +19,8 @@ export function Header({ ctaSrc = "header" }: { ctaSrc?: string }) {
     <header data-tone="dark" className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-bg/90 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-primary-fill focus:px-4 focus:py-2 focus:text-on-primary">Skip to content</a>
       <Container className="flex h-16 items-center justify-between gap-6 md:h-20">
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${site.brand}, home`}>
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="TBG, home">
           <Image src="/images/tbg-logo.png" alt="" width={40} height={40} priority className="h-9 w-9 md:h-10 md:w-10" />
-          <span className="hidden font-display text-lg leading-none sm:block">Baldo Garza</span>
         </Link>
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-sm">
