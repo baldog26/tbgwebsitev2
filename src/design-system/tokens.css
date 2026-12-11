@@ -41,7 +41,15 @@
   --container-site: 72rem;
   --container-reading: 44rem;
 
-  /* Semantic colors, mapped to the tone variables below */
+  --color-success: var(--color-moss-500);
+}
+
+/*
+ * Semantic colors. "inline" makes utilities emit var(--tone-*) directly, so each
+ * section's data-tone wins. Without it the values resolve once at :root and every
+ * section gets the dark palette.
+ */
+@theme inline {
   --color-bg: var(--tone-bg);
   --color-surface: var(--tone-surface);
   --color-fg: var(--tone-fg);
@@ -50,7 +58,6 @@
   --color-accent: var(--tone-accent);
   --color-primary: var(--tone-primary);
   --color-on-primary: var(--tone-on-primary);
-  --color-success: var(--color-moss-500);
 }
 
 /* Tones */

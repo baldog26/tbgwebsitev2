@@ -599,4 +599,90 @@ export const services: EntryInput[] = [
       guides: ["automate-employee-onboarding", "founder-dependent-business"],
     },
   },
+  {
+    kind: "service",
+    slug: "email-marketing",
+    name: "Email marketing",
+    eyebrow: "Email marketing agency",
+    title: "Email Marketing Agency and Automation",
+    description: "Email marketing agency for brands and service businesses: Klaviyo and Beehiiv flows, segments and weekly campaigns that get opened. Apply for a Leak Review.",
+    h1: "Email marketing that people open, read and buy from",
+    intro: "We build email programs that run every week without you writing every send: welcome and post-purchase flows, segments, newsletters and campaigns in your voice, in Klaviyo, Beehiiv or the platform you already use.",
+    summary: "Flows, segments, newsletters and weekly campaigns in Klaviyo or Beehiiv, written in your voice and sent on a schedule that holds.",
+    keywords: { primary: "email marketing agency", secondary: ["email marketing automation", "email marketing services", "klaviyo expert", "klaviyo flows", "shopify email marketing agency", "newsletter agency"] },
+    intent: "commercial",
+    updated,
+    stats: [
+      { value: "$20K+/mo", label: "email sales for a supplement brand, no ad spend" },
+      { value: "55%", label: "open rate on that brand's list of 55K" },
+      { value: "50%+", label: "open rates across the brands we write for" },
+    ],
+    sections: [
+      {
+        id: "why-email-stalls",
+        heading: "Why most email programs stall",
+        blocks: [
+          { type: "p", text: "The welcome email went out once, two years ago, and nobody has touched it since. Campaigns go out when someone finds time, which means every few weeks, which means the list goes cold. The newsletter waits on the founder's draft." },
+          { type: "p", text: "Email still sells. A bootstrapped supplement brand we built for makes $20K+ a month from email with no ad spend. The difference is that its program runs on a rhythm and a set of flows, so it never waits on one person's free afternoon." },
+        ],
+      },
+      {
+        id: "what-we-build",
+        heading: "What we build",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              { lead: "Flows that run on their own.", text: "Welcome, abandoned cart, post-purchase, back-in-stock, win-back and lead nurture, built once and tuned over time." },
+              { lead: "Segments that mean something.", text: "By product interest, purchase history and behavior, so a customer who bought twice doesn't get the first-timer email." },
+              { lead: "Weekly campaigns in your voice.", text: "Story-driven sends drafted from your recordings, notes or past emails, reviewed by a person and scheduled ahead." },
+              { lead: "Newsletters with a fixed rhythm.", text: "Input lands, the issue gets built and it ships on the same day every week, even when the input is late." },
+              { lead: "Capture and signup funnels.", text: "Forms, lead magnets and landing pages that feed the right segment from day one." },
+              { lead: "Reporting you can read in a minute.", text: "Revenue per send, opens, clicks and list growth in one weekly snapshot." },
+            ],
+          },
+          { type: "p", text: "Where a reply needs judgment, like a support question, we add an AI assistant that drafts the answer and hands off to a person. See [AI automation services](/services/ai-automation)." },
+        ],
+      },
+      {
+        id: "platforms",
+        heading: "Klaviyo, Beehiiv and the platform you already have",
+        blocks: [
+          { type: "p", text: "For e-commerce and product brands we build in [Klaviyo](/integrations/klaviyo), connected to Shopify. For newsletters and creator-led businesses we build in Beehiiv. We also work in HighLevel, HubSpot, Mailchimp and Kajabi when that's where your list lives." },
+          { type: "p", text: "Everything stays in your account: your flows, your templates, your segments. If we stopped tomorrow, the program keeps sending." },
+        ],
+      },
+      {
+        id: "proof",
+        heading: "Results from programs we built",
+        blocks: [
+          { type: "stats", items: [{ value: "$20K+/mo", label: "in email sales, no ad spend" }, { value: "55K", label: "subscribers" }, { value: "1.75%", label: "click-through rate" }, { value: "15+", label: "behavioral segments" }] },
+          { type: "p", text: "That supplement brand runs on Shopify, Klaviyo and Zapier, with QA plus label and claims review on every send. [Read the email marketing case study](/work/supplement-email-program)." },
+          { type: "p", text: "A solo founder's Beehiiv newsletter ships every Tuesday and averages a 55% open rate across 4,450 subscribers. [See how the newsletter rhythm works](/work/solo-newsletter-rhythm). And our own system sends to 20,900-plus Ops & Om subscribers every week." },
+        ],
+      },
+      {
+        id: "health-and-claims",
+        heading: "Built for regulated categories",
+        blocks: [
+          { type: "p", text: "Supplement, wellness and clinic brands need more than good copy. Every piece we write gets a claims check: structure/function wording, the FDA disclaimer where it applies, and the ad platform's rules. We use \"supports\" language and leave treatment promises out." },
+        ],
+      },
+      processSection("how-it-runs", false),
+    ],
+    faqs: [
+      { q: "What does an email marketing agency do?", a: "It plans, builds and runs your email program: the automated flows, segments, campaigns and newsletters, plus the reporting. We build ours inside your own Klaviyo or Beehiiv account so you keep everything." },
+      { q: "Do you work in Klaviyo?", a: "Yes, Klaviyo is our main platform for product and e-commerce brands, connected to Shopify. We build flows, segments, campaigns and sign-up forms, and fix existing accounts." },
+      { q: "Which email flows should I set up first?", a: "Start with welcome, abandoned cart and post-purchase for a store, or welcome and a lead nurture sequence for a service business. Those catch the moments when people are paying the most attention." },
+      { q: "Can you write the emails in my voice?", a: "Yes. We draft from your past emails, recordings and notes, keep a person reviewing every send, and adjust until it sounds like you." },
+      { q: "How much does email marketing cost?", a: "We don't publish prices. Scope comes from the free Leak Review, as a fixed fee build or ongoing monthly support that keeps campaigns going out every week." },
+    ],
+    related: {
+      services: ["crm-lead-follow-up-automation", "ai-automation", "business-process-automation"],
+      industries: ["health-wellness-practices", "training-education"],
+      integrations: ["klaviyo", "zapier"],
+      cases: ["supplement-email-program", "solo-newsletter-rhythm", "health-creator-content-engine"],
+      guides: ["lead-follow-up-automation"],
+    },
+  },
 ];

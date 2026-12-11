@@ -16,9 +16,9 @@ describe("page inventory", () => {
     expect(indexable.length).toBeGreaterThanOrEqual(41);
   });
   it("has the planned entries per template", () => {
-    expect(entries("service")).toHaveLength(6);
+    expect(entries("service")).toHaveLength(7);
     expect(entries("industry")).toHaveLength(5);
-    expect(entries("integration")).toHaveLength(4);
+    expect(entries("integration")).toHaveLength(5);
     expect(entries("case")).toHaveLength(5);
     expect(entries("guide")).toHaveLength(5);
     expect(entries("location")).toHaveLength(1);

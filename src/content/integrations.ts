@@ -416,7 +416,7 @@ export const integrations: EntryInput[] = [
       services: ["business-process-automation", "crm-lead-follow-up-automation", "ai-automation"],
       cases: ["supplement-email-program"],
       industries: ["home-services", "training-education"],
-      integrations: ["n8n", "hubspot"],
+      integrations: ["klaviyo", "n8n", "hubspot"],
       guides: ["lead-follow-up-automation"],
     },
   },
@@ -832,6 +832,93 @@ export const integrations: EntryInput[] = [
       cases: ["supplement-email-program"],
       industries: ["marketing-agencies", "home-services"],
       integrations: ["clickup", "zapier"],
+      guides: ["lead-follow-up-automation"],
+    },
+  },
+  {
+    kind: "integration",
+    slug: "klaviyo",
+    name: "Klaviyo",
+    logo: "/images/tools/klaviyo.svg",
+    eyebrow: "Klaviyo expert",
+    title: "Klaviyo Expert for Flows and Campaigns",
+    description: "Klaviyo expert for Shopify brands: welcome, cart and post-purchase flows, 15+ segments and weekly campaigns in your account. Apply for a Leak Review.",
+    h1: "Klaviyo flows, segments and campaigns that keep selling",
+    intro: "We set up and fix Klaviyo accounts for product brands: the flows that sell while you sleep, segments that send the right email to the right buyer, and weekly campaigns that go out on time.",
+    summary: "Flows, segments and weekly campaigns in Klaviyo, connected to Shopify and documented in your account.",
+    keywords: { primary: "klaviyo expert", secondary: ["klaviyo flows", "klaviyo agency", "klaviyo consultant", "shopify email marketing agency"] },
+    intent: "commercial",
+    updated: "2026-12-11",
+    stats: [
+      { value: "$20K+/mo", label: "email sales from a Klaviyo program, no ad spend" },
+      { value: "15+", label: "segments by interest, purchase and behavior" },
+      { value: "55%", label: "open rate on a 55K list" },
+    ],
+    sections: [
+      {
+        id: "where-klaviyo-stalls",
+        heading: "Where Klaviyo accounts get stuck",
+        blocks: [
+          { type: "p", text: "Most Klaviyo accounts we open have the default flows switched on and nothing else. The welcome series is one email. Abandoned cart sends the same message to a first-time visitor and a five-time buyer. Campaigns go out when someone remembers." },
+          { type: "p", text: "Klaviyo can do far more than that, but only if someone builds it and keeps it tuned." },
+        ],
+      },
+      {
+        id: "flows-we-build",
+        heading: "Klaviyo flows we build",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              { lead: "Welcome series.", text: "A short run that tells your story, answers the first questions and makes the first offer." },
+              { lead: "Abandoned cart and browse.", text: "Split by whether the person has bought before, so regulars aren't treated like strangers." },
+              { lead: "Post-purchase.", text: "How to use the product, when to reorder, and a review ask at the right time." },
+              { lead: "Back in stock.", text: "Turns waitlists into orders the day inventory comes back." },
+              { lead: "Win-back and sunset.", text: "Brings lapsed buyers back, then quietly removes people who never open, which protects deliverability." },
+            ],
+          },
+        ],
+      },
+      {
+        id: "segments-and-campaigns",
+        heading: "Segments and weekly campaigns",
+        blocks: [
+          { type: "p", text: "We build segments by product interest, purchase history and behavior, then run weekly story-driven campaigns to them. One supplement brand runs 15+ segments this way and makes $20K+ a month from email with no ad spend. [Read the case study](/work/supplement-email-program)." },
+          { type: "p", text: "Every send in a regulated category gets a claims check: structure/function wording, the FDA disclaimer where it applies, and the ad platform's rules." },
+        ],
+      },
+      {
+        id: "connected-stack",
+        heading: "Connected to Shopify and the rest of your stack",
+        blocks: [
+          { type: "p", text: "Klaviyo works best with clean data. We connect it to Shopify, your forms and reviews, and use [Zapier](/integrations/zapier) or [n8n](/integrations/n8n) when a tool has no native integration. An AI support assistant can sit alongside it to answer routine customer questions." },
+          { type: "p", text: "For the full program, including newsletters and copy, see our [email marketing agency](/services/email-marketing) page." },
+        ],
+      },
+      {
+        id: "how-we-work",
+        heading: "How we work in your Klaviyo account",
+        blocks: [
+          { type: "steps", items: [
+            { title: "Look at what's running.", text: "We review your flows, segments, forms and recent campaigns during the Leak Review and map what's missing." },
+            { title: "Build in your account.", text: "Flows, segments, templates and forms go into your Klaviyo, documented so your team can follow them." },
+            { title: "Keep it going.", text: "Optional monthly support writes and schedules campaigns and tunes flows as your products change." },
+          ] },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Can you fix an existing Klaviyo account?", a: "Yes. Most work starts with an account that has a few default flows on. We review what's there, keep what works, and rebuild the rest with proper segments." },
+      { q: "Which Klaviyo flows matter most?", a: "For most stores: welcome, abandoned cart, browse abandonment, post-purchase and win-back. Those catch buyers at the moments they're most likely to act." },
+      { q: "Do you write the campaigns too?", a: "Yes. We write weekly campaigns in your brand voice, with a person reviewing every send and a claims check for supplement and wellness brands." },
+      { q: "Do you only work with Shopify stores?", a: "Shopify is the most common, but Klaviyo connects to other platforms too. We check what your store supports during the Leak Review." },
+      { q: "Do you work in Beehiiv or Mailchimp instead?", a: "Yes. We use Beehiiv for newsletters and work in Mailchimp, HighLevel or HubSpot when that's where your list lives." },
+    ],
+    related: {
+      services: ["email-marketing", "crm-lead-follow-up-automation", "ai-automation"],
+      industries: ["health-wellness-practices", "training-education"],
+      integrations: ["zapier", "hubspot"],
+      cases: ["supplement-email-program", "solo-newsletter-rhythm"],
       guides: ["lead-follow-up-automation"],
     },
   },

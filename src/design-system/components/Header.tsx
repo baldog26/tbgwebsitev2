@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { applyHref, site } from "@/content/site";
 import { ButtonLink, Container } from "../primitives";
+import { MobileMenu } from "./MobileMenu";
 
 export const mainNav = [
   { href: "/services", label: "Services" },
@@ -31,7 +32,7 @@ export function Header({ ctaSrc = "header" }: { ctaSrc?: string }) {
         </nav>
         <div className="flex items-center gap-3">
           <ButtonLink href={applyHref(ctaSrc)} className="hidden sm:inline-flex">{site.cta.label}</ButtonLink>
-          <details className="group relative lg:hidden">
+          <MobileMenu className="group relative lg:hidden">
             <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-sm border border-line [&::-webkit-details-marker]:hidden" aria-label="Open menu">
               <svg aria-hidden width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
             </summary>
@@ -45,7 +46,7 @@ export function Header({ ctaSrc = "header" }: { ctaSrc?: string }) {
               </ul>
               <ButtonLink href={applyHref(`${ctaSrc}-mobile`)} className="mt-3 w-full">{site.cta.label}</ButtonLink>
             </nav>
-          </details>
+          </MobileMenu>
         </div>
       </Container>
     </header>

@@ -765,8 +765,8 @@ export const cases: EntryInput[] = [
       },
     ],
     related: {
-      services: ["crm-lead-follow-up-automation", "business-process-automation", "ai-agents"],
-      integrations: ["zapier"],
+      services: ["email-marketing", "crm-lead-follow-up-automation", "business-process-automation", "ai-agents"],
+      integrations: ["klaviyo", "zapier"],
       cases: ["solo-newsletter-rhythm"],
       guides: ["lead-follow-up-automation"],
     },
@@ -944,7 +944,7 @@ export const cases: EntryInput[] = [
       },
     ],
     related: {
-      services: ["ai-automation", "business-process-automation"],
+      services: ["email-marketing", "ai-automation", "business-process-automation"],
       industries: ["training-education"],
       cases: ["health-creator-content-engine", "supplement-email-program"],
       guides: ["ai-automation-small-business"],
