@@ -1,0 +1,115 @@
+import Link from "next/link";
+import { kindHub, relatedEntries, entryPath } from "@/content/registry";
+import { applyHref, site } from "@/content/site";
+import type { Entry, Kind } from "@/content/types";
+import { Breadcrumbs } from "@/design-system/components/Breadcrumbs";
+import { ContentSectionView, TableOfContents } from "@/design-system/components/Blocks";
+import { EntryGrid, StatRow } from "@/design-system/components/Cards";
+import { CTABand, CTAInline } from "@/design-system/components/CTACard";
+import { FAQ } from "@/design-system/components/FAQ";
+import { Arrow, ButtonLink, Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
+import { entryLd, JsonLd, webPageLd } from "@/lib/seo/jsonld";
+
+/** How each template behaves. Layout differences live here, not in copies of the page. */
+const config: Record<Kind, { toc: boolean; midCta: "leak-review" | "newsletter" | "desk"; secondary: { href: string; label: string }; relatedOrder: Array<keyof ReturnType<typeof relatedEntries>> }> = {
+  service: { toc: false, midCta: "leak-review", secondary: { href: "/work", label: "See case studies" }, relatedOrder: ["cases", "industries", "integrations", "services", "guides"] },
+  industry: { toc: false, midCta: "leak-review", secondary: { href: "/how-it-works", label: "How it works" }, relatedOrder: ["services", "cases", "integrations", "industries", "guides"] },
+  integration: { toc: false, midCta: "leak-review", secondary: { href: "/integrations", label: "All integrations" }, relatedOrder: ["services", "cases", "integrations", "industries", "guides"] },
+  case: { toc: false, midCta: "leak-review", secondary: { href: "/work", label: "More case studies" }, relatedOrder: ["services", "industries", "cases", "integrations", "guides"] },
+  guide: { toc: true, midCta: "desk", secondary: { href: "/newsletter", label: "Get Ops & Om free" }, relatedOrder: ["services", "guides", "cases", "industries", "integrations"] },
+  location: { toc: false, midCta: "leak-review", secondary: { href: "/how-it-works", label: "How it works" }, relatedOrder: ["services", "cases", "industries", "integrations", "guides"] },
+};
+
+const relatedTitles = {
+  services: "Related services",
+  industries: "Industries we build for",
+  integrations: "Tools we build in",
+  cases: "Case studies",
+  guides: "Guides",
+} as const;
+
+const relatedKind = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide" } as const satisfies Record<keyof typeof relatedTitles, Kind>;
+
+export function EntryTemplate({ entry }: { entry: Entry }) {
+  const path = entryPath(entry);
+  const hub = kindHub[entry.kind];
+  const cfg = config[entry.kind];
+  const src = `${entry.kind}-${entry.slug}`;
+  const related = relatedEntries(entry);
+  const crumbs = entry.kind === "location" ? [{ name: entry.name, path }] : [{ name: hub.name, path: hub.path }, { name: entry.name, path }];
+  // Mid-page CTA goes after the second section on commercial pages and after the first third on guides.
+  const midIndex = entry.kind === "guide" ? Math.max(1, Math.floor(entry.sections.length / 3)) : Math.min(2, entry.sections.length - 1);
+  const isArticle = entry.kind === "guide" || entry.kind === "case";
+
+  return (
+    <>
+      <JsonLd data={[webPageLd(path, entry.title, entry.description), ...entryLd(entry, path)]} />
+
+      <Section tone="dark" spacing="hero">
+        <Container>
+          <Breadcrumbs items={crumbs} />
+          <div className="max-w-4xl">
+            <Eyebrow>{entry.eyebrow}</Eyebrow>
+            <Heading level={1} size="display">{entry.h1}</Heading>
+            <Text size="lg" className="mt-6">{entry.intro}</Text>
+            {entry.client && <p className="mt-5 text-sm uppercase tracking-[0.16em] text-muted">{entry.client}</p>}
+            {isArticle && (
+              <p className="mt-5 text-sm text-muted">
+                By <Link href="/about" className="underline underline-offset-4 hover:text-fg">{site.founder.name}</Link>
+                {" · "}Updated <time dateTime={entry.updated}>{new Date(`${entry.updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
+              </p>
+            )}
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              {entry.kind === "guide"
+                ? <ButtonLink href="#content" size="lg">Read the guide <Arrow /></ButtonLink>
+                : <ButtonLink href={applyHref(`${src}-hero`)} size="lg">{site.cta.label} <Arrow /></ButtonLink>}
+              <ButtonLink href={cfg.secondary.href} variant="secondary" size="lg">{cfg.secondary.label}</ButtonLink>
+            </div>
+            {entry.kind !== "guide" && <p className="mt-3 text-sm text-muted">{site.cta.note}</p>}
+          </div>
+          {entry.stats.length > 0 && <StatRow items={entry.stats} className="mt-14 border-t border-line pt-10" />}
+        </Container>
+      </Section>
+
+      <Section tone="light" spacing="lg" id="content">
+        <Container className={cfg.toc ? "grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)]" : ""}>
+          {cfg.toc && (
+            <aside className="hidden lg:block">
+              <div className="sticky top-28"><TableOfContents sections={entry.sections} /></div>
+            </aside>
+          )}
+          <article className={`prose-tbg ${cfg.toc ? "max-w-(--container-reading)" : "mx-auto max-w-(--container-reading)"}`}>
+            {entry.sections.map((s, i) => (
+              <div key={s.id}>
+                <ContentSectionView section={s} />
+                {i === midIndex - 1 && <CTAInline variant={cfg.midCta} src={`${src}-mid`} />}
+              </div>
+            ))}
+            {entry.disclosure && <p className="!mt-10 border-t border-line pt-5 text-sm !text-muted">{entry.disclosure}</p>}
+            {entry.kind === "guide" && <CTAInline variant="leak-review" src={`${src}-end`} />}
+          </article>
+        </Container>
+      </Section>
+
+      {cfg.relatedOrder.map((key) => {
+        const items = related[key];
+        if (!items.length) return null;
+        return (
+          <Section key={key} tone="dark-alt" spacing="md" labelledBy={`related-${key}`}>
+            <Container>
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                <Heading level={2} size="h3" id={`related-${key}`}>{relatedTitles[key]}</Heading>
+                <Link href={kindHub[relatedKind[key]].path} className="text-sm text-accent hover:underline">View all {relatedTitles[key].toLowerCase().replace(/^related /, "")}</Link>
+              </div>
+              <EntryGrid items={items} />
+            </Container>
+          </Section>
+        );
+      })}
+
+      <FAQ faqs={entry.faqs} heading={entry.kind === "guide" ? "Common questions" : `${entry.name}: common questions`} />
+
+      <CTABand src={`${src}-end`} heading={entry.cta?.heading} text={entry.cta?.text} />
+    </>
+  );
+}

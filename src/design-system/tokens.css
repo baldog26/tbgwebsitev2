@@ -1,0 +1,182 @@
+/*
+ * TBG design tokens. One source for color, type, space, radius and motion.
+ * Brand carried over from the Lovable site: warm near-black, warm off-white,
+ * terracotta primary, Fraunces display + Inter text, small radii.
+ *
+ * Surfaces are themed with data-tone on a section ("dark" | "dark-alt" | "light" | "tint" | "accent").
+ * Components only ever read the semantic variables, so they adapt to any tone.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* Raw palette */
+  --color-ink-950: #121212;
+  --color-ink-900: #1a1a1a;
+  --color-ink-850: #212121;
+  --color-ink-800: #262626;
+  --color-ink-700: #333333;
+  --color-sand-50: #faf7f2;
+  --color-sand-100: #f4efe6;
+  --color-sand-200: #e6e1d8;
+  --color-sand-300: #d6cfc3;
+  --color-clay-400: #e3603f;
+  --color-clay-500: #da4a29;
+  --color-clay-700: #9e3216;
+  --color-moss-500: #2fb82f;
+
+  /* Type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.22em;
+
+  /* Radius and shadow */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --shadow-card: 0 1px 0 rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.35);
+
+  /* Layout */
+  --container-site: 72rem;
+  --container-reading: 44rem;
+
+  /* Semantic colors, mapped to the tone variables below */
+  --color-bg: var(--tone-bg);
+  --color-surface: var(--tone-surface);
+  --color-fg: var(--tone-fg);
+  --color-muted: var(--tone-muted);
+  --color-line: var(--tone-line);
+  --color-accent: var(--tone-accent);
+  --color-primary: var(--tone-primary);
+  --color-on-primary: var(--tone-on-primary);
+  --color-success: var(--color-moss-500);
+}
+
+/* Tones */
+:root,
+[data-tone="dark"] {
+  --tone-bg: var(--color-ink-900);
+  --tone-surface: var(--color-ink-850);
+  --tone-fg: var(--color-sand-200);
+  --tone-muted: #b8b2a7;
+  --tone-line: var(--color-ink-700);
+  --tone-primary: var(--color-clay-500);
+  --tone-on-primary: var(--color-sand-50);
+  --tone-accent: color-mix(in srgb, var(--color-clay-500) 75%, var(--color-sand-200));
+}
+[data-tone="dark-alt"] {
+  --tone-bg: var(--color-ink-850);
+  --tone-surface: var(--color-ink-900);
+}
+[data-tone="light"] {
+  --tone-bg: var(--color-sand-100);
+  --tone-surface: var(--color-sand-50);
+  --tone-fg: var(--color-ink-900);
+  --tone-muted: #4f4a42;
+  --tone-line: var(--color-sand-300);
+  --tone-primary: var(--color-clay-700);
+  --tone-on-primary: var(--color-sand-50);
+  --tone-accent: var(--color-clay-700);
+}
+[data-tone="tint"] {
+  --tone-bg: #f1e2d6;
+  --tone-surface: #f8eee6;
+  --tone-fg: var(--color-ink-900);
+  --tone-muted: #4a3a30;
+  --tone-line: #dcc0ac;
+  --tone-primary: var(--color-clay-700);
+  --tone-on-primary: var(--color-sand-50);
+  --tone-accent: var(--color-clay-700);
+}
+/* #1a1a1a on clay-500 is 4.2:1, so body text on accent uses #0d0d0d (4.6:1). */
+[data-tone="accent"] {
+  --tone-bg: var(--color-clay-500);
+  --tone-surface: color-mix(in srgb, var(--color-clay-500) 85%, black);
+  --tone-fg: #0d0d0d;
+  --tone-muted: #0d0d0d;
+  --tone-line: #1a1a1a;
+  --tone-primary: var(--color-ink-900);
+  --tone-on-primary: var(--color-sand-50);
+  --tone-accent: #0d0d0d;
+}
+[data-tone] {
+  background-color: var(--tone-bg);
+  color: var(--tone-fg);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--tone-bg);
+    color: var(--tone-fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 em, h2 em, h3 em {
+    font-style: italic;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--tone-primary);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-clay-500) 35%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  /* Long-form text from content blocks */
+  .prose-tbg {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--tone-fg);
+  }
+  .prose-tbg > * + * { margin-top: 1.25rem; }
+  .prose-tbg h2 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem); line-height: 1.18; margin-top: 3.5rem; color: var(--tone-accent); scroll-margin-top: 6rem; }
+  .prose-tbg h3 { font-size: 1.375rem; line-height: 1.3; margin-top: 2.25rem; scroll-margin-top: 6rem; }
+  .prose-tbg p, .prose-tbg li { color: color-mix(in srgb, var(--tone-fg) 88%, var(--tone-muted)); }
+  .prose-tbg ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-tbg ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-tbg li + li { margin-top: 0.5rem; }
+  .prose-tbg strong { color: var(--tone-fg); font-weight: 600; }
+  .prose-tbg a { color: var(--tone-accent); text-decoration: underline; text-underline-offset: 4px; }
+  .prose-tbg pre {
+    background: var(--tone-surface);
+    border: 1px solid var(--tone-line);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  .prose-tbg table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .prose-tbg th, .prose-tbg td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--tone-line); vertical-align: top; }
+  .prose-tbg th { font-weight: 600; color: var(--tone-fg); }
+
+  .marquee { animation: tbg-marquee 50s linear infinite; }
+}
+
+@keyframes tbg-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
