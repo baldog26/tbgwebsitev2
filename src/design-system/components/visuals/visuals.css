@@ -1,0 +1,28 @@
+/*
+ * Shared tokens for the visuals ported from the Lovable site.
+ * .tbg-vis adds the three map node colors (person, automated, AI) and two helper
+ * surfaces built from the current tone, so a visual adapts to whatever data-tone it sits in.
+ */
+.tbg-vis {
+  --map-sales: oklch(0.79 0.12 210);
+  --map-ops: oklch(0.83 0.14 145);
+  --map-leadership: oklch(0.84 0.14 85);
+  --vis-muted: color-mix(in srgb, var(--tone-fg) 9%, var(--tone-bg));
+  --vis-sidebar: color-mix(in srgb, var(--tone-bg) 78%, black);
+}
+
+/* Dark product frame used around maps and sample apps, on light and dark bands alike. */
+.tbg-dark-frame {
+  border-radius: 12px;
+  border: 1px solid var(--color-ink-700);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.18);
+  padding: 12px;
+}
+@media (width >= 768px) {
+  .tbg-dark-frame { padding: 24px; }
+}
+
+.tbg-map-key { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; display: inline-block; }
+.tbg-map-key-person { background: var(--map-leadership); }
+.tbg-map-key-auto { background: var(--map-ops); }
+.tbg-map-key-ai { background: var(--map-sales); }
