@@ -1,0 +1,14 @@
+/* Panels stack in one grid cell and crossfade, so the section height never jumps between tabs. */
+.tbg-opmap-panels { display: grid; }
+.tbg-opmap-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 300ms;
+}
+.tbg-opmap-panel.is-active { opacity: 1; visibility: visible; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .tbg-opmap-panel { transition: none; }
+}

@@ -1,0 +1,81 @@
+/*
+ * Sample workspaces for the homepage system examples (workflow canvas and team app).
+ * Ported from SystemWorkspaces.css; shadcn variables swapped for tone variables.
+ * Needs a .tbg-vis ancestor (DarkFrame provides one).
+ */
+.tbg-sys { container-type: inline-size; border: 1px solid var(--tone-line); border-radius: 6px; overflow: hidden; background: var(--tone-surface); color: var(--tone-fg); font-size: 12px; }
+.tbg-sys-title { font-family: var(--font-sans); letter-spacing: 0; font-weight: 500; }
+.tbg-sys-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--tone-line); }
+.tbg-sys-toolbar svg { width: 16px; height: 16px; }
+.tbg-sys-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid var(--tone-line); border-radius: 3px; font-size: 12px; color: var(--tone-fg); background: transparent; }
+.tbg-sys-btn:hover { background: var(--vis-muted); }
+.tbg-sys-btn:disabled { opacity: 0.6; cursor: default; }
+.tbg-sys-btn svg { width: 14px; height: 14px; }
+.tbg-sys-btn-sm { font-size: 10px; padding: 0 8px; }
+.tbg-sys-btn-primary { border-color: var(--tone-primary); background: var(--tone-primary); color: var(--tone-on-primary); }
+.tbg-sys-btn-primary:hover { background: var(--tone-primary); filter: brightness(1.1); }
+.tbg-sys-btn-ghost { border-color: transparent; }
+.tbg-sys-canvas { overflow-x: auto; background-color: var(--tone-bg); background-image: radial-gradient(var(--tone-line) 1px, transparent 1px); background-size: 16px 16px; }
+.tbg-sys-canvas svg.tbg-sys-graph { display: block; width: 100%; min-width: 700px; height: 440px; }
+.tbg-sys-node { width: 112px; height: 106px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 5px; border: 1px solid var(--tone-line); border-radius: 8px; background: var(--tone-surface); color: var(--tone-fg); font-size: 11px; line-height: 1.25; text-align: center; cursor: pointer; }
+.tbg-sys-node[aria-pressed="true"] { border-color: var(--tone-primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone-primary) 18%, transparent); }
+.tbg-sys-node:hover { background: var(--vis-muted); }
+.tbg-sys-node-icon { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 7px; background: var(--tone-bg); color: var(--tone-primary); }
+.tbg-sys-node-icon svg { width: 19px; height: 19px; }
+.tbg-sys-role { color: var(--tone-accent); font-size: 10px; line-height: 1.4; }
+.tbg-sys-edge-run { color: var(--tone-primary); }
+.tbg-sys-edge-run path { stroke-dasharray: 6 5; animation: tbg-sys-flow 1.2s linear infinite; }
+@keyframes tbg-sys-flow { to { stroke-dashoffset: -22; } }
+.tbg-sys-inspector { padding: 16px; border-top: 1px solid var(--tone-line); background: var(--tone-surface); }
+.tbg-sys-inspector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tbg-sys-field { border: 1px solid var(--tone-line); padding: 10px; border-radius: 4px; background: var(--tone-bg); line-height: 1.6; }
+.tbg-sys-app { display: grid; grid-template-columns: 112px minmax(0, 1fr); min-height: 440px; }
+.tbg-sys-sidebar { border-right: 1px solid var(--tone-line); padding: 14px 8px; background: var(--tone-bg); }
+.tbg-sys-nav { display: flex; align-items: center; justify-content: flex-start; width: 100%; padding: 8px; margin-bottom: 4px; font-size: 11px; gap: 7px; border-radius: 3px; text-align: left; }
+.tbg-sys-nav svg { width: 13px; height: 13px; flex-shrink: 0; }
+.tbg-sys-content { padding: 18px; min-width: 0; }
+.tbg-sys-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-block: 16px; }
+.tbg-sys-kpi { padding: 12px; background: var(--tone-bg); border: 1px solid var(--tone-line); border-radius: 4px; }
+.tbg-sys-kpi-value { margin: 6px 0 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+.tbg-sys-table-scroll { overflow-x: auto; margin-top: 16px; }
+.tbg-sys-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; min-width: 350px; }
+.tbg-sys-table th { color: var(--tone-muted); font-weight: 400; background: var(--tone-bg); }
+.tbg-sys-table td, .tbg-sys-table th { padding: 10px 8px; border-bottom: 1px solid var(--tone-line); }
+.tbg-sys-status { display: inline-flex; align-items: center; padding: 3px 7px; background: var(--vis-muted); color: var(--tone-fg); border-radius: 4px; white-space: nowrap; }
+.tbg-sys-status-active { background: color-mix(in srgb, var(--tone-primary) 14%, var(--tone-bg)); color: var(--tone-accent); }
+.tbg-sys-chart { border: 1px solid var(--tone-line); padding: 12px; border-radius: 4px; background: var(--tone-bg); }
+.tbg-sys-chart svg { width: 100%; height: 120px; }
+.tbg-sys-input { height: 32px; width: 100%; border: 1px solid var(--tone-line); border-radius: 3px; background: var(--tone-bg); color: var(--tone-fg); padding: 0 10px; font-size: 12px; }
+.tbg-sys-select { background: var(--tone-surface); color: var(--tone-fg); border: 1px solid var(--tone-line); border-radius: 3px; padding: 4px; font-size: 10px; }
+@container (width >= 1000px) {
+  .tbg-sys-editor { display: grid; grid-template-columns: minmax(0, 1fr) 230px; }
+  .tbg-sys-inspector { border-top: 0; border-left: 1px solid var(--tone-line); }
+  .tbg-sys-inspector-grid { grid-template-columns: 1fr; }
+}
+@container (width < 500px) {
+  .tbg-sys-app { grid-template-columns: 1fr; min-height: 0; }
+  .tbg-sys-sidebar { display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--tone-line); padding: 8px; }
+  .tbg-sys-nav { width: auto; flex-shrink: 0; margin: 0; }
+  .tbg-sys-sidebar-brand { display: none; }
+  .tbg-sys-content { padding: 12px; }
+  .tbg-sys-kpis { gap: 5px; }
+  .tbg-sys-kpi { padding: 8px; }
+  .tbg-sys-kpi-value { font-size: 20px; }
+  .tbg-sys-inspector-grid { grid-template-columns: 1fr; }
+  .tbg-sys-toolbar { padding: 10px 12px; }
+}
+
+/* Timeline rows fade in one after another when the section first scrolls into view. */
+.tbg-sys-timeline-entered .tbg-sys-row { animation: tbg-sys-appear 0.45s ease-out both; }
+.tbg-sys-row:nth-child(2) { animation-delay: 350ms; }
+.tbg-sys-row:nth-child(3) { animation-delay: 700ms; }
+.tbg-sys-row:nth-child(4) { animation-delay: 1050ms; }
+.tbg-sys-row:nth-child(5) { animation-delay: 1400ms; }
+.tbg-sys-row:nth-child(6) { animation-delay: 1750ms; }
+@keyframes tbg-sys-appear {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbg-sys-timeline-entered .tbg-sys-row, .tbg-sys-edge-run path { animation: none; }
+}

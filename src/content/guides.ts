@@ -1,0 +1,1209 @@
+import type { EntryInput } from "./types";
+
+export const guides: EntryInput[] = [
+  // 1. Founder-dependent business (moves the live guide "Founder-Led Company Systems")
+  {
+    kind: "guide",
+    slug: "founder-dependent-business",
+    title: "Founder-Dependent Business: How to Fix It",
+    description:
+      "A founder dependent business stops when you stop. Map what waits on you, document it, automate the repeatable parts and get the business to run without you.",
+    h1: "From founder-dependent business to one that runs on systems",
+    eyebrow: "Founder systems guide",
+    intro:
+      "If your business stops when you stop, you don't have a business yet. You have a job with a brand on it. This guide shows how to go from founder-dependent to system-run, in the order that works.",
+    name: "Founder-dependent business",
+    summary:
+      "How to take a founder-dependent business to one that runs on systems: map what waits on you, document it, automate it, then add AI.",
+    keywords: {
+      primary: "founder dependent business",
+      secondary: [
+        "how to transition from founder-led to systems-based operations",
+        "business automation for founder-led companies",
+        "founder-led company systems",
+        "founder dependency",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-11",
+    published: "2026-11-14",
+    stats: [
+      { value: "~10 hrs/week", label: "back for a one-person HR team, no new hire" },
+      { value: "10 to 15", label: "short videos per podcast episode, founder just records" },
+      { value: "$20K+/mo", label: "email sales with no ad spend" },
+      { value: "$55K+", label: "first-year revenue from a training program" },
+    ],
+    sections: [
+      {
+        id: "what-founder-dependent-means",
+        heading: "What does founder-dependent mean?",
+        blocks: [
+          {
+            type: "p",
+            text: "A founder-dependent business is one where the work waits on one person. Quotes sit until you price them. New clients wait for your welcome. The team checks with you before anything important goes out. Revenue can look healthy while every hour of growth comes out of your calendar.",
+          },
+          {
+            type: "p",
+            text: "It's common in service businesses with 5 to 30 people. The founder built the company by doing everything, and the habits stayed after the hires showed up.",
+          },
+          {
+            type: "callout",
+            title: "A quick test",
+            text: "Name the three people whose two-week vacation would hurt most. What each of them does by hand is your build list. If one of those names is yours, start there.",
+          },
+        ],
+      },
+      {
+        id: "already-have-a-team",
+        heading: "Already have a team? Where systems still pay off",
+        blocks: [
+          {
+            type: "p",
+            text: "Hiring often moves the dependency around. Now five people wait on you instead of one. These are the places systems still pay off once there's a team in place.",
+          },
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Handoffs.",
+                text: "Work changes hands between sales and delivery, or delivery and billing, and details fall out. A system passes the record along with the job, so nobody retypes it or asks you what was promised.",
+              },
+              {
+                lead: "Reporting.",
+                text: "If you build the Monday numbers by hand, you are the report. Pull them from your tools automatically and you read a briefing instead of assembling one.",
+              },
+              {
+                lead: "Onboarding.",
+                text: "New clients and new hires get the same first week every time, without someone remembering each step.",
+              },
+              {
+                lead: "Approvals.",
+                text: "Routine approvals follow rules you set. Only the exceptions reach you.",
+              },
+              {
+                lead: "AI for the department of one.",
+                text: "Plenty of small companies have one person running all of HR or all of marketing. AI and automation give that person the reach of a bigger team. A one-person HR team at a 22-person construction company got about 10 hours a week back, and nobody was hired. The [HR portal case study](/work/construction-hr-portal) shows how.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "why-it-matters-now",
+        heading: "Why does founder dependency matter now?",
+        blocks: [
+          {
+            type: "p",
+            text: "Growth adds work faster than it adds hours. Every new client brings more emails, more handoffs and more questions. If each one routes through you, your calendar is the ceiling on revenue.",
+          },
+          {
+            type: "p",
+            text: "The usual fix is a new tool. But tools layered on a messy process make the mess faster. You get wrong emails sent instantly and half-finished records synced everywhere.",
+          },
+          {
+            type: "p",
+            text: "**Order matters.** Map first, document second, automate third, then bring in AI where it earns its place.",
+          },
+        ],
+      },
+      {
+        id: "how-to-transition-from-founder-led-to-systems-based-operations",
+        heading: "How to transition from founder-led to systems-based operations",
+        blocks: [
+          {
+            type: "p",
+            text: "Five steps, in this order. Skipping ahead is how most automation projects end up rebuilt.",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Map where the business depends on you",
+                text: "For two weeks, write down every task that waits on you: approvals, answers, follow-ups, fixes. Group them. Start with the 2 or 3 that cost the most time or money.",
+              },
+              {
+                title: "Document the work before you automate it",
+                text: "Write each one as an SOP, the way you'd explain it to a smart new hire: the trigger, the steps, the decisions and what done looks like. A screen recording with you talking through it is fine. Messy and written down beats perfect and stuck in your head.",
+              },
+              {
+                title: "Automate the repeatable parts",
+                text: "Anything that happens the same way every time is a candidate: moving data between tools, sending the standard email, creating a project from a template, reminding people of deadlines. We do this as [business process automation services](/services/business-process-automation), built inside the tools your team already uses.",
+              },
+              {
+                title: "Adopt AI where it earns its place",
+                text: "Drafting, summarizing, repurposing and answering routine questions all work well inside a documented process with a person reviewing. Start with one workflow, measure it, then expand. The guide to [AI automation for small business](/guides/ai-automation-small-business) shows how to pick that first workflow.",
+              },
+              {
+                title: "Own the system",
+                text: "Keep everything in company-controlled tools and accounts, with docs anyone on the team can follow. Avoid systems only one contractor understands. That's just a new kind of founder dependency.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "If you'd rather have a team keep this current month to month, that's what [fractional operations](/services/fractional-operations) support is for.",
+          },
+        ],
+      },
+      {
+        id: "turn-your-task-log-into-a-build-list",
+        heading: "How do I turn a two-week task log into a build list?",
+        blocks: [
+          {
+            type: "p",
+            text: "Once you have two weeks of notes, let AI do the sorting. Paste your log into Claude or ChatGPT with the prompt below. Use roles or initials instead of client and employee names.",
+          },
+          {
+            type: "prompt",
+            label: "Two-week task log to build list",
+            text: "I own a __________ business with __ people. For two weeks I wrote down every task that waited on me. I want to turn this log into a build list of systems that take me out of the loop. For each task, tell me: how often it happened, roughly how long it took me, whether it follows the same steps every time, and who on my team could own it with a written process. Then give me: the tasks grouped into 4 to 6 categories, the 3 that cost me the most time, and for each of those a first step (document it, automate it, add AI with a person reviewing, or hand it off). If anything in my list is unclear, ask me before you answer.\n\n[paste your task log here]",
+          },
+          {
+            type: "p",
+            text: "If the top of the list is sales follow-up, start with [lead follow-up automation](/guides/lead-follow-up-automation). If it's new clients waiting on you, read [how to automate client onboarding](/guides/automate-client-onboarding).",
+          },
+        ],
+      },
+      {
+        id: "what-this-looks-like-in-practice",
+        heading: "What does a system-run business look like in practice?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "A content engine the founder only records for.",
+                text: "A health and wellness creator's content all depended on him and was capped by clinic hours. We built a weekly podcast in two formats, a clip system producing 10 to 15 short videos per episode, and a pipeline that turns every recording into two blog posts and two newsletters. A lean team runs it from SOPs. He just shows up to record. (I hold an ownership stake in this business.) Read the [content engine case study](/work/health-creator-content-engine).",
+              },
+              {
+                lead: "An HR platform for a department of one.",
+                text: "A 22-person construction company was too big for spreadsheets and too small for ADP. We built PTO, timesheets with job-site checks, onboarding forms and a document library in their own account. Version 1 was delivered within 30 days. The HR admin and owner got about 10 hours a week back, roughly 500 hours a year, with no new hire.",
+              },
+              {
+                lead: "An email program built from zero.",
+                text: "A bootstrapped supplement brand had no email infrastructure. On Shopify and Klaviyo, connected with Zapier, we built welcome, abandoned cart, post-purchase and back-in-stock flows, plus 15+ segments and weekly story-driven campaigns. It brings in $20K+ a month in email sales with no ad spend. (We were paid partly in equity.)",
+              },
+              {
+                lead: "Custom coaching turned into programs.",
+                text: "An expert-led training business was buried in fully custom 1:1 work. We turned their framework into a 3-day live virtual training that became an evergreen course. A paid membership with tiered access came next, with SOPs so the team could onboard members on their own. It produced $55K+ in first-year revenue.",
+              },
+            ],
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a founder-led company?",
+        a: "A founder-led company is one where the founder still runs the core of the business day to day, from sales calls to delivery decisions. That's normal early on. It becomes a problem when the business can't move without the founder, which is what people mean by founder-dependent.",
+      },
+      {
+        q: "How do I know if my business is too founder-dependent?",
+        a: "Take a week off without checking in. If sales stall or the team can't make routine decisions without you, the business is too dependent on you. A softer test: name the three people whose two-week vacation would hurt most, and see if you're on the list.",
+      },
+      {
+        q: "Should I hire or automate first?",
+        a: "Document first. Then automate what's repeatable, and hire for the work that needs judgment. A new hire dropped into an undocumented process learns by interrupting you, and automation on a messy process makes the mess faster.",
+      },
+      {
+        q: "Where should a small business start with AI?",
+        a: "Start with one workflow that happens often and has a person reviewing the output, like drafting replies or summarizing calls. Measure the time it saves for a few weeks before adding the next one. AI works best inside a process that's already written down.",
+      },
+      {
+        q: "How long does the shift from founder-led to system-run take?",
+        a: "Mapping takes about two weeks of logging tasks. The first systems can follow soon after; our construction HR portal client had version 1 within 30 days. Most businesses then add one system at a time, starting with the most expensive bottleneck.",
+      },
+    ],
+    related: {
+      services: ["business-process-automation", "fractional-operations", "ai-automation"],
+      cases: ["construction-hr-portal", "health-creator-content-engine"],
+      guides: ["ai-automation-small-business", "automate-client-onboarding"],
+      integrations: ["clickup"],
+    },
+  },
+
+  // 2. Automate client onboarding
+  {
+    kind: "guide",
+    slug: "automate-client-onboarding",
+    title: "How to Automate Client Onboarding",
+    description:
+      "How to automate client onboarding for a service business: map the first 30 days, find the leaks and build each step inside the tools you already use.",
+    h1: "Automate client onboarding so new clients never wait on you",
+    eyebrow: "Client success guide",
+    intro:
+      "A client signs on Tuesday. By Friday they've had a receipt and nothing else, because the welcome email was waiting on you. Automating client onboarding means the first 30 days run from one trigger and one checklist, so every client gets the same fast start.",
+    name: "Automate client onboarding",
+    summary:
+      "A step-by-step way to automate client onboarding for service businesses, from the signed contract to the day-30 check-in.",
+    keywords: {
+      primary: "how to automate client onboarding",
+      secondary: [
+        "client onboarding automation",
+        "automated client onboarding process",
+        "client onboarding checklist",
+        "onboarding automation for service businesses",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-11",
+    published: "2026-12-11",
+    sections: [
+      {
+        id: "map-the-first-30-days",
+        heading: "What happens in a client's first 30 days?",
+        blocks: [
+          {
+            type: "p",
+            text: "Before you automate anything, write down what a new client experiences from the day they pay to day 30. Pull your last two or three onboardings. List every message, form, meeting and task, with who did it and how long it waited.",
+          },
+          {
+            type: "p",
+            text: "Most service businesses find the same shape: a welcome, intake, access, a kickoff, a handoff to the people doing the work, and check-ins. None of it is hard. It all depends on someone remembering.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** count the days between payment and kickoff for your last five clients. That's your baseline. After you automate, check it again on the next five.",
+          },
+          {
+            type: "p",
+            text: "Mark the steps where the client waited on you personally. Those are the first ones to move into a system.",
+          },
+        ],
+      },
+      {
+        id: "where-onboarding-leaks",
+        heading: "Where does client onboarding usually break?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "The welcome waits on the owner.",
+                text: "The contract is signed, but the welcome goes out when you get to it. Sometimes that's two days. The client notices.",
+              },
+              {
+                lead: "Forms live where the client isn't.",
+                text: "Intake questions sit in a PDF attached to an email from last week. Clients fill in what they can find, which is usually half.",
+              },
+              {
+                lead: "Kickoff scheduling eats a week.",
+                text: "Back-and-forth over times costs days before any work starts.",
+              },
+              {
+                lead: "Access and logins trickle in.",
+                text: "You need access to their tools and nobody has a list. Work stalls until the last password shows up.",
+              },
+              {
+                lead: "Nobody owns the checklist.",
+                text: "If the checklist lives in someone's head, it changes every time. Steps get skipped the week that person is busy.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-automate-client-onboarding-step-by-step",
+        heading: "How to automate client onboarding, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Trigger on the signed contract or first payment",
+                text: "Pick one event that means the client is real and start everything from it. A signed proposal in your CRM or a paid invoice in Stripe or QuickBooks both work. One trigger means nobody decides when onboarding starts.",
+              },
+              {
+                title: "Send the welcome in your voice",
+                text: "Write it once, the way you'd say it on a call. It goes out within minutes of the trigger and says what happens next and who they'll hear from. AI can personalize a line from the sales notes; you approve the template.",
+              },
+              {
+                title: "Collect intake with one form",
+                text: "One form, linked in the welcome, that writes answers straight into the client record. Ask only what the team needs in the first two weeks. If it isn't done in three days, a reminder goes out.",
+              },
+              {
+                title: "Create the workspace and request access",
+                text: "Create the project from a template in ClickUp or Asana and a shared Google Workspace folder, named the same way every time. If you need access to the client's tools, send a checklist of exactly which logins and how to share them safely.",
+              },
+              {
+                title: "Book the kickoff without email tennis",
+                text: "Put a Calendly link in the welcome, set to the right people and the right length. When the client books, the agenda and their intake answers go to everyone on the call.",
+              },
+              {
+                title: "Hand off to the team doing the work",
+                text: "When intake is complete, the delivery lead gets a task with everything sales knows attached, plus the kickoff date. Nobody has to ask you what was promised.",
+              },
+              {
+                title: "Check in at day 7 and day 30",
+                text: "Day 7 is a short note asking if anything is unclear. Day 30 asks how it's going, and any worried reply goes straight to the account owner.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "We build this as part of our [business process automation services](/services/business-process-automation). If the messy part is everything before the contract, [CRM automation](/services/crm-lead-follow-up-automation) covers lead follow-up and proposals.",
+          },
+        ],
+      },
+      {
+        id: "client-onboarding-tools",
+        heading: "What tools do you need to automate client onboarding?",
+        blocks: [
+          {
+            type: "p",
+            text: "Probably the ones you already pay for. We build inside your existing tools instead of adding a new platform.",
+          },
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Your CRM.",
+                text: "HubSpot or HighLevel, for example, holds the client record and fires the trigger.",
+              },
+              {
+                lead: "A project tool.",
+                text: "ClickUp or Asana runs the template and the checklist. A [ClickUp consultant](/integrations/clickup) can set the template up so every new client gets the same tasks, owners and due dates.",
+              },
+              {
+                lead: "Calendly.",
+                text: "Handles the kickoff booking and sends the invite.",
+              },
+              {
+                lead: "Google Workspace.",
+                text: "Holds the shared folder and the intake form.",
+              },
+              {
+                lead: "n8n or Zapier.",
+                text: "Connects the pieces. Zapier is quick for simple steps. n8n handles longer flows with branches and AI steps, and it's what our own automations run on.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "what-to-keep-human",
+        heading: "What should stay human in client onboarding?",
+        blocks: [
+          {
+            type: "p",
+            text: "Automation handles reminders and paperwork. A person should still own the moments that build trust.",
+          },
+          {
+            type: "list",
+            items: [
+              "The kickoff call itself.",
+              "Any reply to a client who sounds confused or unhappy.",
+              "Scope questions and anything about money.",
+              "A short personal note from you in week one, even if the system reminds you to send it.",
+            ],
+          },
+          {
+            type: "p",
+            text: "The system's job is to make those moments happen on time, with the context already in front of the person. An expert-led training business we worked with needed exactly this: SOPs so the team could onboard members without the founder. The [course and membership launch case study](/work/training-business-ecosystem) has the details. The same thinking applies inside the company too; see [how to automate employee onboarding](/guides/automate-employee-onboarding).",
+          },
+        ],
+      },
+      {
+        id: "client-onboarding-self-score",
+        heading: "Is your client onboarding ready to automate? A quick self-score",
+        blocks: [
+          { type: "p", text: "Give yourself a point for each yes." },
+          {
+            type: "list",
+            items: [
+              "Clients get a welcome within an hour of paying, every time.",
+              "Intake answers land in one place without anyone retyping them.",
+              "Kickoff gets booked without back-and-forth email.",
+              "The delivery team starts with full notes and never asks you what was sold.",
+              "Someone, or something, checks in at day 7 and day 30.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**5:** small tweaks only. **3 or 4:** automate the missing steps first. **0 to 2:** map the first 30 days before you buy or build anything.",
+          },
+        ],
+      },
+      {
+        id: "find-onboarding-gaps-with-ai",
+        heading: "Can AI help me find the gaps in my onboarding?",
+        blocks: [
+          {
+            type: "p",
+            text: "Yes. Write out your last few onboardings from memory or your email history, using initials instead of client names, and paste them in with this prompt.",
+          },
+          {
+            type: "prompt",
+            label: "Find your onboarding gaps",
+            text: "I own a __________ business and I want to automate client onboarding. Below is what happened with my last few new clients, from payment to day 30, with initials instead of names. For each step, tell me: who did it, how long the client waited, whether it follows the same steps every time, and whether it could run from a trigger, a template or a form. Then give me: a 30-day onboarding checklist in order, the steps to automate first, and the steps a person should keep. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is automated client onboarding?",
+        a: "Automated client onboarding means the steps after a client signs run from a trigger instead of from memory. The welcome, intake form, project setup and kickoff booking happen on their own, and a person handles the conversations. Every client gets the same start, whoever is busy that week.",
+      },
+      {
+        q: "How long does it take to automate client onboarding?",
+        a: "It depends mostly on whether the steps are written down. Mapping the first 30 days comes first and takes a look at a few recent clients. If the steps already live in a checklist, the build is mostly connecting tools you already use.",
+      },
+      {
+        q: "Will automated onboarding feel impersonal to clients?",
+        a: "Not if the messages are written in your voice and a person still owns the kickoff call and any tricky replies. Most clients notice speed and clarity more than who pressed send. Automation removes the waiting, which is the part that feels impersonal.",
+      },
+      {
+        q: "What should a client onboarding checklist include?",
+        a: "A welcome, an intake form, access to any tools you need, project setup, a kickoff call, a handoff to the delivery team and check-ins at day 7 and day 30. Each item needs an owner and a due date. Put it in your project tool as a template so it's the same every time.",
+      },
+      {
+        q: "What's the difference between client onboarding and employee onboarding?",
+        a: "Client onboarding gets a paying customer from signed contract to productive work with your team. Employee onboarding gets a new hire through forms, signatures, accounts and training. The automation pattern is similar: one trigger, one checklist and a person for the judgment calls.",
+      },
+    ],
+    related: {
+      services: ["business-process-automation", "crm-lead-follow-up-automation", "fractional-operations"],
+      cases: ["training-business-ecosystem"],
+      guides: ["automate-employee-onboarding", "founder-dependent-business"],
+      integrations: ["clickup"],
+    },
+  },
+
+  // 3. Automate employee onboarding
+  {
+    kind: "guide",
+    slug: "automate-employee-onboarding",
+    title: "How to Automate Employee Onboarding",
+    description:
+      "How to automate employee onboarding, step by step, using a real construction HR portal: compliant forms, e-signatures, PTO and about 10 hours a week back.",
+    h1: "Automate employee onboarding when HR is one person",
+    eyebrow: "HR operations guide",
+    intro:
+      "A new hire starts Monday. On Friday afternoon your HR person is chasing a signature and texting the foreman about which job site. Here's how to automate employee onboarding step by step, using a 22-person construction company's HR portal as the worked example.",
+    name: "Automate employee onboarding",
+    summary:
+      "How to automate employee onboarding for a small team, with a construction company's HR portal as the worked example.",
+    keywords: {
+      primary: "how to automate employee onboarding",
+      secondary: [
+        "employee onboarding automation",
+        "HR portal for small business",
+        "employee onboarding checklist",
+        "automate new hire paperwork",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-11",
+    published: "2026-12-11",
+    sections: [
+      {
+        id: "why-employee-onboarding-eats-time",
+        heading: "Why does employee onboarding take so much time?",
+        blocks: [
+          {
+            type: "p",
+            text: "Every new hire brings a stack of forms, signatures and accounts, and most of them have rules attached. In a company of 5 to 30 people, that stack usually lands on one person. Sometimes it's an HR admin. Often it's the owner.",
+          },
+          {
+            type: "p",
+            text: "Big HR suites are built for bigger companies. Spreadsheets stop working somewhere around the tenth hire. The gap in between is where most growing service businesses live, doing onboarding by hand.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** how many hours did your last new hire's paperwork take, counting everyone who touched it?",
+          },
+          {
+            type: "p",
+            text: "Multiply that by the hires you expect next year. In a crew-based business with steady turnover, the total is often bigger than anyone guessed, and it comes out of the owner's week or the admin's.",
+          },
+        ],
+      },
+      {
+        id: "construction-hr-portal-example",
+        heading: "Worked example: an HR portal for a 22-person construction company",
+        blocks: [
+          {
+            type: "p",
+            text: "This company was too big for spreadsheets and too small for ADP. Time off, timesheets with job-site checks, onboarding forms and signed documents all ran through the HR admin and the owner by hand.",
+          },
+          { type: "h3", text: "Research came before the build" },
+          {
+            type: "p",
+            text: "We started with the rules. I-9 rules for employment eligibility came first, along with compliant e-signatures under ESIGN and UETA. Then Texas PTO accrual under the Payday Law. ID images are never stored, and official forms stay in their official format.",
+          },
+          {
+            type: "callout",
+            title: "Who owns compliance",
+            text: "Compliance review is the client's responsibility. We research the rules and build to them, and the business confirms its process with its own HR or legal advisor.",
+          },
+          { type: "h3", text: "What got built" },
+          {
+            type: "list",
+            items: [
+              "PTO requests and accrual tracking.",
+              "Timesheets with job-site checks.",
+              "Onboarding forms with compliant e-signatures.",
+              "A document library for signed documents.",
+              "An admin onboarding area to view, approve or reject each form.",
+            ],
+          },
+          {
+            type: "p",
+            text: "PTO alerts fail loudly instead of silently. If something can't process, the admin hears about it right away, before it turns into a payroll surprise.",
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "30 days", label: "to version 1" },
+              { value: "22", label: "employees using it today" },
+              { value: "~10 hrs/week", label: "back for the HR admin and owner" },
+              { value: "~500 hrs/year", label: "with no new hire" },
+            ],
+          },
+          {
+            type: "p",
+            text: "It went live May 20, 2026 for 18 employees and now runs in the client's own account. The full [HR portal case study](/work/construction-hr-portal) walks through the build, and our page on [automation for construction companies](/industries/construction-contractors) covers the other systems trades teams ask for.",
+          },
+        ],
+      },
+      {
+        id: "how-to-automate-employee-onboarding-step-by-step",
+        heading: "How to automate employee onboarding, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "List everything for one new hire",
+                text: "From offer accepted to the end of week one, write down every form, document and task. Note who does each one and where the paper lives today.",
+              },
+              {
+                title: "Research the rules before you build",
+                text: "Start with federal forms like the I-9 and the e-signature rules, then your state's pay and leave rules. Write down what the system must never do, such as storing ID images.",
+              },
+              {
+                title: "Trigger everything from the accepted offer",
+                text: "One event starts the process. The new hire gets a welcome and one link to their forms, and the admin gets a checklist with due dates.",
+              },
+              {
+                title: "Collect forms and signatures in one place",
+                text: "Use official forms with a compliant e-signature process. Each submitted form lands in an admin area where someone approves it or rejects it with a note.",
+              },
+              {
+                title: "Set up accounts and payroll",
+                text: "Tasks go to whoever creates the email account and adds the hire to payroll in Gusto or QuickBooks. Each task has an owner and a date.",
+              },
+              {
+                title: "Make failures loud",
+                text: "If a form is stuck or an alert can't send, the admin gets told the same day. Silent failures in HR show up later as payroll or compliance problems.",
+              },
+              {
+                title: "Check in at day 30",
+                text: "An automated reminder sets up a manager check-in, and the new hire gets a short form about what's still unclear.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "If you want this built for you, that's our [employee onboarding automation](/services/hr-onboarding-automation) service. Client onboarding follows the same pattern; see [how to automate client onboarding](/guides/automate-client-onboarding).",
+          },
+        ],
+      },
+      {
+        id: "what-not-to-automate",
+        heading: "What should you not automate in employee onboarding?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Legal judgment.",
+                text: "Whether a document is acceptable, or how a worker should be classified. The system routes these to a person and keeps the record. A person decides.",
+              },
+              {
+                lead: "The first-day welcome.",
+                text: "A handshake on site and someone walking them through the first job. Automation can remind you to do it. It shouldn't do it for you.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Everything around those moments, the reminders and the paperwork and the follow-ups, is fair game.",
+          },
+          { type: "h3", text: "What to automate after onboarding" },
+          {
+            type: "p",
+            text: "Once new hires flow through cleanly, the same portal can take on the work that repeats every week. In the construction build, PTO requests and timesheets with job-site checks came in the same version as onboarding, because they landed on the same two people. Look at what your HR person does every Friday. That's usually the next build.",
+          },
+        ],
+      },
+      {
+        id: "employee-onboarding-checklist-score",
+        heading: "Employee onboarding checklist: how automated are you?",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "New hires get their forms before day one, from one link.",
+              "Signatures are collected with a compliant e-signature process.",
+              "Every submitted form goes to one place where someone approves or rejects it.",
+              "ID images aren't sitting in email or shared drives.",
+              "If something fails, a person finds out the same day.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** you're in good shape; look at PTO and timesheets next. **2 or 3:** fix forms and approvals first. **0 or 1:** onboarding is running on memory, so start with step one above.",
+          },
+        ],
+      },
+      {
+        id: "plan-onboarding-with-ai",
+        heading: "How can AI help me plan an onboarding system?",
+        blocks: [
+          {
+            type: "p",
+            text: "AI is good at organizing your list and spotting gaps. Leave legal questions to your advisor. Paste in your current steps with no employee names.",
+          },
+          {
+            type: "prompt",
+            label: "Plan your onboarding system",
+            text: "I own a __________ business with __ employees in __________ (state) and I want to automate employee onboarding. Below is every step we take today from offer accepted to day 30, with who does it. For each step, tell me: whether it's a form, a signature, an account setup or a check-in, whether it's the same for every hire, and whether it involves a compliance rule I should confirm with an advisor. Then give me: a checklist in order, the steps to automate first, and a list of questions for my HR or legal advisor. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+          {
+            type: "p",
+            text: "Most owners who do this find the onboarding steps were never the hard part. The hard part was being the only one who knew them, which is the core of a [founder dependent business](/guides/founder-dependent-business).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you automate I-9 forms?",
+        a: "You can automate collecting and routing the I-9, while the form and its rules stay official. In the construction HR portal we built, ID images are never stored and an admin reviews each form. Compliance review stays with the business, so confirm your process with your own HR or legal advisor.",
+      },
+      {
+        q: "Are electronic signatures valid for onboarding documents?",
+        a: "In the U.S., ESIGN and UETA generally allow electronic signatures when the process meets their requirements, such as consent and keeping a record. We build to those rules. The business confirms its process with its own advisor.",
+      },
+      {
+        q: "How long does it take to automate employee onboarding?",
+        a: "Version 1 of the construction HR portal was delivered within 30 days, including PTO and timesheets with job-site checks. A smaller scope, like onboarding forms alone, can be quicker. The research on rules happens first and shapes the timeline.",
+      },
+      {
+        q: "Do I need HR software like ADP to automate onboarding?",
+        a: "Not always. A 22-person company we worked with was too big for spreadsheets and too small for ADP, so we built an HR portal in their own account. For teams of about 5 to 30 people, a focused portal can cover onboarding, PTO and timesheets.",
+      },
+      {
+        q: "What should an employee onboarding checklist include?",
+        a: "Every form and signature from offer accepted to day one, account and payroll setup, a first-day welcome from a person and a day-30 check-in. Each item needs an owner and a due date. Keep the checklist where the admin can see what's done and what's stuck.",
+      },
+    ],
+    related: {
+      services: ["hr-onboarding-automation", "business-process-automation", "ai-automation"],
+      cases: ["construction-hr-portal"],
+      guides: ["automate-client-onboarding", "founder-dependent-business"],
+      industries: ["construction-contractors"],
+    },
+  },
+
+  // 4. Lead follow-up automation
+  {
+    kind: "guide",
+    slug: "lead-follow-up-automation",
+    title: "Lead Follow-Up Automation: Reply in Minutes",
+    description:
+      "Lead follow up automation that replies in minutes in your voice and hands every lead to a person. Find where your leads go quiet and fix that stage first.",
+    h1: "Lead follow-up automation: reply in minutes without chasing",
+    eyebrow: "Sales systems guide",
+    intro:
+      "A lead fills out your form at 9:40 p.m. Nobody replies until the next afternoon, and by then they've moved on. Lead follow-up automation gets every inquiry a fast first reply in your voice, then hands it to a person for everything that needs one.",
+    name: "Lead follow-up automation",
+    summary:
+      "How to set up lead follow-up automation: find where leads go quiet, reply in minutes and keep a person on every real conversation.",
+    keywords: {
+      primary: "lead follow up automation",
+      secondary: [
+        "automated lead follow up",
+        "how to follow up with leads",
+        "lead response time",
+        "crm follow up automation",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-11",
+    published: "2026-12-11",
+    sections: [
+      {
+        id: "why-leads-go-quiet",
+        heading: "Why do leads go quiet?",
+        blocks: [
+          {
+            type: "p",
+            text: "Usually because nobody owns the next step. The inquiry lands in a shared inbox, everyone assumes someone else answered, and two days pass.",
+          },
+          {
+            type: "p",
+            text: "Your team is busy doing the work. Follow-up is the first thing that slips when the week fills up, and the founder is often the only one who knows what to say. That's a system gap, and systems can close it.",
+          },
+          {
+            type: "p",
+            text: "The cost is easy to miss because a quiet lead never complains. It just disappears from your pipeline, and you only notice when the month comes in light. Counting them is the first fix, and it takes less than an hour.",
+          },
+        ],
+      },
+      {
+        id: "where-leads-go-quiet",
+        heading: "Where in the sales process do leads go quiet?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Before the first reply.",
+                text: "The form comes in after hours or during a busy day, and the reply waits. Every hour makes it easier for the lead to book with someone else.",
+              },
+              {
+                lead: "After the call.",
+                text: "The call went well. The recap with next steps never went out, and the lead's interest cooled.",
+              },
+              {
+                lead: "After a proposal.",
+                text: "The proposal is sent, then silence. One follow-up feels pushy, so nobody sends any.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "Each stage needs a different fix. A slow first reply needs speed, while a silent proposal needs an owner and a reminder with a date on it. You don't need to guess which one is yours.",
+          },
+        ],
+      },
+      {
+        id: "count-your-quiet-leads",
+        heading: "How do I count my quiet leads?",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Pull the last 30 days of inquiries",
+                text: "Export them from your CRM, form tool or inbox. Include every one, especially the ones that went nowhere.",
+              },
+              {
+                title: "Strip it to initials",
+                text: "Keep initials, dates and what happened. No full names or contact details go into an AI tool.",
+              },
+              {
+                title: "Ask Claude or ChatGPT for the timeline",
+                text: "Paste the list in with the prompt below and get each lead's timeline back.",
+              },
+              {
+                title: "Find the stage",
+                text: "Look at where most quiet leads stopped. That stage is where your first automation goes.",
+              },
+            ],
+          },
+          {
+            type: "prompt",
+            label: "Find where your leads go quiet",
+            text: "I own a __________ business and I want to find out where my leads go quiet. Below are my inquiries from the last 30 days, with initials only. For each lead, tell me: when they first reached out, when we first replied, every touch after that, and the last stage they reached (before first reply, after the call, after a proposal, or closed). Then give me: a count of quiet leads at each stage, our average time to first reply, the one stage I should fix first, and why. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+          {
+            type: "p",
+            text: "The free [Quiet Leads guide](/quiet-leads) walks through this count in more detail, with examples for each stage.",
+          },
+        ],
+      },
+      {
+        id: "lead-follow-up-workflow-example",
+        heading: "What does an automated lead follow-up workflow look like?",
+        blocks: [
+          {
+            type: "callout",
+            title: "Example workflow with sample data",
+            text: "This is an example built with sample data to show the flow. It is not a client result.",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Website inquiry comes in",
+                text: "Sample lead J.R. asks about a project through the contact form at 9:40 p.m.",
+              },
+              {
+                title: "Create the contact in the CRM",
+                text: "J.R. becomes a contact with the source and the message attached, at stage New.",
+              },
+              {
+                title: "AI drafts the first reply in your voice",
+                text: "The draft uses your past replies and the details from the form. While you build trust in it, a person can approve drafts before they send.",
+              },
+              {
+                title: "Send the reply",
+                text: "In the sample run, the first reply went out in about 1 minute.",
+              },
+              {
+                title: "Hand off to sales",
+                text: "The conversation lands in the team inbox for a person to pick up, with J.R.'s details and the reply already there.",
+              },
+              {
+                title: "Book the call",
+                text: "J.R. books through the link in the reply. The invite and a short prep brief go to whoever takes the call.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "A person handles every conversation after that first reply. We build these flows as part of our [CRM automation](/services/crm-lead-follow-up-automation) work, and the reply-drafting step is a small version of what our [AI agents for small business](/services/ai-agents) do.",
+          },
+        ],
+      },
+      {
+        id: "automate-vs-keep-human",
+        heading: "What should you automate in lead follow-up, and what stays human?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Automate the first reply.",
+                text: "Fast, in your voice, with a booking link. It buys you time to respond properly.",
+              },
+              {
+                lead: "Automate the record.",
+                text: "Every inquiry becomes a CRM contact with a stage. With [HubSpot automation](/integrations/hubspot), the stage moves on its own when a call is booked or a proposal goes out.",
+              },
+              {
+                lead: "Automate the reminders.",
+                text: "If a lead hasn't heard from you in a set number of days at any stage, the owner gets a task.",
+              },
+              {
+                lead: "Keep the call human.",
+                text: "Discovery is where trust gets built. A person runs it.",
+              },
+              {
+                lead: "Keep pricing and scope human.",
+                text: "AI can draft the proposal from call notes. A person decides what's in it.",
+              },
+              {
+                lead: "Keep anything unusual human.",
+                text: "A complaint or an odd question gets flagged and sent to the right person instead of answered by a template.",
+              },
+            ],
+          },
+          {
+            type: "h3",
+            text: "Set it up in the order you'll use it",
+          },
+          {
+            type: "p",
+            text: "Start with the stage your count pointed to. If most leads die before the first reply, build the instant reply and the CRM record first. If they die after proposals, start with the reminder that gives every open proposal an owner and a date. Get one stage working for a few weeks before you touch the next, and write down who owns each step so the system doesn't quietly turn back into a founder task.",
+          },
+        ],
+      },
+      {
+        id: "how-often-to-follow-up",
+        heading: "How often should you follow up with a lead?",
+        blocks: [
+          {
+            type: "p",
+            text: "There's no magic number. Pick a cadence your team can keep and that fits how your buyers decide. Here's a starting point.",
+          },
+          {
+            type: "list",
+            items: [
+              "**Same day:** the first reply, in minutes if you can.",
+              "**After a call:** a recap the same day with the next step and a date.",
+              "**After a proposal:** a check-in two business days later, then another a week later that answers a question they asked.",
+              "**After that:** a monthly note with something useful until they say yes or no.",
+              "**Always:** stop when they ask you to, and make every message easy to answer.",
+            ],
+          },
+          {
+            type: "p",
+            text: "Write each follow-up once, in your voice, and let the system send it on schedule. Rewrite the ones that never get replies. Email is where this pays off most; a supplement brand we built for now makes $20K+ a month from email alone, which the [email marketing case study](/work/supplement-email-program) covers. (We were paid partly in equity.) If you're the bottleneck on every one of these, start with the [founder dependent business](/guides/founder-dependent-business) guide.",
+          },
+          { type: "cta", variant: "newsletter", src: "guide-lead-follow-up-newsletter" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is lead follow-up automation?",
+        a: "Lead follow-up automation sends the first reply, logs the lead in your CRM and reminds your team of the next step without anyone remembering to. A person still runs the calls and the decisions. The goal is that no inquiry waits because nobody owned it.",
+      },
+      {
+        q: "How fast should you respond to a new lead?",
+        a: "As fast as you can do it well. In our sample workflow the first reply goes out in about 1 minute, and a person picks up the conversation from there. Check your own number by looking at the time to first reply on your last 30 days of inquiries.",
+      },
+      {
+        q: "Will automated follow-up sound robotic?",
+        a: "Only if it's written like a template. Write the messages the way you talk on a call, and let AI personalize a line from what the lead wrote. Anything unusual should go to a person instead of getting a canned answer.",
+      },
+      {
+        q: "Which CRM is best for lead follow-up automation?",
+        a: "Usually the one your team already uses. We build in HubSpot, Salesforce, HighLevel and others, and connect them with n8n or Zapier when needed. Switching CRMs rarely fixes follow-up if nobody owns the next step.",
+      },
+      {
+        q: "Can AI reply to leads without a person?",
+        a: "AI can draft and send a first reply in your voice, and many teams start with a person approving drafts until they trust it. After that first touch, a person should own the conversation. Pricing, scope and anything unusual stay with your team.",
+      },
+    ],
+    related: {
+      services: ["crm-lead-follow-up-automation", "ai-agents", "ai-automation"],
+      cases: ["supplement-email-program"],
+      guides: ["founder-dependent-business", "ai-automation-small-business"],
+      integrations: ["hubspot"],
+    },
+  },
+
+  // 5. AI automation for small business
+  {
+    kind: "guide",
+    slug: "ai-automation-small-business",
+    title: "AI Automation for Small Business: Start Here",
+    description:
+      "AI automation for small business, without the hype: where AI earns its place, where it doesn't yet, and a simple score to pick the first workflow to build.",
+    h1: "AI automation for small business: where to start",
+    eyebrow: "AI starter guide",
+    intro:
+      "Start with one workflow that happens often and has a person checking the output. This guide shows where AI earns its place in a small business, where it doesn't yet, and how to score your options so the first build pays off.",
+    name: "AI automation for small business",
+    summary:
+      "Where AI helps a small business, where it doesn't yet, and a simple score for picking the first AI workflow to build.",
+    keywords: {
+      primary: "ai automation for small business",
+      secondary: [
+        "where to start with ai in a small business",
+        "ai workflow automation",
+        "ai agents vs automation",
+        "small business ai use cases",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-11",
+    published: "2026-12-11",
+    sections: [
+      {
+        id: "where-ai-helps",
+        heading: "Where does AI actually help a small business?",
+        blocks: [
+          {
+            type: "p",
+            text: "AI is good at work that involves reading or writing and looks roughly the same each time. In a service business with 5 to 30 people, that's a lot of the week. Look for the tasks someone does with a template open in another tab.",
+          },
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Drafting.",
+                text: "First replies to inquiries, proposal drafts from call notes, follow-up emails. A person edits and sends.",
+              },
+              {
+                lead: "Summarizing calls.",
+                text: "A recording becomes a summary with decisions and next steps, filed to the client record.",
+              },
+              {
+                lead: "Repurposing content.",
+                text: "One recording becomes show notes, a blog post and a newsletter draft, each one reviewed before it goes out.",
+              },
+              {
+                lead: "Answering repeated questions.",
+                text: "The same 20 questions answered from your own docs, with anything unusual sent to a person. For one growing company we worked with, an AI chatbot and email flows now handle 80% of routine inquiries.",
+              },
+              {
+                lead: "Triaging the inbox.",
+                text: "Sorting messages by type and urgency, and routing each one to the right person.",
+              },
+              {
+                lead: "Weekly reports.",
+                text: "Pulling numbers from your tools into a short Monday briefing someone reads instead of builds.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "where-ai-does-not-belong-yet",
+        heading: "Where shouldn't a small business use AI yet?",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Undocumented processes.",
+                text: "If nobody can write down the steps, AI will invent its own. Document first. The [founder dependent business](/guides/founder-dependent-business) guide shows how to get the steps out of your head.",
+              },
+              {
+                lead: "Judgment calls.",
+                text: "Pricing or a client who's upset. AI can prepare the notes. A person decides.",
+              },
+              {
+                lead: "Client or patient data you haven't cleared.",
+                text: "Check the tool's data terms and your own obligations before any client or patient details go into an AI tool. In examples and testing, use no patient or client names.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "pick-your-first-ai-workflow",
+        heading: "How do I pick my first AI workflow?",
+        blocks: [
+          {
+            type: "p",
+            text: "List five to ten tasks that eat time every week. Score each one 0 to 2 on the four rows below. The highest total is your first build.",
+          },
+          {
+            type: "table",
+            head: ["Factor", "Score 0", "Score 1", "Score 2"],
+            rows: [
+              ["Volume", "A few times a month", "A few times a week", "Daily or more"],
+              ["Sameness", "Different every time", "Same shape, some variation", "Same steps every time"],
+              ["Cost of a mistake", "High: legal risk or a lost client", "Medium: fixable with an apology", "Low: easy to catch and fix"],
+              ["Who reviews", "Nobody has time", "Someone checks now and then", "A named person reviews every output"],
+            ],
+          },
+          {
+            type: "p",
+            text: "**7 or 8:** a strong first workflow. **4 to 6:** possible, but fix the weak row first. **Under 4:** document the process or pick something else.",
+          },
+          {
+            type: "p",
+            text: "Here's a common example. Replying to website inquiries usually scores high on volume and sameness, a mistake costs an awkward email, and the owner can review every draft for the first month. That's often a 7.",
+          },
+        ],
+      },
+      {
+        id: "roll-out-your-first-ai-workflow",
+        heading: "How do you roll out an AI workflow without breaking things?",
+        blocks: [
+          {
+            type: "p",
+            text: "Slowly, with a person watching. The first version should make your week easier while someone checks everything it produces.",
+          },
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Write the process down first",
+                text: "Capture the trigger, the steps, the decisions and what a good result looks like. Add three or four real examples of good output, with names removed.",
+              },
+              {
+                title: "Run it beside the old way",
+                text: "For the first week or two, AI drafts and a person compares the draft with what they would have written. Fix the instructions every time the draft misses.",
+              },
+              {
+                title: "Name who reviews and when",
+                text: "One person owns the output. If they're out, the workflow pauses or routes to a backup instead of sending unchecked.",
+              },
+              {
+                title: "Measure one number",
+                text: "Pick the number the workflow should move, like hours spent drafting or time to first reply, and check it weekly.",
+              },
+              {
+                title: "Loosen review as trust builds",
+                text: "Once drafts need few edits, the reviewer can spot-check instead of reading everything. Keep full review on anything with legal or client risk.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "When the first workflow runs quietly for a month, pick the next one from your scored list. Adding one at a time keeps each system documented and owned.",
+          },
+        ],
+      },
+      {
+        id: "ai-agents-vs-automations",
+        heading: "What's the difference between an AI agent and an automation?",
+        blocks: [
+          {
+            type: "p",
+            text: "An automation follows fixed steps. When a form comes in, a contact gets created. When a deal closes, the project gets built from a template. Same path every time.",
+          },
+          {
+            type: "p",
+            text: "An AI agent decides some of the steps itself. It reads an inquiry, works out what's being asked, looks up the answer in your docs and drafts a reply. When it isn't sure, it sends the question to a person.",
+          },
+          {
+            type: "p",
+            text: "Most small businesses need automations first, with AI steps inside them. Agents make sense once the process is written down and you know what a good answer looks like. Our [AI agent development services](/services/ai-agents) start from that point.",
+          },
+        ],
+      },
+      {
+        id: "tbg-runs-on-the-same-systems",
+        heading: "What does AI automation look like in a real small business?",
+        blocks: [
+          {
+            type: "p",
+            text: "We run TBG on the same systems we sell. In one week our own system shipped a podcast episode, 6 shorts, an email to 20,900+ subscribers, 35 prospecting emails and 3 client newsletters.",
+          },
+          {
+            type: "stats",
+            items: [
+              { value: "6", label: "shorts in one week" },
+              { value: "20,900+", label: "subscribers emailed" },
+              { value: "35", label: "prospecting emails" },
+              { value: "3", label: "client newsletters" },
+            ],
+          },
+          {
+            type: "p",
+            text: "AI drafts and a person reviews. The automations, built on n8n, move and send everything on schedule. A supplement brand we work with runs an AI support chatbot alongside its email flows the same way; the [email marketing case study](/work/supplement-email-program) has the details. (We were paid partly in equity.)",
+          },
+        ],
+      },
+      {
+        id: "find-your-first-ai-workflow",
+        heading: "How can AI help me find my first AI workflow?",
+        blocks: [
+          {
+            type: "p",
+            text: "Write down the tasks your team repeats each week, with a rough count and time for each. Leave out client and patient names. Then paste the list in with this prompt.",
+          },
+          {
+            type: "prompt",
+            label: "Find your first AI workflow",
+            text: "I own a __________ business with __ people and I want to find my first AI workflow. Below is a list of tasks my team does every week, with roughly how often and how long each takes. For each task, tell me: the volume, how similar it is each time, the cost of a mistake, and who could review the output. Then give me: a score from 0 to 8 for each task using those four factors, and the top two to start with and why. If anything in my list is unclear, ask me before you answer.\n\n[paste here, with no client or patient names]",
+          },
+          {
+            type: "p",
+            text: "Take the top pick to whoever owns that work and write the steps down together. Then build it. Our [AI automation services](/services/ai-automation) follow the same order, and if the top pick is replying to inquiries, read the guide to [lead follow-up automation](/guides/lead-follow-up-automation).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is AI automation for small business?",
+        a: "It's using AI inside your existing workflows to handle routine reading and writing, like drafting replies, summarizing calls or sorting the inbox. Automations move the results between your tools. A person reviews the output and handles anything unusual.",
+      },
+      {
+        q: "What should a small business automate first with AI?",
+        a: "Pick a task that happens often, follows the same steps and has a person who can review every output. Drafting first replies to inquiries and summarizing calls are common starting points. Score your options on volume, sameness, cost of a mistake and who reviews.",
+      },
+      {
+        q: "Is it safe to use AI with client data?",
+        a: "Only after you've checked the tool's data terms and your own obligations, especially for health or financial information. Until then, test with no client or patient names. Keep systems in your own accounts so you control where the data goes.",
+      },
+      {
+        q: "Do I need an AI agent or an automation?",
+        a: "Most small businesses need an automation first: fixed steps that run the same way every time. An AI agent makes sense when the work needs some decisions, like reading an inquiry and choosing a reply, and the process is already documented. Many good systems are automations with one or two AI steps inside.",
+      },
+      {
+        q: "Do I need technical staff to run AI automation?",
+        a: "No. The systems should live in your own accounts, documented so your team can follow them. Someone needs to own each workflow and review its output, and that's an operations role, not an engineering one.",
+      },
+    ],
+    related: {
+      services: ["ai-automation", "ai-agents", "business-process-automation"],
+      cases: ["supplement-email-program"],
+      guides: ["founder-dependent-business", "lead-follow-up-automation"],
+      integrations: ["n8n"],
+    },
+  },
+];
