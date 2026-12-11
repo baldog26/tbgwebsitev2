@@ -11,6 +11,10 @@
 .tbg-sys-btn:hover { background: var(--vis-muted); }
 .tbg-sys-btn:disabled { opacity: 0.6; cursor: default; }
 .tbg-sys-btn svg { width: 14px; height: 14px; }
+.tbg-sys-btn-sm { font-size: 10px; padding: 0 8px; }
+.tbg-sys-btn-primary { border-color: var(--tone-primary); background: var(--tone-primary); color: var(--tone-on-primary); }
+.tbg-sys-btn-primary:hover { background: var(--tone-primary); filter: brightness(1.1); }
+.tbg-sys-btn-ghost { border-color: transparent; }
 .tbg-sys-canvas { overflow-x: auto; background-color: var(--tone-bg); background-image: radial-gradient(var(--tone-line) 1px, transparent 1px); background-size: 16px 16px; }
 .tbg-sys-canvas svg.tbg-sys-graph { display: block; width: 100%; min-width: 700px; height: 440px; }
 .tbg-sys-node { width: 112px; height: 106px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 5px; border: 1px solid var(--tone-line); border-radius: 8px; background: var(--tone-surface); color: var(--tone-fg); font-size: 11px; line-height: 1.25; text-align: center; cursor: pointer; }
