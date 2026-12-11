@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { kindHub, relatedEntries, entryPath } from "@/content/registry";
 import { applyHref, site } from "@/content/site";
 import type { Entry, Kind } from "@/content/types";
@@ -7,6 +8,7 @@ import { ContentSectionView, TableOfContents } from "@/design-system/components/
 import { EntryGrid, StatRow } from "@/design-system/components/Cards";
 import { CTABand, CTAInline } from "@/design-system/components/CTACard";
 import { FAQ } from "@/design-system/components/FAQ";
+import { caseVisual } from "@/design-system/components/visuals/case-visuals";
 import { Arrow, ButtonLink, Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
 import { entryLd, JsonLd, webPageLd } from "@/lib/seo/jsonld";
 
@@ -30,7 +32,11 @@ const relatedTitles = {
 
 const relatedKind = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide" } as const satisfies Record<keyof typeof relatedTitles, Kind>;
 
-export function EntryTemplate({ entry }: { entry: Entry }) {
+/**
+ * `visual` is an optional slot shown between the hero and the content, for case studies only.
+ * When it isn't passed, case pages fall back to the slug registry in visuals/case-visuals.
+ */
+export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactNode }) {
   const path = entryPath(entry);
   const hub = kindHub[entry.kind];
   const cfg = config[entry.kind];
@@ -40,6 +46,7 @@ export function EntryTemplate({ entry }: { entry: Entry }) {
   // Mid-page CTA goes after the second section on commercial pages and after the first third on guides.
   const midIndex = entry.kind === "guide" ? Math.max(1, Math.floor(entry.sections.length / 3)) : Math.min(2, entry.sections.length - 1);
   const isArticle = entry.kind === "guide" || entry.kind === "case";
+  const caseVisualNode = entry.kind === "case" ? (visual ?? caseVisual(entry)) : null;
 
   return (
     <>
@@ -70,6 +77,12 @@ export function EntryTemplate({ entry }: { entry: Entry }) {
           {entry.stats.length > 0 && <StatRow items={entry.stats} className="mt-14 border-t border-line pt-10" />}
         </Container>
       </Section>
+
+      {caseVisualNode && (
+        <Section as="div" tone="dark-alt" spacing="md">
+          <Container>{caseVisualNode}</Container>
+        </Section>
+      )}
 
       <Section tone="light" spacing="lg" id="content">
         <Container className={cfg.toc ? "grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)]" : ""}>

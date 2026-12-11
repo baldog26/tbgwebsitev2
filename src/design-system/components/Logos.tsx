@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { cx } from "../primitives";
 
 /** Client marks from the live site. Names are alt text; logos are decorative-adjacent proof, not links. */
 export const clientLogos = [
@@ -22,27 +21,5 @@ export function LogoMarquee() {
         ))}
       </ul>
     </div>
-  );
-}
-
-export const toolLogos: Array<[string, string]> = [
-  ["clickup.svg", "ClickUp"], ["hubspot.svg", "HubSpot"], ["n8n.svg", "n8n"], ["zapier.svg", "Zapier"], ["make.svg", "Make"], ["slack.svg", "Slack"],
-  ["notion.svg", "Notion"], ["asana.svg", "Asana"], ["airtable.svg", "Airtable"], ["google.png", "Google Workspace"], ["microsoft.png", "Microsoft 365"], ["monday.png", "monday.com"],
-  ["salesforce.svg", "Salesforce"], ["highlevel.png", "HighLevel"], ["calendly.svg", "Calendly"], ["zoom.svg", "Zoom"], ["shopify.svg", "Shopify"], ["stripe.svg", "Stripe"],
-  ["quickbooks.svg", "QuickBooks"], ["klaviyo.svg", "Klaviyo"], ["circle.svg", "Circle"], ["kajabi.png", "Kajabi"], ["servicetitan.png", "ServiceTitan"], ["jobber.png", "Jobber"],
-  ["procore.png", "Procore"], ["mindbody.png", "Mindbody"], ["simplepractice.png", "SimplePractice"], ["gusto.png", "Gusto"], ["claude.svg", "Claude"], ["openai.svg", "OpenAI"],
-];
-
-export function ToolGrid({ className, limit }: { className?: string; limit?: number }) {
-  const items = limit ? toolLogos.slice(0, limit) : toolLogos;
-  return (
-    <ul className={cx("grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-6", className)}>
-      {items.map(([file, name]) => (
-        <li key={file} className="flex flex-col items-center justify-center gap-2 rounded-md border border-line bg-sand-50 px-3 py-4 text-center">
-          <Image src={`/images/tools/${file}`} alt="" width={36} height={36} className="h-8 w-8 object-contain" />
-          <span className="text-xs text-ink-900">{name}</span>
-        </li>
-      ))}
-    </ul>
   );
 }

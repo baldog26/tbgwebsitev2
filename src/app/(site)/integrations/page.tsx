@@ -1,6 +1,6 @@
 import { entries } from "@/content/registry";
 import { staticPages } from "@/content/pages";
-import { ToolGrid } from "@/design-system/components/Logos";
+import { ToolStack } from "@/design-system/components/visuals/ToolStack";
 import { Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
 import { staticMetadata } from "@/lib/seo/routes";
 import { HubTemplate } from "@/templates/HubTemplate";
@@ -23,12 +23,12 @@ export default function IntegrationsHub() {
         { q: "What if a tool has no integration?", a: "We use its API, webhooks or custom code. If a tool has no access at all, we'll tell you on the Leak Review and suggest a workaround." },
       ]}
     >
-      <Section tone="light" spacing="lg" labelledBy="stack">
+      <Section tone="dark" spacing="lg" labelledBy="stack">
         <Container>
           <Eyebrow>Your stack</Eyebrow>
           <Heading level={2} id="stack" className="mb-4">Plus the tools you already pay for</Heading>
-          <Text muted className="mb-10">A sample of the platforms we work in. Plus thousands more through APIs, custom code and webhooks.</Text>
-          <ToolGrid />
+          <Text muted className="mb-8">A sample of the platforms we work in. Filter by industry to see what teams like yours usually run.</Text>
+          <ToolStack />
         </Container>
       </Section>
     </HubTemplate>

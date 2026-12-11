@@ -3,7 +3,8 @@ import Link from "next/link";
 import { entries } from "@/content/registry";
 import { staticPages } from "@/content/pages";
 import { Breadcrumbs } from "@/design-system/components/Breadcrumbs";
-import { EntryGrid } from "@/design-system/components/Cards";
+import { EntryCard } from "@/design-system/components/Cards";
+import { AboutProofVisual } from "@/design-system/components/visuals/AboutProofVisual";
 import { CTABand } from "@/design-system/components/CTACard";
 import { Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
 import { ids, JsonLd, webPageLd } from "@/lib/seo/jsonld";
@@ -53,7 +54,14 @@ export default function AboutPage() {
       <Section tone="dark-alt" spacing="lg" labelledBy="about-work">
         <Container>
           <Heading level={2} id="about-work" className="mb-10">What that looks like</Heading>
-          <EntryGrid items={entries("case")} />
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {entries("case").map((e) => (
+              <li key={e.slug} className="flex flex-col">
+                <AboutProofVisual slug={e.slug} className="mb-4" />
+                <div className="flex-1"><EntryCard entry={e} /></div>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 

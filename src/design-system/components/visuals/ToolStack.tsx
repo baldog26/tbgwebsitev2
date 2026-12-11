@@ -36,7 +36,10 @@ function ToolTile({ tool, highlighted }: { tool: ToolLogo; highlighted: boolean 
  */
 export function ToolStack({ className }: { className?: string }) {
   const [industry, setIndustry] = useState("all");
-  const active = toolLogos.filter((t) => isToolHighlighted(t.name, industry)).length;
+  // With a filter on, the tools that fit move to the front; the rest stay, dimmed.
+  const lit = toolLogos.filter((t) => isToolHighlighted(t.name, industry));
+  const ordered = industry === "all" ? toolLogos : [...lit, ...toolLogos.filter((t) => !lit.includes(t))];
+  const active = lit.length;
   return (
     <div className={className}>
       <div className="-mx-6 mb-5 flex gap-1.5 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label="Show tools by industry">
@@ -56,7 +59,7 @@ export function ToolStack({ className }: { className?: string }) {
         ))}
       </div>
       <ul aria-label="Tools and apps we build in" className="grid grid-cols-4 gap-1 sm:grid-cols-6 sm:gap-2 lg:grid-cols-10">
-        {toolLogos.map((tool) => <ToolTile key={tool.name} tool={tool} highlighted={isToolHighlighted(tool.name, industry)} />)}
+        {ordered.map((tool) => <ToolTile key={tool.name} tool={tool} highlighted={isToolHighlighted(tool.name, industry)} />)}
       </ul>
       <p className="mt-5 text-sm text-muted" aria-live="polite">
         {industry === "all" ? `${toolLogos.length} of the tools we build in.` : `${active} of these fit ${toolIndustryFilters.find((f) => f.id === industry)?.name.toLowerCase()}.`} Plus thousands more through APIs, custom code and webhooks.

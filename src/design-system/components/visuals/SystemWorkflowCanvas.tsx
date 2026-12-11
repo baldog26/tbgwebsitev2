@@ -88,7 +88,7 @@ export function SystemWorkflowCanvas({ kind }: { kind: SystemKind }) {
           </aside>
         )}
       </div>
-      <div className="flex justify-between border-t border-line px-4 py-2 text-[10px] text-muted"><span>{graph.nodes.length} nodes / {graph.edges.length} connections</span><span>Sample environment</span></div>
+      <div className="flex justify-between border-t border-line px-4 py-2 text-[10px] text-muted"><span>{graph.nodes.length} nodes / {graph.edges.length} connections<span className="md:hidden"> / swipe the canvas</span></span><span>Sample environment</span></div>
     </div>
   );
 }

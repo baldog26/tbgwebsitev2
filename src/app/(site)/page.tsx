@@ -1,12 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { entries } from "@/content/registry";
+import { entries, entryPath } from "@/content/registry";
 import { staticPages } from "@/content/pages";
 import { applyHref, site } from "@/content/site";
-import { EntryGrid, FeatureCard, StatRow } from "@/design-system/components/Cards";
+import { EntryGrid, FeatureCard } from "@/design-system/components/Cards";
 import { CTABand } from "@/design-system/components/CTACard";
 import { FAQ } from "@/design-system/components/FAQ";
-import { LogoMarquee, ToolGrid } from "@/design-system/components/Logos";
+import { LogoMarquee } from "@/design-system/components/Logos";
+import { IndustryShowcase } from "@/design-system/components/visuals/IndustryShowcase";
+import { OperatingMaps } from "@/design-system/components/visuals/OperatingMaps";
+import { SystemExamples } from "@/design-system/components/visuals/SystemExamples";
+import { ToolStack } from "@/design-system/components/visuals/ToolStack";
 import { Arrow, ButtonLink, Container, Eyebrow, Grid, Heading, Section, Text } from "@/design-system/primitives";
 import { JsonLd, webPageLd } from "@/lib/seo/jsonld";
 import { staticMetadata } from "@/lib/seo/routes";
@@ -33,16 +37,9 @@ const process = [
   ["Run", "Optional ongoing support, like a fractional operations team without the hire."],
 ] as const;
 
-const sample = [
-  ["9:14 AM", "Website inquiry received: Sample lead 01, requesting a quote for 3 properties.", "Automated"],
-  ["9:14 AM", "Logged in the CRM. Source: website. Tagged: commercial, 3 properties.", "Automated"],
-  ["9:15 AM", "First reply sent in your voice with a link to book a call.", "AI"],
-  ["9:15 AM", "Flagged to your sales lead: high-value inquiry, 3 properties.", "Person"],
-  ["11:40 AM", "Sample lead 01 booked Wednesday at 2 PM. Pipeline updated.", "Automated"],
-] as const;
-
 export default function HomePage() {
   const cases = entries("case");
+  const services = entries("service");
   return (
     <>
       <JsonLd data={webPageLd("/", p.title, p.description)} />
@@ -70,51 +67,43 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Section tone="dark" spacing="lg" labelledBy="services-heading">
+      <Section tone="light" spacing="lg" labelledBy="services-heading">
         <Container>
-          <div className="mb-12 max-w-3xl">
+          <div className="mb-10 max-w-3xl">
             <Eyebrow>What we build</Eyebrow>
-            <Heading level={2} id="services-heading">Operations rebuilt as software your team actually uses.</Heading>
-            <Text muted className="mt-5">Each system runs inside the tools your team already uses. AI handles the routine steps, and anything unusual goes to the right person.</Text>
+            <Heading level={2} id="services-heading" accent>Operations rebuilt as software your team actually uses.</Heading>
+            <Text muted className="mt-5">Each one runs inside the tools your team already uses. AI handles the routine steps, and anything unusual goes to the right person.</Text>
           </div>
-          <EntryGrid items={entries("service")} />
-          <p className="mt-8"><Link href="/services" className="inline-flex items-center gap-2 text-accent hover:underline">All services <Arrow /></Link></p>
+          <SystemExamples />
+          <div className="mt-14 border-t border-line pt-8">
+            <p className="mb-4 text-eyebrow font-medium uppercase tracking-[0.2em] text-muted">Services</p>
+            <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((e) => (
+                <li key={e.slug}>
+                  <Link href={entryPath(e)} className="group flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-fg hover:text-accent">
+                    {e.name} <span className="text-accent transition-transform group-hover:translate-x-1"><Arrow /></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6"><Link href="/services" className="inline-flex items-center gap-2 text-accent hover:underline">All services <Arrow /></Link></p>
+          </div>
         </Container>
       </Section>
 
-      <Section tone="light" spacing="lg" labelledBy="sample-heading">
-        <Container className="grid gap-12 lg:grid-cols-2 lg:items-start">
-          <div>
-            <Eyebrow>Example with sample data</Eyebrow>
-            <Heading level={2} id="sample-heading">A new lead on a Monday morning</Heading>
-            <Text muted className="mt-5">New inquiries wait because follow-up depends on someone remembering. Here&apos;s the same inquiry when the system owns the next step. Sample data, not a real client.</Text>
-            <StatRow className="mt-10 lg:grid-cols-3" items={[{ value: "1 minute", label: "to first reply" }, { value: "0 minutes", label: "of manual admin" }, { value: "Call booked", label: "as the next step" }]} />
-            <p className="mt-8"><Link href="/services/crm-lead-follow-up-automation" className="inline-flex items-center gap-2 text-accent hover:underline">How CRM and lead follow-up automation works <Arrow /></Link></p>
-          </div>
-          <ol className="space-y-3">
-            {sample.map(([time, text, who]) => (
-              <li key={text} className="grid grid-cols-[4.5rem_1fr] gap-4 rounded-md border border-line bg-surface p-4">
-                <span className="font-display text-sm text-accent">{time}</span>
-                <span><span className="block text-fg">{text}</span><span className="mt-1 inline-block text-xs uppercase tracking-[0.16em] text-muted">{who}</span></span>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </Section>
-
-      <Section tone="tint" spacing="lg" labelledBy="also-build">
+      <Section tone="tint" spacing="md" labelledBy="also-build">
         <Container>
           <Eyebrow>By department</Eyebrow>
-          <Heading level={2} id="also-build" className="mb-10">We also build</Heading>
-          <dl className="grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <Heading level={2} size="h3" id="also-build" className="mb-8">We also build</Heading>
+          <dl className="grid gap-x-12 gap-y-5 md:grid-cols-2">
             {departments.map(([dept, items]) => (
-              <div key={dept} className="border-t border-line pt-4">
-                <dt className="font-display text-xl">{dept}</dt>
-                <dd className="mt-1.5 text-muted">{items}</dd>
+              <div key={dept} className="grid gap-x-4 gap-y-1 sm:grid-cols-[7.5rem_1fr]">
+                <dt className="text-sm font-medium text-accent">{dept}</dt>
+                <dd className="text-sm leading-relaxed text-muted">{items}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-8 text-muted">And many more.</p>
+          <p className="mt-6 text-sm text-muted">And many more.</p>
         </Container>
       </Section>
 
@@ -122,26 +111,68 @@ export default function HomePage() {
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow>How we work</Eyebrow>
-            <Heading level={2} id="process-heading">From the first conversation to ongoing support</Heading>
+            <Heading level={2} id="process-heading" accent>From the first conversation to ongoing support</Heading>
           </div>
           <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
             {process.map(([title, text], i) => (
-              <li key={title} className="rounded-md border border-line bg-surface p-6">
+              <li key={title} className="border-t border-primary/60 pt-5">
                 <p className="mb-3 font-display text-sm text-accent">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="text-xl">{title}</h3>
+                <h3 className="text-xl text-accent">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                {title === "Map" && <p className="mt-3"><a href="#living-map" className="text-sm text-accent hover:underline">See what a map looks like</a></p>}
               </li>
             ))}
           </ol>
-          <p className="mt-8"><Link href="/how-it-works" className="inline-flex items-center gap-2 text-accent hover:underline">How it works, step by step <Arrow /></Link></p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <ButtonLink href={applyHref("home-process")}>{site.cta.label} <Arrow /></ButtonLink>
+            <Link href="/how-it-works" className="inline-flex items-center gap-2 text-accent hover:underline">How it works, step by step <Arrow /></Link>
+          </div>
         </Container>
       </Section>
 
-      <Section tone="light" spacing="lg" labelledBy="proof-heading">
+      <Section tone="light" spacing="lg" id="living-map" labelledBy="maps-heading" className="scroll-mt-24">
+        <Container>
+          <div className="mb-8 max-w-3xl">
+            <Eyebrow>Example maps</Eyebrow>
+            <Heading level={2} id="maps-heading" accent>What your map looks like.</Heading>
+            <Text muted className="mt-5">Whatever you need solved gets a map like this. We walk through it together and you approve it before we build anything. Every build is custom, so yours won&apos;t look exactly like these.</Text>
+          </div>
+          <OperatingMaps />
+        </Container>
+      </Section>
+
+      <Section tone="dark" spacing="lg" labelledBy="tools-heading">
+        <Container>
+          <Eyebrow>Your stack</Eyebrow>
+          <Heading level={2} id="tools-heading" accent className="mb-4 max-w-3xl">We work in the tools you already use.</Heading>
+          <Text muted className="mb-8">No new software you have to buy. Plus anything else through APIs, custom code and webhooks. See how we build in <Link href="/integrations/klaviyo" className="text-accent underline underline-offset-4">Klaviyo</Link>, <Link href="/integrations/n8n" className="text-accent underline underline-offset-4">n8n</Link>, <Link href="/integrations/zapier" className="text-accent underline underline-offset-4">Zapier</Link>, <Link href="/integrations/clickup" className="text-accent underline underline-offset-4">ClickUp</Link> and <Link href="/integrations/hubspot" className="text-accent underline underline-offset-4">HubSpot</Link>.</Text>
+          <ToolStack />
+          <p className="mt-6"><Link href="/integrations" className="inline-flex items-center gap-2 text-accent hover:underline">All integrations <Arrow /></Link></p>
+        </Container>
+      </Section>
+
+      <Section tone="light" spacing="lg" labelledBy="industries-heading">
+        <Container>
+          <div className="mb-12 max-w-3xl">
+            <Eyebrow>Industries</Eyebrow>
+            <Heading level={2} id="industries-heading" accent>Industries we serve</Heading>
+          </div>
+          <IndustryShowcase applyHref={applyHref("home-industries")} />
+          <p className="mx-auto mt-12 max-w-[65ch] text-center text-muted md:text-lg">Every industry calls it something different. The leaks look the same.</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Industry pages">
+            {entries("industry").map((e) => (
+              <li key={e.slug}><Link href={entryPath(e)} className="inline-flex min-h-10 items-center rounded-sm border border-line px-3 text-sm text-muted hover:border-accent hover:text-accent">{e.name}</Link></li>
+            ))}
+            <li><Link href="/industries" className="inline-flex min-h-10 items-center gap-2 px-3 text-sm text-accent hover:underline">All industries <Arrow /></Link></li>
+          </ul>
+        </Container>
+      </Section>
+
+      <Section tone="dark" spacing="lg" labelledBy="proof-heading">
         <Container>
           <div className="mb-12 max-w-3xl">
             <Eyebrow>Proof</Eyebrow>
-            <Heading level={2} id="proof-heading">What changes when the work stops waiting on one person.</Heading>
+            <Heading level={2} id="proof-heading" accent>What changes when the work stops waiting on one person.</Heading>
           </div>
           <EntryGrid items={cases.slice(0, 3)} />
           <div className="mt-10 rounded-md border-l-2 border-primary bg-surface p-6">
@@ -152,26 +183,7 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Section tone="dark-alt" spacing="lg" labelledBy="industries-heading">
-        <Container>
-          <div className="mb-12 max-w-3xl">
-            <Eyebrow>Industries</Eyebrow>
-            <Heading level={2} id="industries-heading">Every industry calls it something different. The leaks look the same.</Heading>
-          </div>
-          <EntryGrid items={entries("industry")} />
-        </Container>
-      </Section>
-
-      <Section tone="light" spacing="lg" labelledBy="tools-heading">
-        <Container>
-          <Eyebrow>Your stack</Eyebrow>
-          <Heading level={2} id="tools-heading" className="mb-4">We work in the tools you already use.</Heading>
-          <Text muted className="mb-10">No new software you have to buy. Plus anything else through APIs, custom code and webhooks. See how we build in <Link href="/integrations/n8n" className="text-accent underline underline-offset-4">n8n</Link>, <Link href="/integrations/zapier" className="text-accent underline underline-offset-4">Zapier</Link>, <Link href="/integrations/clickup" className="text-accent underline underline-offset-4">ClickUp</Link> and <Link href="/integrations/hubspot" className="text-accent underline underline-offset-4">HubSpot</Link>.</Text>
-          <ToolGrid limit={18} />
-        </Container>
-      </Section>
-
-      <Section tone="dark" spacing="lg" labelledBy="about-heading">
+      <Section tone="dark-alt" spacing="lg" labelledBy="about-heading">
         <Container className="grid gap-10 md:grid-cols-[16rem_1fr] md:items-center">
           <Image src="/images/baldo-garza.jpg" alt="Baldo Garza, founder of TBG" width={400} height={400} className="w-48 rounded-md md:w-64" />
           <div>
@@ -196,7 +208,7 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      <Section tone="dark-alt" spacing="lg" labelledBy="guides-heading">
+      <Section tone="dark" spacing="lg" labelledBy="guides-heading">
         <Container>
           <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-3xl">
