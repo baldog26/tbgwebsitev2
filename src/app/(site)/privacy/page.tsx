@@ -31,13 +31,14 @@ export default function PrivacyPage() {
           <h2>How we use it</h2>
           <p>To review your application, prepare for your call, send what you asked for and reply when you write back or book a call. When you sign up for a guide or the newsletter, we add your email to Ops &amp; Om through Beehiiv. You can unsubscribe anytime. We don&apos;t sell your information.</p>
           <h2>Site analytics</h2>
-          <p>We use Microsoft Clarity for session analytics. It records clicks, scrolls and page interactions to help us improve the site.</p>
+          <p>We use Google Analytics to measure visits, the pages people read and where they came from, and Microsoft Clarity for session analytics, which records clicks, scrolls and page interactions. Both help us improve the site.</p>
           <h2>Who helps us run this</h2>
           <ul>
             <li><em>Vercel</em> hosts this website.</li>
             <li><em>Lovable Cloud</em> stores Leak Review applications and earlier Business Leak Finder results.</li>
             <li><em>Anthropic</em> wrote the personal part of earlier Business Leak Finder plans. Anthropic says it doesn&apos;t use inputs and outputs from its commercial API to train its models by default.</li>
             <li><em>Beehiiv</em> handles Ops &amp; Om sign-ups, welcome emails, newsletter delivery and the newsletter archive.</li>
+            <li><em>Google Analytics</em> measures site traffic.</li>
             <li><em>Microsoft Clarity</em> records session interactions for site analytics.</li>
             <li><em>Cloudflare</em> runs a quick bot check on our forms.</li>
             <li><em>Calendly</em> handles Leak Review booking.</li>

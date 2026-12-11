@@ -33,5 +33,5 @@ All new page copy is a **DRAFT**. It was written from the live site, the tbg-bra
 - [ ] Set the Vercel env vars: Supabase URL and anon key, plus `BEEHIIV_API_KEY` and `TURNSTILE_SECRET_KEY` copied from the Lovable project secrets.
 - [ ] Add the Vercel preview hostname to the Turnstile widget's allowed hostnames (Cloudflare dashboard). The bot check only passes on listed hostnames, so applications on preview URLs fail without it.
 - [ ] Submit one test application and one Desk opt-in on the preview.
-- [ ] Decide on GA4: there is no GA4 tag on the live site today. Set `NEXT_PUBLIC_GA_ID` to add one.
+- [x] GA4: G-RMK3F6RMX8 (property "The Baldo Garza") set in Vercel for production.
 - [ ] After cutover: submit the sitemap in Search Console and request indexing for `/`, `/services` and each service page.
