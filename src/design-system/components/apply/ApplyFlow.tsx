@@ -2,7 +2,7 @@
 // Ported from the Lovable site (src/pages/Apply.tsx, components/leakReview/Questions.tsx, FitCalendar.tsx).
 // 10 steps, early exits, Turnstile, apply-submit edge function, Calendly for fits.
 import { useCallback, useEffect, useRef, useState } from "react";
-import { APPLICATION_STORE_KEY, calendlyUrl, earlyDecision, emptyAnswers, OPTIONS, stepError, validateApplication, type Answers, type ResultCard, type Route } from "@/lib/leakReview/application";
+import { APPLICATION_STORE_KEY, calendlyUrl, earlyDecision, emptyAnswers, launchParams, OPTIONS, stepError, validateApplication, type Answers, type ResultCard, type Route } from "@/lib/leakReview/application";
 import { invokeFunction } from "@/lib/leakReview/supabase";
 import { Button, cx } from "../../primitives";
 import { BotCheck } from "../forms/BotCheck";
@@ -12,7 +12,7 @@ type State = { step: number; answers: Answers; src: string; mc: string; utm: Rec
 
 const serverState: State = { step: 0, answers: { ...emptyAnswers }, src: "direct", mc: "", utm: {}, submissionKey: "", accessToken: "", outcome: null, subscribed: false };
 
-function initialState(): State {
+function initialState(search: string): State {
   try {
     const raw = sessionStorage.getItem(APPLICATION_STORE_KEY);
     if (raw) {
@@ -20,11 +20,8 @@ function initialState(): State {
       if (Number.isInteger(s.step) && s.step >= 0 && s.step <= 10 && s.answers && typeof s.answers.name === "string" && Array.isArray(s.answers.leaks) && typeof s.accessToken === "string" && s.utm) return { ...s, mc: s.mc ?? "" };
     }
   } catch { /* storage may be unavailable */ }
-  const p = new URLSearchParams(window.location.search);
-  const rawMc = p.get("mc") || "";
-  const utm: Record<string, string> = {};
-  p.forEach((value, key) => { if (/^utm_[a-z_]+$/.test(key)) utm[key] = value.slice(0, 200); });
-  return { step: 0, answers: { ...emptyAnswers, name: (p.get("name") || "").slice(0, 100), email: (p.get("email") || "").slice(0, 254) }, src: (p.get("src") || "direct").slice(0, 100), mc: /^\d{1,30}$/.test(rawMc) ? rawMc : "", utm, submissionKey: crypto.randomUUID(), accessToken: crypto.randomUUID(), outcome: null, subscribed: false };
+  const launch = launchParams(search);
+  return { step: 0, answers: { ...emptyAnswers, name: launch.name, email: launch.email }, src: launch.src, mc: launch.mc, utm: launch.utm, submissionKey: crypto.randomUUID(), accessToken: crypto.randomUUID(), outcome: null, subscribed: false };
 }
 
 const prompts = ["About you", "What kind of business is it?", "What's your annual revenue?", "How many people are on your team, including contractors?", "Where does work wait on you most?", "About how many hours a week do you personally spend on those?", "What does your team use today?", "What have you already tried?", "If this isn't fixed in the next 90 days, what will you have to do instead?", "Last step"];
@@ -64,7 +61,7 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
   return (
     <>
       <h2 className="mb-8 text-[1.875rem] leading-tight md:text-[2.5rem]">{prompts[step - 1]}</h2>
-      {step === 1 && <>{field("name", "Your name", 100)}{field("email", "Email", 254)}{field("business", "Business name", 200)}{field("website", "Website (optional)", 500, true)}<p className="mb-3">Your role</p>{choose("role")}<p className="mb-3 mt-8">How did you hear about me?</p>{choose("source")}{a.source === "Referral" && <div className="mt-6">{field("referrer", "Who referred you? (optional)", 120, true)}</div>}</>}
+      {step === 1 && <>{field("name", "Your name", 100)}{field("email", "Email", 254)}{field("business", "Business name", 200)}{field("website", "Website (optional)", 500, true)}<p className="mb-3">Your role</p>{choose("role")}<p className="mb-3 mt-8">How did you hear about us?</p>{choose("source")}{a.source === "Referral" && <div className="mt-6">{field("referrer", "Who referred you? (optional)", 120, true)}</div>}</>}
       {step === 2 && choose("businessType")}
       {step === 3 && choose("revenue")}
       {step === 4 && choose("team")}
@@ -98,7 +95,7 @@ function FitCalendar({ answers, utm, bookingNotes, sourceNotes }: { answers: Ans
   return <div ref={box} className="mt-8 h-[800px] w-full min-w-0" aria-label="Leak Review booking calendar" />;
 }
 
-export function ApplyFlow() {
+export function ApplyFlow({ search = "" }: { search?: string }) {
   const [state, setState] = useState<State>(serverState);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
@@ -109,11 +106,17 @@ export function ApplyFlow() {
   const onToken = useCallback((value: string) => setToken(value), []);
   const heading = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- restore saved progress after hydration
-  useEffect(() => { setState(initialState()); setReady(true); }, []);
+  useEffect(() => { setState(initialState(search)); setReady(true); }, [search]);
   const pendingEarly = state.step >= 3 && state.step <= 4 && Boolean(earlyDecision(state.answers));
   const needsBot = !state.outcome && (pendingEarly || state.step === 10);
   useEffect(() => { if (!ready) return; try { sessionStorage.setItem(APPLICATION_STORE_KEY, JSON.stringify(state)); } catch { /* keep component state */ } }, [state, ready]);
-  useEffect(() => { if (!ready) return; heading.current?.focus({ preventScroll: true }); window.scrollTo({ top: 0 }); }, [state.step, state.outcome, ready]);
+  useEffect(() => {
+    if (!ready) return;
+    heading.current?.focus({ preventScroll: true });
+    const scroller = heading.current?.closest("[data-apply-scroll]");
+    if (scroller instanceof HTMLElement) scroller.scrollTo({ top: 0 });
+    else window.scrollTo({ top: 0 });
+  }, [state.step, state.outcome, ready]);
 
   const update = (patch: Partial<Answers>) => { setError(""); setState((s) => ({ ...s, answers: { ...s.answers, ...patch } })); };
   const submit = async () => {

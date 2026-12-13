@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Inter } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import { site } from "@/content/site";
+import { ApplyModal } from "@/design-system/components/apply/ApplyModal";
 import { JsonLd, organizationLd, personLd, websiteLd } from "@/lib/seo/jsonld";
 import "./globals.css";
 
@@ -29,7 +31,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-US" className={`${inter.variable} ${geist.variable}`}>
       <body>
-        {children}
+        <div id="site-content">{children}</div>
+        <Suspense fallback={null}><ApplyModal /></Suspense>
         <JsonLd data={[organizationLd(), personLd(), websiteLd()]} />
         {CLARITY_ID && (
           <Script id="clarity" strategy="lazyOnload">{`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}</Script>

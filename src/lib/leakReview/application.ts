@@ -111,6 +111,30 @@ export function validateApplication(raw: unknown): Answers {
   if (a.source !== "Referral") a.referrer = "";
   return a;
 }
+/** Query values the application reads from /apply or from a CTA href. */
+export function launchParams(search: string) {
+  const p = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const utm: Record<string, string> = {};
+  p.forEach((value, key) => { if (/^utm_[a-z_]+$/.test(key)) utm[key] = value.slice(0, 200); });
+  const rawMc = p.get("mc") || "";
+  return {
+    src: (p.get("src") || "direct").slice(0, 100),
+    mc: /^\d{1,30}$/.test(rawMc) ? rawMc : "",
+    utm,
+    name: (p.get("name") || "").slice(0, 100),
+    email: (p.get("email") || "").slice(0, 254),
+  };
+}
+/** Search string for an in-site /apply link, or null when the href should navigate normally. */
+export function applySearchFromHref(href: string, base = "https://thebaldogarza.com"): string | null {
+  try {
+    const url = new URL(href, base);
+    if (url.origin !== new URL(base).origin || url.pathname !== "/apply") return null;
+    return url.search;
+  } catch {
+    return null;
+  }
+}
 export function calendlyUrl(a: Answers, utm: Record<string, string>, bookingNotes: string, sourceNotes: string): string {
   const u = new URL(CALENDLY_URL);
   u.searchParams.set("name", a.name); u.searchParams.set("email", a.email); u.searchParams.set("a1", bookingNotes); u.searchParams.set("a2", sourceNotes);

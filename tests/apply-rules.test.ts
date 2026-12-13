@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { calendlyUrl, emptyAnswers, NOT_FIT_WORKSHOP_TAG, offerTier, OPTIONS, routeApplication, validateApplication, type Answers } from "@/lib/leakReview/application";
+import { applySearchFromHref, calendlyUrl, emptyAnswers, launchParams, NOT_FIT_WORKSHOP_TAG, offerTier, OPTIONS, routeApplication, validateApplication, type Answers } from "@/lib/leakReview/application";
 
 const fit: Answers = {
   ...emptyAnswers,
@@ -58,6 +59,25 @@ describe("routing", () => {
     expect(() => validateApplication({ ...fit, revenue: "Over $5M" })).toThrow();
     expect(() => validateApplication({ ...fit, team: "31+" })).toThrow();
     expect(() => validateApplication({ ...fit, budget: "$15,000+" })).toThrow();
+  });
+});
+
+describe("apply launch links", () => {
+  it("asks how you heard about us", () => {
+    const text = readFileSync(new URL("../src/design-system/components/apply/ApplyFlow.tsx", import.meta.url), "utf8");
+    expect(text).toContain("How did you hear about us?");
+    expect(text).not.toContain("How did you hear about me?");
+  });
+  it("keeps src, mc, utm, and prefill from an apply href", () => {
+    const search = applySearchFromHref("/apply?src=how-it-works-hero&mc=42&utm_source=bee&name=Ada&email=ada@example.com");
+    expect(search?.startsWith("?")).toBe(true);
+    expect(launchParams(search ?? "")).toEqual({ src: "how-it-works-hero", mc: "42", utm: { utm_source: "bee" }, name: "Ada", email: "ada@example.com" });
+  });
+  it("leaves other pages and other sites alone", () => {
+    expect(applySearchFromHref("/how-it-works")).toBeNull();
+    expect(applySearchFromHref("https://example.com/apply?src=x")).toBeNull();
+    expect(launchParams("")).toMatchObject({ src: "direct", mc: "" });
+    expect(launchParams("?mc=nope")).toMatchObject({ mc: "" });
   });
 });
 
