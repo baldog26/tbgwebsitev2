@@ -1,6 +1,6 @@
 "use client";
 // Ported from the Lovable site (src/pages/Apply.tsx, components/leakReview/Questions.tsx, FitCalendar.tsx).
-// Behavior is unchanged: 10 steps, early exits, Turnstile, apply-submit edge function, Calendly for fits.
+// 10 steps, early exits, Turnstile, apply-submit edge function, Calendly for fits.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { APPLICATION_STORE_KEY, calendlyUrl, earlyDecision, emptyAnswers, OPTIONS, stepError, validateApplication, type Answers, type ResultCard, type Route } from "@/lib/leakReview/application";
 import { invokeFunction } from "@/lib/leakReview/supabase";
@@ -77,7 +77,7 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
           <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">{Array.from({ length: 10 }, (_, i) => i + 1).map((value) => <button key={value} type="button" aria-pressed={a.importance === value} onClick={() => setAnswers({ importance: value })} className={cx("h-12 rounded-xl border", a.importance === value ? "border-primary bg-primary-fill text-on-primary" : "border-line")}>{value}</button>)}</div>
           <div className="mt-3 flex justify-between text-sm text-muted"><span>1 Not much</span><span>10 A lot</span></div>
         </fieldset></>}
-      {step === 10 && <><p className="mb-4 text-lg">When could you start?</p>{choose("start")}<p className="mb-5 mt-10 text-lg">Most owners come in with one problem and find out it&apos;s connected to three or four others. If we found that here, what would you be ready to invest to fix it properly?</p>{choose("budget")}<p className="mb-5 mt-10 text-lg">Who else needs to say yes?</p>{choose("signoff")}</>}
+      {step === 10 && <><p className="mb-4 text-lg">When could you start?</p>{choose("start")}<p className="mb-5 mt-10 text-lg">Most owners come in with one problem and find out it&apos;s connected to three or four others. If we found that here, would you be ready to invest in fixing it properly?</p>{choose("budget")}<p className="mb-5 mt-10 text-lg">Who else needs to say yes?</p>{choose("signoff")}</>}
     </>
   );
 }
@@ -177,7 +177,7 @@ export function ApplyFlow() {
             </article>
           )}
           <h2 className="mb-6 text-[2.25rem] leading-tight md:text-[3rem]">{o.route === "fit" ? "You're a fit. Pick a time for your Leak Review." : o.route === "review" ? `Thanks, ${firstName}. I'll take it from here.` : `Thanks for taking the time, ${firstName}.`}</h2>
-          <p className="text-lg text-muted">{o.route === "fit" ? "It's a free first conversation about how your business runs, where work waits on you, and what to build first. Whatever we work through is yours to keep." : o.route === "review" ? "I read every application myself. I'll look at your answers and email you about next steps." : "From your answers, a Leak Review isn't the right next step yet. The Build is made for established service businesses with a team behind them."}</p>
+          <p className="text-lg text-muted">{o.route === "fit" ? "It's a free discovery call about how your business runs, where work waits on you, and what to build first." : o.route === "review" ? "I read every application myself. I'll look at your answers and email you about next steps." : "From your answers, a Leak Review isn't the right next step yet. The Build is made for established service businesses with a team behind them. We'll email you when the next AI workshop is scheduled."}</p>
           {o.route === "fit" ? <FitCalendar answers={state.answers} utm={state.utm} bookingNotes={o.booking_notes} sourceNotes={o.source_notes} /> : (
             <div className="mt-10 border-t border-line pt-8">
               {state.subscribed ? <p role="status">You&apos;re in. Watch your inbox.</p> : (

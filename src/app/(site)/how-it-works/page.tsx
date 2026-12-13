@@ -14,11 +14,11 @@ export const metadata = staticMetadata("howItWorks");
 const p = staticPages.howItWorks;
 
 const steps = [
-  { id: "leak-review", title: "Leak Review", text: "You apply, and if it's a fit you pick a time. On a free call, about an hour on Zoom or in person in Austin, we walk through how work really moves through your team, where it stalls and what to build first. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep whether or not we work together." },
-  { id: "map", title: "Map", text: "If we work together, we map the full operation: every step, handoff, tool and owner. You get that living map as a deliverable before we build anything. It becomes the spec we build from, and you approve it first." },
+  { id: "leak-review", title: "Leak Review", text: "You apply, and if it's a fit you pick a time. On a free discovery call, about an hour on Zoom or in person in Austin, we walk through how work really moves through your team, where it stalls and what to build first." },
+  { id: "map", title: "System Map", text: "The Ops & Om System Map is a paid step. We map the full operation: every step, handoff, tool and owner. You approve that living map before we build, and it becomes the spec. The full fee comes off the Build if you start within 30 days." },
   { id: "build", title: "Build", text: "We build the automations, AI agents and systems you approved, inside the tools you already use. You see a working preview before anything in the business changes. Research comes first when rules apply, like I-9s, e-signatures or PTO accrual." },
   { id: "launch", title: "Launch", text: "We put the systems live in your accounts, train your team and hand everything over documented, so it's yours. Launch is remote by default. When it helps, we come on site." },
-  { id: "run", title: "Run", text: "Optional ongoing support, like a fractional operations team without the hire. We keep your systems current as your tools change and can add a new system each month." },
+  { id: "run", title: "Optional Partner", text: "Optional partner support, like a fractional operations team without the hire. We keep your systems current as your tools change and can add a new system each month." },
 ];
 
 export default function HowItWorksPage() {
@@ -34,7 +34,7 @@ export default function HowItWorksPage() {
           <div className="max-w-4xl">
             <Eyebrow>How we work</Eyebrow>
             <Heading level={1} size="display">{p.h1}</Heading>
-            <Text size="lg" className="mt-6">Five steps, in this order. Skipping ahead is the most common reason automation projects stall, so we map before we build and preview before we launch.</Text>
+            <Text size="lg" className="mt-6">Five steps, in this order. Skipping ahead is the most common reason automation projects stall, so the System Map comes before the Build, and you see a preview before launch.</Text>
             <div className="mt-9"><ButtonLink href={applyHref("how-it-works-hero")} size="lg">{site.cta.label} <Arrow /></ButtonLink></div>
             <p className="mt-3 text-sm text-muted">{site.cta.note}</p>
           </div>
@@ -85,8 +85,8 @@ export default function HowItWorksPage() {
       </Section>
 
       <FAQ tone="dark" faqs={[
-        { q: "What happens on the Leak Review?", a: "We walk through how work moves through your team: where it waits on you, what it costs in hours and what to build first. You keep the leak summary, ranked bottlenecks and plan whether or not we work together." },
-        { q: "Why do you map before you build?", a: "Automating a messy process makes the mess faster. The map shows every step, handoff, tool and owner, and becomes the spec you approve before we build anything." },
+        { q: "What happens on the Leak Review?", a: "It's a free discovery call. We walk through how work moves through your team: where it waits on you, what it costs in hours and what to build first." },
+        { q: "Why do you map before you build?", a: "Automating a messy process makes the mess faster. The System Map is a paid step that shows every step, handoff, tool and owner, and it becomes the spec you approve before we build. The full fee comes off the Build if you start within 30 days." },
         { q: "How long until the first system is live?", a: "Usually weeks, not months, once the map is approved. One client's HR portal had version 1 delivered within 30 days." },
         { q: "Do you come on site?", a: "When it helps. We're based in Austin and travel for implementation: typically 2 to 3 days on site to collect access, set systems up and train the team." },
         { q: "What if we stop working together?", a: "Everything lives in your accounts and is documented, so it keeps running. Nothing depends on us staying." },

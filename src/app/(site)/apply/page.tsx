@@ -17,7 +17,7 @@ export default function ApplyPage() {
           <div className="flex justify-center"><Breadcrumbs items={[{ name: "Apply for a Leak Review", path: p.path }]} /></div>
           <Eyebrow align="center">Ops &amp; Om Leak Review</Eyebrow>
           <Heading level={1}>{p.h1}</Heading>
-          <Text muted className="mx-auto mt-6">The Ops &amp; Om Leak Review is a free call where we walk through how your business actually runs, where work waits on you, and what to build first. A short application. If it&apos;s a fit, you&apos;ll pick a call time right after.</Text>
+          <Text muted className="mx-auto mt-6">The Ops &amp; Om Leak Review is a free discovery call where we walk through how your business actually runs, where work waits on you, and what to build first. A short application. If it&apos;s a fit, you&apos;ll pick a call time right after.</Text>
         </div>
         <div className="mt-10"><ApplyFlow /></div>
       </Container>

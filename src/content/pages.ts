@@ -45,7 +45,7 @@ export const staticPages = {
     path: "/how-it-works",
     name: "How it works",
     title: "How It Works: Leak Review to Live Systems",
-    description: "How we work: a free Leak Review, a living map of your operation, then systems built in your tools, launched remotely or on site and supported monthly.",
+    description: "How we work: a free Leak Review discovery call, then a paid System Map. That fee comes off the Build if you start within 30 days.",
     h1: "How we go from where work waits on you to systems that run",
     index: true,
     updated,

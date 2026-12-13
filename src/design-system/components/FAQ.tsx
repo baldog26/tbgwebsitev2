@@ -18,7 +18,7 @@ export function FAQ({ faqs, heading = "Common questions", tone = "light", id = "
           <Heading level={2} id={`${id}-heading`}>{heading}</Heading>
           <div className="tbg-card mt-10 hidden p-6 lg:block">
             <p className="font-medium">Still have a question?</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">Ask it on the Leak Review. It&apos;s free, and you keep the plan either way.</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">Ask it on the Leak Review. It&apos;s a free discovery call.</p>
             <ButtonLink href={applyHref(`${id}-side`)} variant="secondary" className="mt-5">{site.cta.label} <Arrow /></ButtonLink>
           </div>
         </div>

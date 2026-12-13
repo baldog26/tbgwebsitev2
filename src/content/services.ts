@@ -9,11 +9,11 @@ const processSection = (id: string, onSite = true): EntryInput["sections"][numbe
     {
       type: "steps",
       items: [
-        { title: "Leak Review", text: "A free call, about an hour on Zoom or in person in Austin. We walk through how work moves through your team and where it stalls. You leave with a leak summary, ranked bottlenecks and a plan, yours to keep." },
-        { title: "Map", text: "We map every step, handoff, tool and owner. You get the living map before we build anything, and it becomes the spec." },
+        { title: "Leak Review", text: "A free discovery call, about an hour on Zoom or in person in Austin. We walk through how work moves through your team and where it stalls." },
+        { title: "System Map", text: "A paid step. We map every step, handoff, tool and owner. The full fee comes off the Build if you start within 30 days, and the map becomes the spec." },
         { title: "Build", text: "We build the automations, agents and systems you approve, inside the tools you already use. You see a working preview before anything in the business changes." },
         { title: "Launch", text: onSite ? "We put the systems live in your accounts and train your team. Remote by default, or 2 to 3 days on site to collect access, set things up and train people in the room." : "We put the systems live in your accounts, train your team and hand everything over documented." },
-        { title: "Run", text: "Optional monthly support. We keep the systems current as your tools change and can add a new system each month." },
+        { title: "Optional Partner", text: "Optional partner support. We keep the systems current as your tools change and can add a new system each month." },
       ],
     },
   ],
@@ -161,7 +161,7 @@ export const services: EntryInput[] = [
         id: "map-before-you-automate",
         heading: "Why we map before we automate",
         blocks: [
-          { type: "p", text: "Automating a messy process gives you a faster mess. So before we build anything, we map the full operation: every step, handoff, tool and owner. You get that living map as a deliverable, and it becomes the spec we build from." },
+          { type: "p", text: "Automating a messy process gives you a faster mess. So before we build anything, the System Map lays out the full operation: every step, handoff, tool and owner. It's a paid step. The full fee comes off the Build if you start within 30 days, and the map becomes the spec we build from." },
           {
             type: "leads",
             items: [

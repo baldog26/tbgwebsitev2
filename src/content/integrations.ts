@@ -112,7 +112,7 @@ export const integrations: EntryInput[] = [
               },
               {
                 lead: "Handed over.",
-                text: "You get the living map from the Map step plus a walkthrough for whoever maintains it next.",
+                text: "You get the living map from the System Map plus a walkthrough for whoever maintains it next.",
               },
             ],
           },
@@ -149,11 +149,11 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and walk us through what runs today, in n8n or anywhere else, in about 60 minutes. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes on a free discovery call, walking us through what runs today, in n8n or anywhere else, and where it stalls.",
               },
               {
-                title: "Map",
-                text: "Map every trigger, step, tool and owner. The map becomes the build spec.",
+                title: "System Map",
+                text: "Map every trigger, step, tool and owner. The map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -164,7 +164,7 @@ export const integrations: EntryInput[] = [
                 text: "Turn them on in your account, train the team, and document each one.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep them current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -183,7 +183,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "Do you host n8n for us?",
-        a: "Your workflows run in your own n8n account, cloud or self-hosted, so you own them. We help you decide which setup fits during the Map step.",
+        a: "Your workflows run in your own n8n account, cloud or self-hosted, so you own them. We help you decide which setup fits during the System Map.",
       },
       {
         q: "Can n8n run AI agents?",
@@ -191,7 +191,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "How long does an n8n project take?",
-        a: "Scope is set after the Leak Review and the Map step, so it varies. You see a working preview before anything goes live, and nothing launches until you approve it.",
+        a: "Scope is set after the Leak Review and the System Map, so it varies. You see a working preview before anything goes live, and nothing launches until you approve it.",
       },
     ],
     related: {
@@ -367,11 +367,11 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through your Zaps and where they break. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes on a free discovery call, walking us through your Zaps and where they break.",
               },
               {
-                title: "Map",
-                text: "Map every Zap, trigger, app and owner. The map becomes the build spec.",
+                title: "System Map",
+                text: "Map every Zap, trigger, app and owner. The map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -382,7 +382,7 @@ export const integrations: EntryInput[] = [
                 text: "Turn them on, train the team, and document each one.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep them current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -572,11 +572,11 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through how work moves through your workspace today. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes on a free discovery call, walking us through how work moves through your workspace today and where it stalls.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, status and owner. The map becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, status and owner. The map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -587,7 +587,7 @@ export const integrations: EntryInput[] = [
                 text: "Switch the team over, train them, and document everything in your workspace.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep it current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -750,7 +750,7 @@ export const integrations: EntryInput[] = [
           },
           {
             type: "p",
-            text: "Some workflow features depend on your HubSpot subscription. We check what your portal includes during the Map step and design around it.",
+            text: "Some workflow features depend on your HubSpot subscription. We check what your portal includes during the System Map and design around it.",
           },
         ],
       },
@@ -782,11 +782,11 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through how a lead moves from form fill to closed deal. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes on a free discovery call, walking us through how a lead moves from form fill to closed deal and where that stalls.",
               },
               {
-                title: "Map",
-                text: "Map every stage, handoff, email and owner. The map becomes the build spec.",
+                title: "System Map",
+                text: "Map every stage, handoff, email and owner. The map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -797,7 +797,7 @@ export const integrations: EntryInput[] = [
                 text: "Turn them on, train the team, and document each one.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep them current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -816,7 +816,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "Do we need a specific HubSpot plan for workflows?",
-        a: "Some workflow features depend on your HubSpot subscription. We check what your portal includes during the Map step and design around it, or tell you plainly what would need to change.",
+        a: "Some workflow features depend on your HubSpot subscription. We check what your portal includes during the System Map and design around it, or tell you plainly what would need to change.",
       },
       {
         q: "Can HubSpot create projects in ClickUp when a deal closes?",
