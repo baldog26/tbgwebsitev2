@@ -67,7 +67,7 @@ export default function HomePage() {
           <h2 id="trusted" className="mb-8 text-center font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">Trusted by teams like these, since 2016</h2>
           <LogoMarquee />
           <div className="mt-8 flex justify-center">
-            <LovableExpertBadge variant="c" className="h-auto w-40" />
+            <LovableExpertBadge variant="e" className="h-auto w-[104px]" />
           </div>
         </Container>
       </Section>

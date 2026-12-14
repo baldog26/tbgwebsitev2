@@ -70,7 +70,7 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
             {entry.slug === "construction-hr-portal" && (
               <div className="mt-8">
                 <p className="mb-2 text-sm text-muted">Built on Lovable</p>
-                <LovableExpertBadge variant="c" className="h-auto w-40" />
+                <LovableExpertBadge variant="e" className="h-auto w-40" />
               </div>
             )}
             <div className="mt-9 flex flex-wrap items-center gap-4">
