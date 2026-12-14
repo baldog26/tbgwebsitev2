@@ -4,6 +4,7 @@ import { kindHub, relatedEntries, entryPath } from "@/content/registry";
 import { applyHref, site } from "@/content/site";
 import type { Entry, Kind } from "@/content/types";
 import { Breadcrumbs } from "@/design-system/components/Breadcrumbs";
+import { LovableExpertBadge } from "@/design-system/components/LovableExpertBadge";
 import { ContentSectionView, TableOfContents } from "@/design-system/components/Blocks";
 import { EntryGrid, StatRow } from "@/design-system/components/Cards";
 import { CTABand, CTAInline } from "@/design-system/components/CTACard";
@@ -65,6 +66,12 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
                 By <Link href="/about" className="underline underline-offset-4 hover:text-fg">{site.founder.name}</Link>
                 {" · "}Updated <time dateTime={entry.updated}>{new Date(`${entry.updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
               </p>
+            )}
+            {entry.slug === "construction-hr-portal" && (
+              <div className="mt-8">
+                <p className="mb-2 text-sm text-muted">Built on Lovable</p>
+                <LovableExpertBadge variant="c" className="h-auto w-40" />
+              </div>
             )}
             <div className="mt-9 flex flex-wrap items-center gap-4">
               {entry.kind === "guide"
