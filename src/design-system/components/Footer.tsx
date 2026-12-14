@@ -7,6 +7,7 @@ import { ButtonLink, Container } from "../primitives";
 
 /** Sitewide footer: links every hub and every service, so no page is more than two clicks from home. */
 export function Footer() {
+  const linkedIn = site.socials.find((s) => s.label === "LinkedIn")?.href;
   const columns = [
     { title: "Services", links: [{ href: "/services", label: "All services" }, ...entries("service").map((e) => ({ href: entryPath(e), label: e.name }))] },
     { title: "Industries", links: [{ href: "/industries", label: "All industries" }, ...entries("industry").map((e) => ({ href: entryPath(e), label: e.name }))] },
@@ -50,7 +51,17 @@ export function Footer() {
               <Image src="/images/tbg-logo.png" alt="TBG logo" width={32} height={32} />
               <p>© {new Date().getFullYear()} {site.legalName}. {site.tagline}. Based in Austin, Texas. Working with teams across the US.</p>
             </div>
-            <LovableExpertBadge variant="e" className="h-auto w-[120px]" />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <LovableExpertBadge variant="e" className="h-auto w-[120px]" />
+              <a href="https://clickup.com/community/verified-welcome" target="_blank" rel="noopener" className="inline-flex shrink-0">
+                <Image src="/images/badges/clickup-verified-power-user.png" alt="ClickUp Verified Power User" width={805} height={756} className="h-[58px] w-auto" />
+              </a>
+              {linkedIn && (
+                <a href={linkedIn} target="_blank" rel="noopener" className="leading-snug hover:text-fg">
+                  21 Anthropic Claude certifications · incl. Claude Code
+                </a>
+              )}
+            </div>
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {site.socials.map((s) => <li key={s.label}><a href={s.href} rel="me noopener" className="hover:text-fg">{s.label}</a></li>)}
