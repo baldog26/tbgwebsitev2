@@ -13,12 +13,12 @@ export default function PrivacyPage() {
       <Container size="reading">
         <Breadcrumbs items={[{ name: "Privacy", path: staticPages.privacy.path }]} />
         <Heading level={1}>Privacy</Heading>
-        <p className="mt-3 text-sm text-muted">Last updated: December 11, 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: December 14, 2026</p>
         <article className="prose-tbg mt-10">
           <h2>Who we are</h2>
           <p>This site is run by TBG (Baldomero Garza), a business systems practice. Questions about your information go to <a href="mailto:baldo@thebaldogarza.com">baldo@thebaldogarza.com</a>.</p>
           <h2>What this page covers</h2>
-          <p>This website, the earlier Business Leak Finder, the Leak Review application, sign-ups for Ops &amp; Om (our weekly newsletter) and our free guides, and booking the Ops &amp; Om Leak Review.</p>
+          <p>This website, the Ops &amp; Om Leak Review application, sign-ups for Ops &amp; Om (our weekly newsletter) and our free guides, and booking the Ops &amp; Om Leak Review. The Ops &amp; Om Leak Review is a free call about how your business actually runs, where work waits on you, and what to build first. We also still hold submissions from the earlier Business Leak Finder, which is no longer offered.</p>
           <h2>What we collect</h2>
           <ul>
             <li><em>The earlier Business Leak Finder:</em> your answers, the plan it wrote for you, your first name, your email, your website if you added it, and the link you came from. We also kept the time you submitted and the wording of the sign-up line you saw, and your hourly rate if you picked one on your results page.</li>
