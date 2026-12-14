@@ -150,11 +150,11 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a client moves from first inquiry to rebooking. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us on a free discovery call, walking through how a client moves from first inquiry to rebooking and where that stalls.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, tool and owner from intake to follow-up. The living map is yours and becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, tool and owner from intake to follow-up. The living map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -165,7 +165,7 @@ export const industries: EntryInput[] = [
                 text: "Go live in your accounts, train the front desk, and document every system.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep it current with optional ongoing support, or take it from there with your own team.",
               },
             ],
@@ -196,7 +196,7 @@ export const industries: EntryInput[] = [
       },
       {
         q: "What does the Leak Review cover for a practice?",
-        a: "It's a free call, about 60 minutes on Zoom or in person in Austin, where we walk through how clients move from first inquiry to rebooking and where that stalls. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep whether or not we work together.",
+        a: "It's a free discovery call, about 60 minutes on Zoom or in person in Austin, where we walk through how clients move from first inquiry to rebooking and where that stalls.",
       },
     ],
     related: {
@@ -358,11 +358,11 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us on Zoom or in person in Austin walking through how hours, paperwork and approvals move from the job site to the office. You keep the leak summary and prioritized plan either way.",
+                text: "Apply, then spend about 60 minutes with us on a free discovery call, on Zoom or in person in Austin, walking through how hours, paperwork and approvals move from the job site to the office.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, form and owner. The living map is a deliverable and becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, form and owner. The living map is a deliverable and becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -373,7 +373,7 @@ export const industries: EntryInput[] = [
                 text: "Go live in your accounts, train the office and the crews, and document everything.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Add optional ongoing support that keeps systems current and adds a new one each month.",
               },
             ],
@@ -530,7 +530,7 @@ export const industries: EntryInput[] = [
           },
           {
             type: "p",
-            text: "On a different field service platform? We check its API during the Map step before promising anything.",
+            text: "On a different field service platform? We check its API during the System Map before promising anything.",
           },
         ],
       },
@@ -570,11 +570,11 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a job moves from first call to paid invoice. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us on a free discovery call, walking through how a job moves from first call to paid invoice and where that stalls.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, tool and owner, from dispatch to review request. The map becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, tool and owner, from dispatch to review request. The map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -585,7 +585,7 @@ export const industries: EntryInput[] = [
                 text: "Go live in your accounts, train the office and techs, and document every system.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep it current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -616,7 +616,7 @@ export const industries: EntryInput[] = [
       },
       {
         q: "Can AI answer after-hours web leads?",
-        a: "AI can reply to routine web and text inquiries and offer a booking time. Anything unusual or urgent gets routed to a person. We set those rules with you during the Map step.",
+        a: "AI can reply to routine web and text inquiries and offer a booking time. Anything unusual or urgent gets routed to a person. We set those rules with you during the System Map.",
       },
     ],
     related: {
@@ -769,11 +769,11 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a client moves from signed contract to monthly report. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us on a free discovery call, walking through how a client moves from signed contract to monthly report and where that stalls.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, tool and owner across sales and delivery. The living map becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, tool and owner across sales and delivery. The living map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -784,7 +784,7 @@ export const industries: EntryInput[] = [
                 text: "Go live in your accounts, train account managers, and document every system.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep it current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -943,7 +943,7 @@ export const industries: EntryInput[] = [
           },
           {
             type: "p",
-            text: "If your course platform isn't on that list, we check its API during the Map step before promising anything.",
+            text: "If your course platform isn't on that list, we check its API during the System Map before promising anything.",
           },
         ],
       },
@@ -974,11 +974,11 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a student moves from first email to finished cohort. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us on a free discovery call, walking through how a student moves from first email to finished cohort and where that stalls.",
               },
               {
-                title: "Map",
-                text: "Map every step, handoff, tool and owner across your launch and delivery. The living map becomes the build spec.",
+                title: "System Map",
+                text: "Map every step, handoff, tool and owner across your launch and delivery. The living map becomes the build spec. The System Map is a paid step, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build",
@@ -989,7 +989,7 @@ export const industries: EntryInput[] = [
                 text: "Go live in your accounts, train the team, and document every system so the next cohort runs from the SOPs.",
               },
               {
-                title: "Run",
+                title: "Optional Partner",
                 text: "Keep it current with optional ongoing support that adds a new system each month.",
               },
             ],
@@ -1012,7 +1012,7 @@ export const industries: EntryInput[] = [
       },
       {
         q: "Do you work with Circle?",
-        a: "Circle is one of the tools we build inside, along with Stripe, Shopify, Klaviyo, Beehiiv and Calendly. If your course platform isn't on that list, we check its API during the Map step before promising anything.",
+        a: "Circle is one of the tools we build inside, along with Stripe, Shopify, Klaviyo, Beehiiv and Calendly. If your course platform isn't on that list, we check its API during the System Map before promising anything.",
       },
       {
         q: "How do you onboard members without a technical team?",

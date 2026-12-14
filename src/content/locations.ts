@@ -48,7 +48,7 @@ export const locations: EntryInput[] = [
           },
           {
             type: "p",
-            text: "If you're in Austin, the first conversation can happen face to face. The Leak Review happens in person in Austin or on Zoom, whichever is easier for you. It runs about 60 minutes, and you leave with a leak summary and ranked bottlenecks, plus a prioritized plan that's yours to keep whether or not we work together.",
+            text: "If you're in Austin, the first conversation can happen face to face. The Leak Review is a free discovery call, in person in Austin or on Zoom, whichever is easier for you. It runs about 60 minutes. We walk through how work moves through your team, where it stalls and what to build first.",
           },
         ],
       },
@@ -170,11 +170,11 @@ export const locations: EntryInput[] = [
             items: [
               {
                 title: "Start with a Leak Review.",
-                text: "A free call, in person in Austin or on Zoom, where we walk through how work moves through your team, where it stalls and what to build first.",
+                text: "A free discovery call, in person in Austin or on Zoom, where we walk through how work moves through your team, where it stalls and what to build first.",
               },
               {
-                title: "Map every step.",
-                text: "We map every step and handoff, with the tool and owner for each. The living map is a deliverable and becomes the build spec.",
+                title: "System Map.",
+                text: "A paid step. We map every step and handoff, with the tool and owner for each. The living map becomes the build spec, and the full fee comes off the Build if you start within 30 days.",
               },
               {
                 title: "Build inside your tools.",

@@ -1,19 +1,19 @@
-// Ported unchanged from the Lovable site (supabase/functions/apply-submit/domain.ts).
-// Shared, pure application rules. Server validation (the apply-submit edge function) is authoritative.
+// Shared, pure application rules. Must stay in sync with supabase/functions/apply-submit/domain.ts.
+// Server validation (the apply-submit edge function) is authoritative for the route that is stored.
 export const OPTIONS = {
   role: ["Owner or co-owner", "Operations lead", "Other"],
   source: ["Referral", "LinkedIn", "X", "Instagram", "Ops & Om newsletter or podcast", "Google", "An event", "Other"],
   signoff: ["Just me", "Me and a partner or co-owner", "A board or leadership team"],
   businessType: ["Agency", "Consulting or professional services firm", "Clinic or practice", "Construction or trades", "Product or e-commerce brand", "Software or tech company", "Other service business", "Coaching"],
-  revenue: ["Under $500k", "$500k to $1M", "$1M to $2.5M", "$2.5M to $5M", "Over $5M"],
-  team: ["Just me", "2 to 4", "5 to 15", "16 to 30", "31+"],
+  revenue: ["Under $500k", "$500k to $1M", "$1M to $2.5M", "$2.5M to $5M", "$5M to $10M", "Over $10M"],
+  team: ["Just me", "2 to 4", "5 to 15", "16 to 30", "31 to 75", "75+"],
   leaks: ["Lead follow-up", "Client onboarding", "Chasing the team for updates", "Reports and spreadsheets", "Content", "Hiring and HR paperwork", "Approvals", "Scheduling", "Answering the same questions", "Invoices and payments", "Something else"],
   hours: ["Under 3", "3 to 5", "5 to 10", "10 to 20", "20+"],
   tools: ["ClickUp", "Asana", "Monday", "HubSpot", "GoHighLevel", "Google Workspace or Sheets", "Microsoft 365 or Excel", "Slack", "Other"],
   tried: ["Hired someone", "Bought new software", "Built it ourselves", "Hired a freelancer or agency", "Nothing yet"],
   alternatives: ["Hire someone to handle it", "Train the team again and hope it sticks", "Keep doing it myself", "Bring in a freelancer or agency", "Let things slip and live with it", "Something else"],
   start: ["Within 30 days", "1 to 3 months", "Just exploring"],
-  budget: ["Under $1,000", "$1,000 to $5,000", "$5,000 to $15,000", "$15,000+", "Not sure until I see what's involved"],
+  budget: ["Yes", "Yes, if the plan makes sense", "Not yet"],
 } as const;
 export type Answers = {
   name: string; email: string; business: string; website: string; role: string; source: string; referrer: string; signoff: string;
@@ -30,7 +30,10 @@ export type Route = "fit" | "review" | "not_fit";
 export type Decision = { status: Route; reason: string; early: boolean };
 export type ResultCard = { topLeak: string; line: string };
 export const CALENDLY_URL = "https://calendly.com/baldo-thebaldogarza/ops-om-map-call";
-export const APPLICATION_STORE_KEY = "leak-review-application-v2";
+export const APPLICATION_STORE_KEY = "leak-review-application-v3";
+/** Beehiiv tag the edge function adds when a not-a-fit applicant subscribes. Never shown on the site. */
+export const NOT_FIT_WORKSHOP_TAG = "ai-workshop";
+export type Tier = "T1" | "T2" | "T3" | "T4";
 const has = (values: readonly string[], value: unknown) => typeof value === "string" && values.includes(value);
 const text = (value: unknown, max: number, required = true) => typeof value === "string" && value.length <= max && (!required || value.trim().length > 0);
 const multi = (value: unknown, options: readonly string[], max: number) => Array.isArray(value) && value.length > 0 && value.length <= max && new Set(value).size === value.length && value.every((v) => has(options, v));
@@ -55,6 +58,28 @@ export function earlyDecision(a: Answers): Decision | null {
   if (a.revenue === "Under $500k") return { status: "not_fit", reason: "Revenue under $500k", early: true };
   if (a.team === "Just me") return { status: "not_fit", reason: "Solo team", early: true };
   return null;
+}
+export function routeApplication(a: Answers): Decision {
+  const early = earlyDecision(a);
+  if (early) return early;
+  if (a.start === "Just exploring" && a.budget === "Not yet") return { status: "not_fit", reason: "Just exploring and not yet ready to invest", early: false };
+  if (a.businessType === "Coaching") return { status: "review", reason: "Coaching", early: false };
+  if (a.team === "2 to 4") return { status: "review", reason: "Team of 2 to 4", early: false };
+  return { status: "fit", reason: "Established business, team and readiness match", early: false };
+}
+const REVENUE_TIER: Record<string, number> = { "$500k to $1M": 1, "$1M to $2.5M": 2, "$2.5M to $5M": 3, "$5M to $10M": 4, "Over $10M": 4 };
+/** Team size points at one tier. 5 to 15 is T1, 16 to 30 is T3, 31 to 75 and 75+ are T4. */
+function teamTier(team: string): number | null {
+  if (team === "5 to 15") return 1;
+  if (team === "16 to 30") return 3;
+  if (team === "31 to 75" || team === "75+") return 4;
+  return null;
+}
+/** Revenue sets the tier. A team signal only raises it. A smaller team never lowers it. Hidden from the applicant. */
+export function offerTier(a: Pick<Answers, "revenue" | "team">): Tier | null {
+  const tier = Math.max(REVENUE_TIER[a.revenue] ?? 0, teamTier(a.team) ?? 0);
+  if (tier < 1 || tier > 4) return null;
+  return `T${tier}` as Tier;
 }
 export function validateApplication(raw: unknown): Answers {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Please check your answers.");
@@ -86,9 +111,35 @@ export function validateApplication(raw: unknown): Answers {
   if (a.source !== "Referral") a.referrer = "";
   return a;
 }
+/** Query values the application reads from /apply or from a CTA href. */
+export function launchParams(search: string) {
+  const p = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const utm: Record<string, string> = {};
+  p.forEach((value, key) => { if (/^utm_[a-z_]+$/.test(key)) utm[key] = value.slice(0, 200); });
+  const rawMc = p.get("mc") || "";
+  return {
+    src: (p.get("src") || "direct").slice(0, 100),
+    mc: /^\d{1,30}$/.test(rawMc) ? rawMc : "",
+    utm,
+    name: (p.get("name") || "").slice(0, 100),
+    email: (p.get("email") || "").slice(0, 254),
+  };
+}
+/** Search string for an in-site /apply link, or null when the href should navigate normally. */
+export function applySearchFromHref(href: string, base = "https://thebaldogarza.com"): string | null {
+  try {
+    const url = new URL(href, base);
+    if (url.origin !== new URL(base).origin || url.pathname !== "/apply") return null;
+    return url.search;
+  } catch {
+    return null;
+  }
+}
 export function calendlyUrl(a: Answers, utm: Record<string, string>, bookingNotes: string, sourceNotes: string): string {
   const u = new URL(CALENDLY_URL);
   u.searchParams.set("name", a.name); u.searchParams.set("email", a.email); u.searchParams.set("a1", bookingNotes); u.searchParams.set("a2", sourceNotes);
+  const tier = offerTier(a);
+  if (tier) u.searchParams.set("a3", tier);
   for (const [key, value] of Object.entries(utm)) if (/^utm_[a-z_]+$/.test(key)) u.searchParams.set(key, value);
   // URLSearchParams writes spaces as "+", which Calendly's widget re-encodes as %2B. Literal plus signs are already %2B.
   return u.toString().replace(/\+/g, "%20");

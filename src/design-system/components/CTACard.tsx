@@ -17,7 +17,7 @@ export function CTABand({ src, heading, text }: { src: string; heading?: string;
         <div className="max-w-2xl">
           <Eyebrow>Free {site.cta.offerName}</Eyebrow>
           <h2 id={`cta-${src}`} className="text-[2rem] leading-[1.06] md:text-[3.25rem]">{heading ?? "See where work waits on your team."}</h2>
-          <p className="mt-4 text-lg">{text ?? "We walk through how work really moves through your business, where it stalls, and what to build first. You keep the leak summary and the plan, whether or not we work together."}</p>
+          <p className="mt-4 text-lg">{text ?? "A free discovery call. We walk through how work really moves through your business, where it stalls, and what to build first."}</p>
         </div>
         <div className="shrink-0">
           <ButtonLink href={applyHref(src)} size="lg">{site.cta.label} <Arrow /></ButtonLink>

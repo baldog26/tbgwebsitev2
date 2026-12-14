@@ -27,7 +27,7 @@ export default function DeskThanks() {
     <DeskProof />
     <section className="desk-final-section"><div className="desk-wide desk-final desk-glow">
       <div className="desk-reading"><p className="desk-kicker">FREE LEAK REVIEW</p><h2>WANT US TO LOOK AT <span>YOUR LEAKS</span> WITH YOU?</h2>
-        <p>The Ops &amp; Om Leak Review is a free call about how your business actually runs. The first half is your leaks, ranked by what they cost you. The second half is what we&apos;d build first. You keep the leak summary and next steps, whether or not we work together.</p>
+        <p>The Ops &amp; Om Leak Review is a free discovery call about how your business actually runs. The first half is your leaks, ranked by what they cost you. The second half is what we&apos;d build first.</p>
         <a className="desk-btn-base desk-button" href="/apply?src=desk-ty">APPLY FOR A LEAK REVIEW →</a>
         <p className="desk-small">A short application. If it&apos;s a fit, you&apos;ll pick a call time right after.</p>
       </div>

@@ -15,7 +15,7 @@ export function GET() {
 
 TBG builds AI automation and operations systems for established service businesses with about 5 to 30 people (agencies, professional services firms, clinics and practices, construction and trades, home services, expert-led training businesses) where work still waits on one person. Based in Austin, Texas; works with teams across the US, mostly remotely, with 2 to 3 day on-site implementation when it helps.
 
-The entry point is a free Ops & Om Leak Review. Public call to action: "${site.cta.label}" at ${absoluteUrl("/apply")}. Engagements are a fixed fee project or ongoing monthly support (a fractional operations team). Prices are not published.
+The entry point is a free Ops & Om Leak Review, a discovery call with no written plan handed over. Next is the Ops & Om System Map, a paid step whose full fee comes off the Build if they start within 30 days, then the Build, then optional partner support. Public call to action: "${site.cta.label}" at ${absoluteUrl("/apply")}. Prices are not published.
 
 ## Key pages
 
