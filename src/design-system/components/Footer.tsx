@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { entries, entryPath } from "@/content/registry";
 import { applyHref, site } from "@/content/site";
+import { LovableExpertBadge } from "./LovableExpertBadge";
 import { ButtonLink, Container } from "../primitives";
 
 /** Sitewide footer: links every hub and every service, so no page is more than two clicks from home. */
@@ -44,9 +45,12 @@ export function Footer() {
           ))}
         </nav>
         <div className="flex flex-col gap-6 border-t border-line pt-8 text-sm text-muted md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-3">
-            <Image src="/images/tbg-logo.png" alt="TBG logo" width={32} height={32} />
-            <p>© {new Date().getFullYear()} {site.legalName}. {site.tagline}. Based in Austin, Texas. Working with teams across the US.</p>
+          <div className="flex flex-col items-start gap-4">
+            <div className="flex items-center gap-3">
+              <Image src="/images/tbg-logo.png" alt="TBG logo" width={32} height={32} />
+              <p>© {new Date().getFullYear()} {site.legalName}. {site.tagline}. Based in Austin, Texas. Working with teams across the US.</p>
+            </div>
+            <LovableExpertBadge variant="e" className="h-auto w-[120px]" />
           </div>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {site.socials.map((s) => <li key={s.label}><a href={s.href} rel="me noopener" className="hover:text-fg">{s.label}</a></li>)}

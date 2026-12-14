@@ -8,6 +8,7 @@ import { CTABand } from "@/design-system/components/CTACard";
 import { FAQ } from "@/design-system/components/FAQ";
 import { HeroField } from "@/design-system/components/HeroField";
 import { LogoMarquee } from "@/design-system/components/Logos";
+import { LovableExpertBadge } from "@/design-system/components/LovableExpertBadge";
 import { RevealHeading } from "@/design-system/components/RevealHeading";
 import { IndustryShowcase } from "@/design-system/components/visuals/IndustryShowcase";
 import { OperatingMaps } from "@/design-system/components/visuals/OperatingMaps";
@@ -65,6 +66,9 @@ export default function HomePage() {
         <Container>
           <h2 id="trusted" className="mb-8 text-center font-sans text-xs font-medium uppercase tracking-[0.2em] text-muted">Trusted by teams like these, since 2016</h2>
           <LogoMarquee />
+          <div className="mt-8 flex justify-center">
+            <LovableExpertBadge variant="c" className="h-auto w-40" />
+          </div>
         </Container>
       </Section>
 
