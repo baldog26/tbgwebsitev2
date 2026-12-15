@@ -217,7 +217,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["business-process-automation", "fractional-operations", "ai-automation"],
       cases: ["construction-hr-portal", "health-creator-content-engine"],
-      guides: ["ai-automation-small-business", "automate-client-onboarding"],
+      guides: ["ai-automation-small-business", "automate-client-onboarding", "fractional-coo-vs-operations-manager", "founder-led-sales"],
       integrations: ["clickup"],
     },
   },
@@ -373,8 +373,8 @@ export const guides: EntryInput[] = [
                 text: "Holds the shared folder and the intake form.",
               },
               {
-                lead: "n8n or Zapier.",
-                text: "Connects the pieces. Zapier is quick for simple steps. n8n handles longer flows with branches and AI steps, and it's what our own automations run on.",
+                lead: "n8n, Make or Zapier.",
+                text: "Connects the pieces. Zapier and Make are quick for simple steps. n8n handles longer flows with branches and AI steps, and it's what our own automations run on.",
               },
             ],
           },
@@ -465,7 +465,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["business-process-automation", "crm-lead-follow-up-automation", "fractional-operations"],
       cases: ["training-business-ecosystem"],
-      guides: ["automate-employee-onboarding", "founder-dependent-business"],
+      guides: ["automate-employee-onboarding", "founder-dependent-business", "clickup-best-practices"],
       integrations: ["clickup"],
     },
   },
@@ -945,7 +945,7 @@ export const guides: EntryInput[] = [
       },
       {
         q: "Which CRM is best for lead follow-up automation?",
-        a: "Usually the one your team already uses. We build in HubSpot, Salesforce, HighLevel and others, and connect them with n8n or Zapier when needed. Switching CRMs rarely fixes follow-up if nobody owns the next step.",
+        a: "Usually the one your team already uses. We build in HubSpot, Salesforce, HighLevel and others, and connect them with n8n, Make or Zapier when needed. Switching CRMs rarely fixes follow-up if nobody owns the next step.",
       },
       {
         q: "Can AI reply to leads without a person?",
@@ -955,7 +955,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["crm-lead-follow-up-automation", "ai-agents", "ai-automation"],
       cases: ["supplement-email-program"],
-      guides: ["founder-dependent-business", "ai-automation-small-business"],
+      guides: ["founder-dependent-business", "ai-automation-small-business", "founder-led-sales"],
       integrations: ["hubspot"],
     },
   },
@@ -1204,6 +1204,733 @@ export const guides: EntryInput[] = [
       cases: ["supplement-email-program"],
       guides: ["founder-dependent-business", "lead-follow-up-automation"],
       integrations: ["n8n"],
+    },
+  },
+
+  // 6. Fractional COO vs operations manager (from the Dec 14, 2026 search report)
+  {
+    kind: "guide",
+    slug: "fractional-coo-vs-operations-manager",
+    title: "Fractional COO vs Operations Manager",
+    description:
+      "Fractional COO vs operations manager: what each one does, the signs you need one, and when systems should come first. Includes a 5-question self-check.",
+    h1: "What a fractional COO does, and when you need an operations manager instead",
+    eyebrow: "Operations leadership guide",
+    intro:
+      "You know someone needs to run operations so it stops being you. The harder question is who. Here's how a fractional COO and an operations manager differ, and how to tell which one your business needs right now.",
+    name: "Fractional COO vs operations manager",
+    summary:
+      "What a fractional COO does, what an operations manager does, and how a 5 to 30 person business can tell which one it needs.",
+    keywords: {
+      primary: "fractional coo vs operations manager",
+      secondary: ["what is a fractional coo", "fractional coo", "operations manager vs coo", "do i need a coo"],
+    },
+    intent: "informational",
+    updated: "2026-12-15",
+    published: "2026-12-15",
+    sections: [
+      {
+        id: "why-owners-look-for-a-fractional-coo",
+        heading: "Why owners start looking for a fractional COO",
+        blocks: [
+          {
+            type: "p",
+            text: "It's Thursday night and you're answering a question a manager should have answered at 10 a.m. A project slipped because two people each thought the other had it. The weekly meeting ran long again, on the same three problems as last week.",
+          },
+          {
+            type: "p",
+            text: "Somewhere in there you typed \"fractional COO\" into Google. That's a good instinct. Before you hire anyone, though, it helps to know what you're actually short on: leadership, daily management or systems.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** how many hours did you spend on operations work last week? Count scheduling, chasing status, fixing handoffs and answering \"where is this?\" If it's more than 10, you're the operations department, whatever your title says.",
+          },
+        ],
+      },
+      {
+        id: "fractional-coo-vs-operations-manager",
+        heading: "Fractional COO vs operations manager: the difference",
+        blocks: [
+          {
+            type: "table",
+            head: ["Option", "What they do", "Best when", "Watch out for"],
+            rows: [
+              [
+                "Fractional COO",
+                "A senior operator for part of the week or month. Sets priorities and holds the team to an operating rhythm.",
+                "You have managers but nobody owns the operating plan.",
+                "If nothing gets written down or built, the rhythm leaves when they do.",
+              ],
+              [
+                "Operations manager",
+                "A full-time hire who runs the day to day: schedules, vendors, handoffs and problems.",
+                "The work is daily, changes hour to hour and needs someone present.",
+                "Hired into chaos, they become the new bottleneck, doing by hand what a system could do.",
+              ],
+              [
+                "Fractional operations team",
+                "A small outside team that maps how work moves, builds the systems and keeps them running.",
+                "Most of the operational load repeats every week.",
+                "Someone on your team still owns decisions and people.",
+              ],
+            ],
+          },
+          {
+            type: "p",
+            text: "Most businesses with 5 to 30 people end up needing a little of each, and the order matters more than the title.",
+          },
+        ],
+      },
+      {
+        id: "signs-you-need-each",
+        heading: "Signs you need a fractional COO, an operations manager or systems first",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Decisions stall waiting on you.",
+                text: "Managers hold work until you set priorities, and problems come back to the meeting week after week. That's a leadership gap, and it's where a fractional COO earns their keep.",
+              },
+              {
+                lead: "The work is physical and daily.",
+                text: "Vendors, crews, a site or a front desk. Someone has to be there every day, and the plan changes by the hour. That's an operations manager.",
+              },
+              {
+                lead: "The same steps repeat.",
+                text: "Onboarding, follow-ups, status updates, the Friday report. If you could write the steps on one page, they belong in a system before they go to a new hire.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "The repeatable work tends to hide the other two. Clear it out and it gets much easier to see whether you still need to hire, and for which job.",
+          },
+          {
+            type: "p",
+            text: "A 22-person construction company we worked with had its HR admin and owner buried in paperwork. Instead of hiring, they got an HR portal that gives back about 10 hours a week, roughly 500 hours a year. The full story is in the [HR portal case study](/work/construction-hr-portal).",
+          },
+        ],
+      },
+      {
+        id: "order-that-works",
+        heading: "The order that works for most small teams",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Write down the operations work",
+                text: "For two weeks, list every operations task you and your team do, with how often it happens and how long it takes.",
+              },
+              {
+                title: "Mark what repeats",
+                text: "Anything that follows the same steps every time goes on one list. That's your system list.",
+              },
+              {
+                title: "Build the systems before you hire",
+                text: "Automate the system list inside the tools you already use. Every automation gets an owner, and failures get flagged to a person the same day.",
+              },
+              {
+                title: "Hire for what's left",
+                text: "If what remains is daily, hands-on work, hire an operations manager. If it's priorities and accountability, bring in a fractional COO for part of the week.",
+              },
+              {
+                title: "Review every month",
+                text: "Systems drift as the business changes. A short monthly review keeps them current and shows you the next thing to build.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "That's how our [fractional operations](/services/fractional-operations) work runs: build the systems first, then keep them running each month and add a new one at a time. If the real issue is that everything still routes through you, start with the guide to the [founder dependent business](/guides/founder-dependent-business).",
+          },
+        ],
+      },
+      {
+        id: "self-check",
+        heading: "Fractional COO self-check: what does your business need?",
+        blocks: [
+          { type: "p", text: "Answer yes or no." },
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "You spend more than 10 hours a week on operations work.",
+              "Your managers wait on you to set priorities.",
+              "Most operations tasks follow the same steps every time.",
+              "Nobody besides you knows where every project stands.",
+              "The work needs someone on site every day.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**Yes to 3:** build systems first, whatever else you answered. **Yes to 2 and 4:** look at a fractional COO. **Yes to 5:** you'll likely need an operations manager once the systems are in. **Yes to 1 alone:** start with the two-week list above.",
+          },
+        ],
+      },
+      {
+        id: "sort-it-with-ai",
+        heading: "Use AI to sort your operations work",
+        blocks: [
+          {
+            type: "p",
+            text: "Paste in your two-week list. Leave out client and employee names.",
+          },
+          {
+            type: "prompt",
+            label: "Sort your operations work",
+            text: "I own a __________ business with __ people and I want to figure out whether I need a fractional COO, an operations manager or better systems. Below is the operations work my team and I did in the last two weeks, with how often and how long each task took. For each task, tell me: whether it follows the same steps every time, whether it needs a decision from a leader, and whether it needs someone physically present. Then give me: the tasks that could become systems, the tasks that need a leader, the tasks that need a daily manager, and your recommendation with the reason. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a fractional COO?",
+        a: "A fractional COO is a senior operations leader who works with your business part time, usually a set number of days or hours a month. They set priorities and hold the team to an operating rhythm. It suits companies that need operations leadership but not a full-time executive.",
+      },
+      {
+        q: "What's the difference between a COO and an operations manager?",
+        a: "A COO decides how the business runs: priorities and accountability. An operations manager runs the day to day inside that plan, like schedules and vendors. Small teams often need the second before the first.",
+      },
+      {
+        q: "When should a small business bring in a fractional COO?",
+        a: "When decisions stall waiting on the owner and the weekly meeting keeps reopening the same problems. If most of the load is repeatable work, build systems first and see what's left.",
+      },
+      {
+        q: "Is a fractional operations team the same as a fractional COO?",
+        a: "They overlap. A fractional COO is one leader. A fractional operations team, like ours, builds the systems and keeps them running each month, so the work comes off the owner's plate without another person to manage.",
+      },
+    ],
+    related: {
+      services: ["fractional-operations", "business-process-automation"],
+      cases: ["construction-hr-portal"],
+      guides: ["founder-dependent-business", "founder-led-sales"],
+    },
+  },
+
+  // 7. Founder-led sales (from the Dec 14, 2026 search report)
+  {
+    kind: "guide",
+    slug: "founder-led-sales",
+    title: "Founder-Led Sales: How to Step Back",
+    description:
+      "Founder-led sales stalls when every lead waits on you. Keep the calls that need you and put replies and follow-up on a system, step by step.",
+    h1: "How to take founder-led sales off your plate without losing deals",
+    eyebrow: "Founder sales guide",
+    intro:
+      "Every new lead waits for you. You reply between jobs, write proposals at night and follow up when you remember. Here's how to keep the parts of founder-led sales that need you and hand off the rest.",
+    name: "Founder-led sales",
+    summary:
+      "How a founder keeps the sales moments that need them and hands off replies, proposals and follow-up to systems and people.",
+    keywords: {
+      primary: "founder-led sales",
+      secondary: ["founder led sales process", "how to get out of sales as a founder", "founder dependent sales", "sales process for small business"],
+    },
+    intent: "informational",
+    updated: "2026-12-15",
+    published: "2026-12-15",
+    sections: [
+      {
+        id: "why-founder-led-sales-stalls",
+        heading: "Why founder-led sales stalls as you grow",
+        blocks: [
+          {
+            type: "p",
+            text: "Founder-led sales works early for a simple reason. You're the best salesperson the company has. You know the work and you can quote it on the spot.",
+          },
+          {
+            type: "p",
+            text: "It breaks when the leads outnumber your free hours. Replies slip to the evening. Proposals get written at 11 p.m. The deal you were excited about on Tuesday gets its follow-up the next Monday, if it gets one at all.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** how long did your last five leads wait for a first reply? Look at the timestamps instead of your memory. If the answer is more than a day, deals are cooling before you ever talk to them.",
+          },
+        ],
+      },
+      {
+        id: "what-needs-the-founder",
+        heading: "What in sales actually needs the founder",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "The first conversation on big or unusual deals.",
+                text: "Buyers want to meet the person who built the company. Keep this.",
+              },
+              {
+                lead: "Pricing exceptions and custom scopes.",
+                text: "These are judgment calls on margin and risk. Keep them too, until you've written your rules down.",
+              },
+              {
+                lead: "Replies, scheduling, proposals and follow-ups.",
+                text: "These follow the same steps every deal. They're where your hours go, and they're the part to hand off.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "I came up through sales, about 13 years at Cutco before TBG, and the habit that carries over is simple. Deals are won in the follow-up, and follow-up only happens reliably when it runs on a schedule instead of on someone's memory.",
+          },
+        ],
+      },
+      {
+        id: "hand-off-founder-led-sales",
+        heading: "How to take founder-led sales off your plate, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "List every step from inquiry to signed deal",
+                text: "Use your last three deals. Write down who did each step and how long it took.",
+              },
+              {
+                title: "Mark the steps that truly need you",
+                text: "Usually the first call on large deals and anything off your normal pricing. Everything else is a candidate to hand off.",
+              },
+              {
+                title: "Answer every inquiry in minutes, in your voice",
+                text: "A first reply goes out right away with a link to book a call. AI drafts it from your past emails, and you approve the wording once.",
+              },
+              {
+                title: "Build proposals from a template",
+                text: "Scope and terms come from a template filled in with the call notes. You review and send instead of writing from a blank page.",
+              },
+              {
+                title: "Put follow-up on a schedule",
+                text: "If a proposal sits unanswered, a follow-up goes out on day 2, day 5 and day 10, and stops the moment they reply.",
+              },
+              {
+                title: "Write the handoff rule",
+                text: "Decide in writing which deals still come to you, by size or type. Everything else goes to whoever owns sales, even if that's a part-time role.",
+              },
+              {
+                title: "Get a Monday pipeline brief",
+                text: "One page every Monday: new leads, proposals out, deals that stalled and who owns each one.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "In earlier work, a digital products startup's AI content and follow-up cut marketing labor 70% and booked 40% more sales calls. The reply and follow-up steps are covered in depth in our [lead follow-up automation](/guides/lead-follow-up-automation) guide, and if you want it built, that's our [CRM and lead follow-up automation](/services/crm-lead-follow-up-automation) service.",
+          },
+        ],
+      },
+      {
+        id: "founder-led-sales-check",
+        heading: "Founder-led sales check: how much runs through you?",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "Every inquiry gets a reply within an hour, even on your busiest day.",
+              "Proposals start from a template.",
+              "Follow-ups go out on a schedule without anyone remembering them.",
+              "Someone besides you knows every open deal and its next step.",
+              "You only step into deals that meet a written rule.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** sales can grow without you; tighten the Monday brief. **2 or 3:** fix replies and follow-up first. **0 or 1:** you are the sales process right now, so start with step one above.",
+          },
+        ],
+      },
+      {
+        id: "find-what-to-hand-off",
+        heading: "Use AI to find what to hand off",
+        blocks: [
+          {
+            type: "p",
+            text: "Paste in the steps from your last three deals. Leave client names out.",
+          },
+          {
+            type: "prompt",
+            label: "Find what to hand off",
+            text: "I own a __________ business and I want to take founder-led sales off my plate. Below is every step from first inquiry to signed deal for my last three deals, with who did each step and how long it took. For each step, tell me: whether it follows the same pattern every deal, whether it needs my judgment, and what it would take to hand it to a person or a system. Then give me: the steps to hand off first, a draft rule for which deals still come to me, and the questions I should answer before I finalize that rule. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+          {
+            type: "p",
+            text: "Sales is usually the last thing a founder lets go of. For the rest of the business, see the guide to the [founder dependent business](/guides/founder-dependent-business).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is founder-led sales?",
+        a: "Founder-led sales is when the founder runs most of the sales process: replying to leads, running calls, writing proposals and closing. It works early because the founder knows the work best. It stalls when the leads outnumber the founder's free hours.",
+      },
+      {
+        q: "When should a founder step back from sales?",
+        a: "Usually when leads wait more than a day for a first reply, or proposals get written at night because the day is full. Most founders keep the first call on big deals and hand off the steps that repeat.",
+      },
+      {
+        q: "Can AI handle sales follow-up?",
+        a: "AI can draft replies and follow-ups in your voice, send them on a schedule and hand any real conversation to a person. It works best on the steps that repeat every deal. Pricing exceptions and judgment calls stay with you.",
+      },
+      {
+        q: "Do I need to hire a salesperson to get out of sales?",
+        a: "Not always. Many businesses with 5 to 30 people get most of their sales time back by putting replies and follow-up on a system first. A hire makes more sense once the repeatable steps run without you.",
+      },
+    ],
+    related: {
+      services: ["crm-lead-follow-up-automation", "ai-agents"],
+      cases: ["training-business-ecosystem"],
+      guides: ["lead-follow-up-automation", "founder-dependent-business"],
+    },
+  },
+
+  // 8. Wellness studio automation (from the Dec 14, 2026 search report)
+  {
+    kind: "guide",
+    slug: "wellness-studio-automation",
+    title: "Wellness Studio Automation, Step by Step",
+    description:
+      "Wellness studio automation for the front desk: inquiry replies, booking, intake, reminders, no-show follow-up and rebooking, inside the tools you already use.",
+    h1: "Wellness studio automation from first inquiry to rebooking",
+    eyebrow: "Front desk guide",
+    intro:
+      "Your front desk answers the phone, books the session, chases the intake form and calls yesterday's no-shows, often before the first client walks in. Here's how to automate each step of a wellness studio's client path inside the scheduling tool you already use.",
+    name: "Wellness studio automation",
+    summary:
+      "How a wellness studio, spa or clinic automates inquiry replies, intake, reminders, no-shows and rebooking at the front desk.",
+    keywords: {
+      primary: "wellness studio automation",
+      secondary: ["wellness center automation", "spa automation", "wellness center software", "front desk automation"],
+    },
+    intent: "informational",
+    updated: "2026-12-15",
+    published: "2026-12-15",
+    sections: [
+      {
+        id: "where-front-desk-time-goes",
+        heading: "Where a wellness studio's front desk time goes",
+        blocks: [
+          {
+            type: "p",
+            text: "Most of it goes to messages. Confirmations, reminders, intake nudges, no-show calls, rebooking texts. Each one takes a minute or two, so nobody counts them.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** for one week, tally every message your front desk sends by hand, grouped by type. Most studios have never counted, and the total usually runs to hours. Those hours come out of the time your staff spend with the people in the room.",
+          },
+        ],
+      },
+      {
+        id: "client-path",
+        heading: "The client path, and where each step leaks",
+        blocks: [
+          {
+            type: "table",
+            head: ["Step", "Where it leaks", "What to automate"],
+            rows: [
+              ["First inquiry", "Messages wait until someone is free between check-ins.", "An instant reply with your booking link and answers to the common questions."],
+              ["Booking", "Back and forth to find a time.", "Self-booking with the right service and length."],
+              ["Intake", "Forms get filled out at the front desk, late.", "Intake sent at booking, with a reminder if it isn't done 48 hours out."],
+              ["Reminder", "Calls the day before, when someone remembers.", "Text and email reminders at set times, with a one-tap reschedule."],
+              ["No-show", "A call later in the week, maybe.", "A same-day message offering a new time, and a note to staff if it happens twice."],
+              ["Rebooking", "Clients drift away after a package ends.", "A rebooking message timed to their usual rhythm, and a flag for regulars who go quiet."],
+            ],
+          },
+          {
+            type: "p",
+            text: "We build inside what you already use, like Mindbody or SimplePractice for scheduling and Calendly for consults. Where two tools don't talk to each other, we connect them with [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier) in your own accounts.",
+          },
+        ],
+      },
+      {
+        id: "automate-the-front-desk",
+        heading: "How to automate a wellness studio front desk, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Write down your client path",
+                text: "From first message to rebooking, list every step and who handles it today.",
+              },
+              {
+                title: "Count the hand-sent messages",
+                text: "For one week, tally each message type. The biggest number is where you start.",
+              },
+              {
+                title: "Turn on what your scheduler already does",
+                text: "Most scheduling tools include reminders and intake forms that were never switched on. Check those before building anything.",
+              },
+              {
+                title: "Connect the gaps between tools",
+                text: "No-show follow-up and rebooking often need the scheduler to work with your email or text tool.",
+              },
+              {
+                title: "Send anything unusual to a person",
+                text: "Health questions and billing disputes go straight to staff with the context attached.",
+              },
+              {
+                title: "Review the numbers monthly",
+                text: "Track no-shows and rebookings each month so you can see what the changes did.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "keep-client-details-safe",
+        heading: "Keep client details out of AI tools",
+        blocks: [
+          {
+            type: "p",
+            text: "Wellness businesses hold sensitive information. We keep client details out of AI tools and work inside your existing systems' permissions, and your compliance team signs off before anything goes live. Anything clinical stays in your clinical system, with your staff.",
+          },
+          {
+            type: "p",
+            text: "Our page on [automation for health and wellness practices](/industries/health-wellness-practices) covers intake, reminders and rebooking for clinics and practices in more depth.",
+          },
+        ],
+      },
+      {
+        id: "front-desk-check",
+        heading: "Front desk check: how automated is your studio?",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "New inquiries get a reply within minutes, even during a busy hour.",
+              "Clients book themselves without back and forth.",
+              "Intake is finished before the client arrives.",
+              "No-shows get a message the same day without anyone remembering.",
+              "Regulars who go quiet get flagged before they're gone.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** your front desk is in good shape; look at rebooking next. **2 or 3:** start with reminders and no-shows. **0 or 1:** count the hand-sent messages this week and start with the biggest pile.",
+          },
+        ],
+      },
+      {
+        id: "map-your-front-desk-with-ai",
+        heading: "Use AI to map your front desk",
+        blocks: [
+          {
+            type: "p",
+            text: "Group last week's messages by type with counts only. No client names.",
+          },
+          {
+            type: "prompt",
+            label: "Map your front desk",
+            text: "I own a __________ (wellness studio, spa or clinic) and I want to automate the routine work at my front desk. Below is every type of message my front desk sent by hand last week, with how many of each. There are no client names in it. For each message type, tell me: whether it follows the same pattern every time, which step of the client path it belongs to, and whether a scheduling tool can usually send it on its own. Then give me: the message types to automate first, a draft of each message in a warm, plain tone, and which messages should always come from a person. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What can a wellness studio automate?",
+        a: "Inquiry replies, booking, intake forms, reminders, no-show follow-up and rebooking messages. Anything that follows the same steps for every client is a candidate. Health questions and complaints should go to a person.",
+      },
+      {
+        q: "Can Mindbody or SimplePractice do this on their own?",
+        a: "Scheduling tools like these include reminders and forms, and many studios haven't switched everything on. The gaps are usually between tools, like getting a website inquiry into booking or following up after a no-show. That's where a connection with n8n, Make or Zapier helps.",
+      },
+      {
+        q: "How do you handle client privacy in a wellness studio?",
+        a: "We keep client details out of AI tools and work inside your existing systems' permissions, and your compliance team signs off. We don't make compliance claims on your behalf, so the review and the final call stay with your team.",
+      },
+      {
+        q: "Will automation make my studio feel less personal?",
+        a: "Done well, it does the opposite. Clients get faster answers, and your staff spend the time they get back with the people in the room. Messages are written in your voice, and anything unusual goes to a person.",
+      },
+    ],
+    related: {
+      industries: ["health-wellness-practices"],
+      services: ["ai-automation", "crm-lead-follow-up-automation"],
+      integrations: ["zapier", "n8n"],
+      cases: ["health-creator-content-engine"],
+      guides: ["automate-client-onboarding"],
+    },
+  },
+
+  // 9. ClickUp best practices (from the Dec 14, 2026 search report)
+  {
+    kind: "guide",
+    slug: "clickup-best-practices",
+    title: "ClickUp Best Practices for Small Teams",
+    description:
+      "ClickUp best practices from a ClickUp Verified Power User: the fixes we make first in a messy workspace, plus a 10-minute audit you can run today.",
+    h1: "ClickUp best practices: what we fix first in a messy workspace",
+    eyebrow: "ClickUp guide",
+    intro:
+      "Your team has ClickUp, and people still ask in Slack where things stand. Here are the ClickUp best practices we apply first when we inherit a messy workspace, plus a 10-minute audit you can run on yours today.",
+    name: "ClickUp best practices",
+    summary:
+      "The ClickUp setup fixes we make first in a messy workspace, and a 10-minute audit for small teams.",
+    keywords: {
+      primary: "clickup best practices",
+      secondary: ["clickup setup", "clickup workspace structure", "clickup audit", "clickup consultant"],
+    },
+    intent: "informational",
+    updated: "2026-12-15",
+    published: "2026-12-15",
+    sections: [
+      {
+        id: "why-clickup-gets-messy",
+        heading: "Why ClickUp workspaces get messy",
+        blocks: [
+          {
+            type: "p",
+            text: "ClickUp can do almost anything, so teams add a little of everything. A space per department, a status for every opinion, custom fields for a report someone wanted once. Six months later nobody trusts the board, and the real status lives in someone's head.",
+          },
+          {
+            type: "p",
+            text: "ClickUp is TBG's own system of record, and I'm a ClickUp Verified Power User, so these fixes come from running our own workspace as much as from client work.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** what share of your open tasks have both an owner and a due date? Filter the list and count. If it's under 80%, people are working from memory and ClickUp is only a record of what they remembered.",
+          },
+        ],
+      },
+      {
+        id: "fixes-we-make-first",
+        heading: "The fixes we make first",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Statuses that mean one thing.",
+                text: "Each list gets a short set of statuses that match real stages of the work, and the same word means the same thing everywhere.",
+              },
+              {
+                lead: "Structure that follows the work.",
+                text: "Spaces and folders follow how work moves from sale to delivery, instead of mirroring the org chart.",
+              },
+              {
+                lead: "Custom fields people fill in.",
+                text: "We cut the fields nobody updates and make the few that matter required at the step where someone knows the answer.",
+              },
+              {
+                lead: "Automations people trust.",
+                text: "Each automation does one job and has a named owner. When one fails, someone hears about it.",
+              },
+              {
+                lead: "Dashboards that match reality.",
+                text: "Dashboards pull from statuses and dates people keep current, so a late project shows up as late.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: "clickup-setup-step-by-step",
+        heading: "How to set up or clean up a ClickUp workspace, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Map how work moves",
+                text: "Before touching ClickUp, write down the stages a client or project goes through from sale to done.",
+              },
+              {
+                title: "Archive before you rebuild",
+                text: "Move old lists to an archive space so nothing is lost and the active workspace gets quiet.",
+              },
+              {
+                title: "Set statuses per list",
+                text: "Use the stages from step one. Keep it to the few a person can tell apart at a glance.",
+              },
+              {
+                title: "Decide the required fields",
+                text: "Owner and due date on every task, plus the two or three fields your reports truly need.",
+              },
+              {
+                title: "Build templates for repeat work",
+                text: "Client onboarding or a monthly report: one template each, with subtasks and owners already set.",
+              },
+              {
+                title: "Add automations last",
+                text: "Once the structure holds, automate assignments and reminders. Connect tools like HubSpot or Slack through [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier).",
+              },
+              {
+                title: "Train the team and write it down",
+                text: "A short walkthrough for everyone, and a doc inside the workspace that explains how it's set up and why.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "If you'd rather have it done for you, that's our work as [ClickUp consultants](/integrations/clickup). For a template in action, see [how to automate client onboarding](/guides/automate-client-onboarding).",
+          },
+        ],
+      },
+      {
+        id: "clickup-audit",
+        heading: "10-minute ClickUp audit",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "At least 80% of open tasks have an owner and a due date.",
+              "Each status means the same thing on every list.",
+              "Every custom field is filled in on most of the tasks that use it.",
+              "Every automation has an owner and is written down somewhere.",
+              "Your main dashboard would show a late project as late today.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** your workspace is working; look at templates and integrations next. **2 or 3:** fix statuses and required fields first. **0 or 1:** start with step one above and map the work before you change anything.",
+          },
+        ],
+      },
+      {
+        id: "plan-clickup-with-ai",
+        heading: "Use AI to plan your ClickUp structure",
+        blocks: [
+          {
+            type: "p",
+            text: "Describe how a typical project moves. Leave client names out.",
+          },
+          {
+            type: "prompt",
+            label: "Plan your ClickUp structure",
+            text: "I own a __________ business with __ people and I want to set up or clean up our ClickUp workspace. Below are the stages a typical project goes through from sale to done, the lists and statuses we use today, and the custom fields we have. For each stage, tell me: which list it belongs in, which status names to use, and which fields should be required at that stage. Then give me: a proposed space, folder and list structure, a status set for each list, the fields to delete, and the first automations to add. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What are the ClickUp best practices for a small team?",
+        a: "Keep statuses few and consistent, structure the workspace around how work moves, require an owner and due date on every task, and use templates for work that repeats. Add automations once the structure holds, and write down how it's set up so new people can follow it.",
+      },
+      {
+        q: "How should I structure my ClickUp workspace?",
+        a: "Structure it around how work moves from sale to delivery. Many service businesses do well with separate spaces for sales and client delivery, with folders by client or project type. Map the stages of your work first and let them decide the shape.",
+      },
+      {
+        q: "Should I clean up ClickUp or start over?",
+        a: "Usually clean up. Archive what's old so nothing is lost, then rebuild around how work moves today. Starting from scratch tends to rebuild the same mess if the work itself was never mapped.",
+      },
+      {
+        q: "Do you work as a ClickUp consultant?",
+        a: "Yes. ClickUp is TBG's own system of record and I'm a ClickUp Verified Power User. We set up or clean up workspaces, build the templates and automations, and train your team inside your own account.",
+      },
+    ],
+    related: {
+      integrations: ["clickup", "zapier"],
+      services: ["business-process-automation", "fractional-operations"],
+      cases: ["training-business-ecosystem"],
+      guides: ["automate-client-onboarding"],
     },
   },
 ];

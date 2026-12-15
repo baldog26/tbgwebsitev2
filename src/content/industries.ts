@@ -101,7 +101,7 @@ export const industries: EntryInput[] = [
         blocks: [
           {
             type: "p",
-            text: "We build inside what you already use: Mindbody or SimplePractice for scheduling, Calendly for consults, Google Workspace or Microsoft 365, and email tools like Klaviyo or Beehiiv. Your team doesn't learn a new platform. Where two tools don't talk to each other, we connect them with [n8n](/integrations/n8n) or [Zapier](/integrations/zapier) inside your own accounts.",
+            text: "We build inside what you already use: Mindbody or SimplePractice for scheduling, Calendly for consults, Google Workspace or Microsoft 365, and email tools like Klaviyo or Beehiiv. Your team doesn't learn a new platform. Where two tools don't talk to each other, we connect them with [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier) inside your own accounts.",
           },
           {
             type: "callout",
@@ -203,7 +203,7 @@ export const industries: EntryInput[] = [
       services: ["ai-automation", "crm-lead-follow-up-automation", "fractional-operations"],
       cases: ["health-creator-content-engine"],
       integrations: ["n8n", "zapier"],
-      guides: ["automate-client-onboarding"],
+      guides: ["automate-client-onboarding", "wellness-studio-automation"],
     },
     cta: {
       heading: "Find the leaks at your front desk",
@@ -526,7 +526,7 @@ export const industries: EntryInput[] = [
         blocks: [
           {
             type: "p",
-            text: "ServiceTitan and Jobber are on the list of field service tools we build inside. Around them we work with QuickBooks, Google Workspace, Calendly and HighLevel, and we connect anything that doesn't talk natively through [Zapier](/integrations/zapier) or [n8n](/integrations/n8n), in your own accounts.",
+            text: "ServiceTitan and Jobber are on the list of field service tools we build inside. Around them we work with QuickBooks, Google Workspace, Calendly and HighLevel, and we connect anything that doesn't talk natively through [Zapier](/integrations/zapier), Make or [n8n](/integrations/n8n), in your own accounts.",
           },
           {
             type: "p",
@@ -734,7 +734,7 @@ export const industries: EntryInput[] = [
         blocks: [
           {
             type: "p",
-            text: "We build inside the tools agencies already run on: [ClickUp](/integrations/clickup), Asana or monday.com for delivery, [HubSpot](/integrations/hubspot) for the pipeline, Slack for conversation, and Google Workspace for files. Connections between them run on n8n or Zapier in your own accounts, documented so your team can maintain them.",
+            text: "We build inside the tools agencies already run on: [ClickUp](/integrations/clickup), Asana or monday.com for delivery, [HubSpot](/integrations/hubspot) for the pipeline, Slack for conversation, and Google Workspace for files. Connections between them run on n8n, Make or Zapier in your own accounts, documented so your team can maintain them.",
           },
           {
             type: "p",
@@ -935,7 +935,7 @@ export const industries: EntryInput[] = [
         blocks: [
           {
             type: "p",
-            text: "We build inside the tools training businesses already use: Circle for community and membership, Stripe and Shopify for payments, Klaviyo or Beehiiv for email, and Calendly for calls. Connections run on [n8n](/integrations/n8n) or [Zapier](/integrations/zapier) in your own accounts.",
+            text: "We build inside the tools training businesses already use: Circle for community and membership, Stripe and Shopify for payments, Klaviyo or Beehiiv for email, and Calendly for calls. Connections run on [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier) in your own accounts.",
           },
           {
             type: "p",

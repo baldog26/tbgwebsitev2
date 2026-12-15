@@ -510,7 +510,7 @@ export const integrations: EntryInput[] = [
           },
           {
             type: "p",
-            text: "Native ClickUp automations handle the simple rules. Anything that crosses tools runs on [n8n](/integrations/n8n) or Zapier in your accounts. The full method is in [business process automation](/services/business-process-automation).",
+            text: "Native ClickUp automations handle the simple rules. Anything that crosses tools runs on [n8n](/integrations/n8n), Make or Zapier in your accounts. The full method is in [business process automation](/services/business-process-automation).",
           },
         ],
       },
@@ -602,7 +602,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "Do you build ClickUp automations or just set up spaces?",
-        a: "Both. We set up the structure around how work moves, then build native ClickUp automations and dashboards on top of it, plus connections to HubSpot or Slack through n8n or Zapier.",
+        a: "Both. We set up the structure around how work moves, then build native ClickUp automations and dashboards on top of it, plus connections to HubSpot or Slack through n8n, Make or Zapier.",
       },
       {
         q: "Can you clean up a messy ClickUp workspace?",
@@ -614,7 +614,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "Can ClickUp connect to HubSpot?",
-        a: "Yes, through Zapier or n8n in your own accounts. A common setup is a closed HubSpot deal creating the ClickUp project, so delivery starts without anyone retyping client details.",
+        a: "Yes, through Zapier, Make or n8n in your own accounts. A common setup is a closed HubSpot deal creating the ClickUp project, so delivery starts without anyone retyping client details.",
       },
       {
         q: "Do you train our team on ClickUp?",
@@ -626,7 +626,7 @@ export const integrations: EntryInput[] = [
       cases: ["training-business-ecosystem", "solo-newsletter-rhythm"],
       industries: ["marketing-agencies", "construction-contractors"],
       integrations: ["hubspot", "n8n"],
-      guides: ["automate-client-onboarding"],
+      guides: ["automate-client-onboarding", "clickup-best-practices"],
     },
   },
   {
@@ -824,7 +824,7 @@ export const integrations: EntryInput[] = [
       },
       {
         q: "Can HubSpot create projects in ClickUp when a deal closes?",
-        a: "Yes. We connect the two through Zapier or n8n in your own accounts, so a closed deal creates the project and notifies the owner without anyone retyping client details.",
+        a: "Yes. We connect the two through Zapier, Make or n8n in your own accounts, so a closed deal creates the project and notifies the owner without anyone retyping client details.",
       },
       {
         q: "Have you built HubSpot automation before?",
@@ -895,7 +895,7 @@ export const integrations: EntryInput[] = [
         id: "connected-stack",
         heading: "Connected to Shopify and the rest of your stack",
         blocks: [
-          { type: "p", text: "Klaviyo works best with clean data. We connect it to Shopify, your forms and reviews, and use [Zapier](/integrations/zapier) or [n8n](/integrations/n8n) when a tool has no native integration. An AI support assistant can sit alongside it to answer routine customer questions." },
+          { type: "p", text: "Klaviyo works best with clean data. We connect it to Shopify, your forms and reviews, and use [Zapier](/integrations/zapier), Make or [n8n](/integrations/n8n) when a tool has no native integration. An AI support assistant can sit alongside it to answer routine customer questions." },
           { type: "p", text: "For the full program, including newsletters and copy, see our [email marketing agency](/services/email-marketing) page." },
         ],
       },

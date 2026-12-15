@@ -85,7 +85,7 @@ export const staticPages = {
     path: "/integrations",
     name: "Integrations",
     title: "Integrations: n8n, Zapier, ClickUp, HubSpot",
-    description: "We build automation inside the tools you already use: n8n, Zapier, ClickUp, HubSpot and dozens more, connected with APIs, custom code and webhooks.",
+    description: "We build automation inside the tools you already use: n8n, Make, Zapier, ClickUp, HubSpot and more, connected with APIs, custom code and webhooks.",
     h1: "We work in the tools you already use",
     index: true,
     updated,

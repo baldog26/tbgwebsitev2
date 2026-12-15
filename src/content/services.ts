@@ -116,7 +116,7 @@ export const services: EntryInput[] = [
       { q: "What is an AI automation agency?", a: "An AI automation agency builds systems where AI handles repeatable steps in your business, like drafting replies, summarizing calls or sorting requests. We're a small team that does this for service businesses with 5 to 30 people, inside the tools they already use." },
       { q: "How much does AI automation cost for a small business?", a: "It depends on what we build, so we don't publish prices. Every project starts with a free Leak Review. If we work together, you get one fixed fee scoped from that conversation, or ongoing monthly support if you'd rather have a fractional team." },
       { q: "Will AI automation replace my staff?", a: "That isn't how we build it. The goal is to take routine steps off the people you have, so they can do the work only they can do. One client got about 10 hours a week back for their HR admin and owner without hiring or cutting anyone." },
-      { q: "Do I need to buy new software?", a: "Usually not. We build inside the tools you already pay for, like Google Workspace, Microsoft 365, ClickUp, HubSpot or your CRM, and connect them with tools like n8n or Zapier where needed." },
+      { q: "Do I need to buy new software?", a: "Usually not. We build inside the tools you already pay for, like Google Workspace, Microsoft 365, ClickUp, HubSpot or your CRM, and connect them with tools like n8n, Make or Zapier where needed." },
       { q: "How long does an AI automation project take?", a: "A first system is usually live within weeks once the process is mapped. The construction company's HR portal had version 1 delivered within 30 days. Bigger builds go one system at a time." },
       { q: "Is my data safe with AI tools?", a: "We keep client and patient details out of AI tools unless you've cleared it, and we build in your accounts with your permissions. A person reviews anything that goes to a client until the system has earned trust." },
     ],
@@ -125,7 +125,7 @@ export const services: EntryInput[] = [
       industries: ["health-wellness-practices", "marketing-agencies", "construction-contractors"],
       integrations: ["n8n", "zapier"],
       cases: ["construction-hr-portal", "health-creator-content-engine", "supplement-email-program"],
-      guides: ["ai-automation-small-business", "founder-dependent-business"],
+      guides: ["ai-automation-small-business", "founder-dependent-business", "wellness-studio-automation"],
     },
   },
 
@@ -197,7 +197,7 @@ export const services: EntryInput[] = [
         heading: "Built in the tools you already use",
         blocks: [
           { type: "p", text: "No new software you have to buy. We work in ClickUp, Asana, monday.com, HubSpot, Salesforce, Google Workspace, Microsoft 365, Slack, QuickBooks and the industry tools you already run, like ServiceTitan, Procore or SimplePractice." },
-          { type: "p", text: "We connect them with [n8n](/integrations/n8n) or [Zapier](/integrations/zapier), plus APIs, custom code and webhooks where those fall short. Our own back office runs on n8n." },
+          { type: "p", text: "We connect them with [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier), plus APIs, custom code and webhooks where those fall short. Our own back office runs on n8n." },
         ],
       },
       processSection("how-it-runs"),
@@ -222,7 +222,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "construction-contractors", "home-services"],
       integrations: ["n8n", "zapier", "clickup"],
       cases: ["construction-hr-portal", "training-business-ecosystem"],
-      guides: ["automate-client-onboarding", "founder-dependent-business"],
+      guides: ["automate-client-onboarding", "founder-dependent-business", "clickup-best-practices"],
     },
   },
 
@@ -320,7 +320,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "training-education"],
       integrations: ["clickup", "hubspot"],
       cases: ["training-business-ecosystem", "solo-newsletter-rhythm"],
-      guides: ["founder-dependent-business"],
+      guides: ["founder-dependent-business", "fractional-coo-vs-operations-manager"],
     },
   },
 
@@ -507,7 +507,7 @@ export const services: EntryInput[] = [
       industries: ["home-services", "health-wellness-practices", "marketing-agencies"],
       integrations: ["hubspot", "zapier"],
       cases: ["supplement-email-program"],
-      guides: ["lead-follow-up-automation", "automate-client-onboarding"],
+      guides: ["lead-follow-up-automation", "automate-client-onboarding", "founder-led-sales", "wellness-studio-automation"],
     },
   },
 
