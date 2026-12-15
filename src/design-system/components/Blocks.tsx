@@ -75,10 +75,11 @@ export function BlockView({ block }: { block: Block }) {
       );
     case "table":
       return (
-        <div className="overflow-x-auto">
-          <table>
+        <div className="max-w-full overflow-x-auto">
+          {/* On phones each row stacks into a card; data-label carries the column name (see .tbg-table in tokens.css). */}
+          <table className="tbg-table">
             <thead><tr>{block.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
-            <tbody>{block.rows.map((r) => <tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row"><Rich text={c} /></th> : <td key={i}><Rich text={c} /></td>)}</tr>)}</tbody>
+            <tbody>{block.rows.map((r) => <tr key={r.join("|")}>{r.map((c, i) => i === 0 ? <th key={i} scope="row" data-label={block.head[0]}><Rich text={c} /></th> : <td key={i} data-label={block.head[i]}><Rich text={c} /></td>)}</tr>)}</tbody>
           </table>
         </div>
       );

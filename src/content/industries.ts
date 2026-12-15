@@ -203,7 +203,7 @@ export const industries: EntryInput[] = [
       services: ["ai-automation", "crm-lead-follow-up-automation", "fractional-operations"],
       cases: ["health-creator-content-engine"],
       integrations: ["n8n", "zapier"],
-      guides: ["automate-client-onboarding"],
+      guides: ["automate-client-onboarding", "wellness-studio-automation"],
     },
     cta: {
       heading: "Find the leaks at your front desk",

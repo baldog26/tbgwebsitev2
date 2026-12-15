@@ -20,7 +20,7 @@ describe("page inventory", () => {
     expect(entries("industry")).toHaveLength(5);
     expect(entries("integration")).toHaveLength(5);
     expect(entries("case")).toHaveLength(5);
-    expect(entries("guide")).toHaveLength(5);
+    expect(entries("guide")).toHaveLength(9);
     expect(entries("location")).toHaveLength(1);
   });
   it("has no duplicate paths", () => {

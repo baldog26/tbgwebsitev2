@@ -125,7 +125,7 @@ export const services: EntryInput[] = [
       industries: ["health-wellness-practices", "marketing-agencies", "construction-contractors"],
       integrations: ["n8n", "zapier"],
       cases: ["construction-hr-portal", "health-creator-content-engine", "supplement-email-program"],
-      guides: ["ai-automation-small-business", "founder-dependent-business"],
+      guides: ["ai-automation-small-business", "founder-dependent-business", "wellness-studio-automation"],
     },
   },
 
@@ -222,7 +222,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "construction-contractors", "home-services"],
       integrations: ["n8n", "zapier", "clickup"],
       cases: ["construction-hr-portal", "training-business-ecosystem"],
-      guides: ["automate-client-onboarding", "founder-dependent-business"],
+      guides: ["automate-client-onboarding", "founder-dependent-business", "clickup-best-practices"],
     },
   },
 
@@ -320,7 +320,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "training-education"],
       integrations: ["clickup", "hubspot"],
       cases: ["training-business-ecosystem", "solo-newsletter-rhythm"],
-      guides: ["founder-dependent-business"],
+      guides: ["founder-dependent-business", "fractional-coo-vs-operations-manager"],
     },
   },
 
@@ -507,7 +507,7 @@ export const services: EntryInput[] = [
       industries: ["home-services", "health-wellness-practices", "marketing-agencies"],
       integrations: ["hubspot", "zapier"],
       cases: ["supplement-email-program"],
-      guides: ["lead-follow-up-automation", "automate-client-onboarding"],
+      guides: ["lead-follow-up-automation", "automate-client-onboarding", "founder-led-sales", "wellness-studio-automation"],
     },
   },
 

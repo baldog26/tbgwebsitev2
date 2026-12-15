@@ -626,7 +626,7 @@ export const integrations: EntryInput[] = [
       cases: ["training-business-ecosystem", "solo-newsletter-rhythm"],
       industries: ["marketing-agencies", "construction-contractors"],
       integrations: ["hubspot", "n8n"],
-      guides: ["automate-client-onboarding"],
+      guides: ["automate-client-onboarding", "clickup-best-practices"],
     },
   },
   {
