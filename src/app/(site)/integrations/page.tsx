@@ -13,12 +13,12 @@ export default function IntegrationsHub() {
     <HubTemplate
       path={p.path} name={p.name} title={p.title} description={p.description} h1={p.h1}
       eyebrow="Integrations"
-      intro="No new software you have to buy. We build inside the tools your team already uses, and connect them with n8n, Zapier, APIs, custom code and webhooks."
+      intro="No new software you have to buy. We build inside the tools your team already uses, and connect them with n8n, Make, Zapier, APIs, custom code and webhooks."
       gridHeading="Platforms we build in most"
       items={entries("integration")}
       ctaSrc="integrations-hub"
       faqs={[
-        { q: "Which automation platform do you recommend?", a: "It depends on what you already run and how complex the workflow is. TBG's own automations run on n8n; Zapier is often the fastest option for simple connections; your CRM or project tool's built-in automations are sometimes all you need." },
+        { q: "Which automation platform do you recommend?", a: "It depends on what you already run and how complex the workflow is. TBG's own automations run on n8n; Make and Zapier are often the fastest options for simple connections; your CRM or project tool's built-in automations are sometimes all you need." },
         { q: "Can you fix automations someone else built?", a: "Yes. We start by mapping what exists, document it, then fix or rebuild what's fragile. Everything ends up documented in your accounts." },
         { q: "What if a tool has no integration?", a: "We use its API, webhooks or custom code. If a tool has no access at all, we'll tell you on the Leak Review and suggest a workaround." },
       ]}

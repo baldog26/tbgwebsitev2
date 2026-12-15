@@ -373,8 +373,8 @@ export const guides: EntryInput[] = [
                 text: "Holds the shared folder and the intake form.",
               },
               {
-                lead: "n8n or Zapier.",
-                text: "Connects the pieces. Zapier is quick for simple steps. n8n handles longer flows with branches and AI steps, and it's what our own automations run on.",
+                lead: "n8n, Make or Zapier.",
+                text: "Connects the pieces. Zapier and Make are quick for simple steps. n8n handles longer flows with branches and AI steps, and it's what our own automations run on.",
               },
             ],
           },
@@ -945,7 +945,7 @@ export const guides: EntryInput[] = [
       },
       {
         q: "Which CRM is best for lead follow-up automation?",
-        a: "Usually the one your team already uses. We build in HubSpot, Salesforce, HighLevel and others, and connect them with n8n or Zapier when needed. Switching CRMs rarely fixes follow-up if nobody owns the next step.",
+        a: "Usually the one your team already uses. We build in HubSpot, Salesforce, HighLevel and others, and connect them with n8n, Make or Zapier when needed. Switching CRMs rarely fixes follow-up if nobody owns the next step.",
       },
       {
         q: "Can AI reply to leads without a person?",
@@ -1640,7 +1640,7 @@ export const guides: EntryInput[] = [
           },
           {
             type: "p",
-            text: "We build inside what you already use, like Mindbody or SimplePractice for scheduling and Calendly for consults. Where two tools don't talk to each other, we connect them with [n8n](/integrations/n8n) or [Zapier](/integrations/zapier) in your own accounts.",
+            text: "We build inside what you already use, like Mindbody or SimplePractice for scheduling and Calendly for consults. Where two tools don't talk to each other, we connect them with [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier) in your own accounts.",
           },
         ],
       },
@@ -1737,7 +1737,7 @@ export const guides: EntryInput[] = [
       },
       {
         q: "Can Mindbody or SimplePractice do this on their own?",
-        a: "Scheduling tools like these include reminders and forms, and many studios haven't switched everything on. The gaps are usually between tools, like getting a website inquiry into booking or following up after a no-show. That's where a connection with n8n or Zapier helps.",
+        a: "Scheduling tools like these include reminders and forms, and many studios haven't switched everything on. The gaps are usually between tools, like getting a website inquiry into booking or following up after a no-show. That's where a connection with n8n, Make or Zapier helps.",
       },
       {
         q: "How do you handle client privacy in a wellness studio?",
@@ -1857,7 +1857,7 @@ export const guides: EntryInput[] = [
               },
               {
                 title: "Add automations last",
-                text: "Once the structure holds, automate assignments and reminders. Connect tools like HubSpot or Slack through [n8n](/integrations/n8n) or [Zapier](/integrations/zapier).",
+                text: "Once the structure holds, automate assignments and reminders. Connect tools like HubSpot or Slack through [n8n](/integrations/n8n), Make or [Zapier](/integrations/zapier).",
               },
               {
                 title: "Train the team and write it down",

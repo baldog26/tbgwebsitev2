@@ -24,7 +24,7 @@ const groups: { id: string; heading: string; faqs: Faq[] }[] = [
     { q: "How long does a project take?", a: "The first system is usually live within weeks once the map is approved. One client's HR portal had version 1 delivered within 30 days." },
   ] },
   { id: "tools-data", heading: "Tools and data", faqs: [
-    { q: "Do I need new software?", a: "Usually not. We build inside the tools you already use and connect them with n8n, Zapier, APIs, custom code and webhooks." },
+    { q: "Do I need new software?", a: "Usually not. We build inside the tools you already use and connect them with n8n, Make, Zapier, APIs, custom code and webhooks." },
     { q: "Who owns what you build?", a: "You do. Everything lives in your accounts and is documented, so it keeps running whether or not we stay on." },
     { q: "How do you handle sensitive data and AI?", a: "We keep client and patient details out of AI tools unless you've cleared it, build with your permissions, and keep a person reviewing anything that goes to a client until the system has earned trust." },
   ] },
