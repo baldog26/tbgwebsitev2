@@ -431,13 +431,13 @@ export const integrations: EntryInput[] = [
     name: "ClickUp",
     summary: "ClickUp workspaces, templates, automations and dashboards built around how your team actually works.",
     intro:
-      "ClickUp is the system of record TBG runs on. We set up your workspace around how work moves through your team, then build the automations and dashboards that keep it moving without you checking every task.",
+      "ClickUp is the system of record TBG runs on, and Baldo is a ClickUp Verified Power User. We set up your workspace around how work moves through your team, then build the automations and dashboards that keep it moving without you checking every task.",
     keywords: {
       primary: "clickup consultant",
       secondary: ["clickup expert", "clickup automation", "clickup setup"],
     },
     intent: "commercial",
-    updated: "2026-12-11",
+    updated: "2026-12-15",
     logo: "/images/tools/clickup.svg",
     sections: [
       {
@@ -596,6 +596,10 @@ export const integrations: EntryInput[] = [
       },
     ],
     faqs: [
+      {
+        q: "What does a ClickUp consultant do for a small team?",
+        a: "A ClickUp consultant maps how work moves through your team, rebuilds the workspace around it, adds the automations and dashboards, and trains people to use it. We do that for teams of 5 to 30, remotely or on site in Austin, and it all stays in your account.",
+      },
       {
         q: "Do you build ClickUp automations or just set up spaces?",
         a: "Both. We set up the structure around how work moves, then build native ClickUp automations and dashboards on top of it, plus connections to HubSpot or Slack through n8n or Zapier.",
