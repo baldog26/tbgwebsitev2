@@ -177,7 +177,7 @@ export function ApplyFlow() {
             </article>
           )}
           <h2 className="mb-6 text-[2.25rem] leading-tight md:text-[3rem]">{o.route === "fit" ? "You're a fit. Pick a time for your Leak Review." : o.route === "review" ? `Thanks, ${firstName}. I'll take it from here.` : `Thanks for taking the time, ${firstName}.`}</h2>
-          <p className="text-lg text-muted">{o.route === "fit" ? "It's a free first conversation about how your business runs, where work waits on you, and what to build first. Whatever we work through is yours to keep." : o.route === "review" ? "I read every application myself. I'll look at your answers and email you about next steps." : "From your answers, a Leak Review isn't the right next step yet. The Build is made for established service businesses with a team behind them."}</p>
+          <p className="text-lg text-muted">{o.route === "fit" ? "It's a free first conversation about how your business runs, where work waits on you, and what to build first." : o.route === "review" ? "I read every application myself. I'll look at your answers and email you about next steps." : "From your answers, a Leak Review isn't the right next step yet. The Build is made for established service businesses with a team behind them."}</p>
           {o.route === "fit" ? <FitCalendar answers={state.answers} utm={state.utm} bookingNotes={o.booking_notes} sourceNotes={o.source_notes} /> : (
             <div className="mt-10 border-t border-line pt-8">
               {state.subscribed ? <p role="status">You&apos;re in. Watch your inbox.</p> : (

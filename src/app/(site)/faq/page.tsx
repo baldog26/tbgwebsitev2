@@ -13,7 +13,7 @@ const p = staticPages.faq;
 
 const groups: { id: string; heading: string; faqs: Faq[] }[] = [
   { id: "leak-review", heading: "The Leak Review", faqs: [
-    { q: "What is the Ops & Om Leak Review?", a: "A free call, about an hour on Zoom or in person in Austin, where we walk through how your business actually runs, where work waits on you, and what to build first. You keep the leak summary, ranked bottlenecks and plan whether or not we work together." },
+    { q: "What is the Ops & Om Leak Review?", a: "A free call, about an hour on Zoom or in person in Austin, where we walk through how your business actually runs, where work waits on you, and what to build first." },
     { q: "Why is there an application?", a: "So the call is useful. Your answers tell us where work leaks before we talk, and they tell you quickly whether a Leak Review is the right next step. If it's a fit, you pick a time right after." },
     { q: "Who is the Leak Review for?", a: "Owners and operations leads of established service businesses with a team of about 5 to 30 people, where work still waits on one person." },
     { q: "What do I need to prepare?", a: "Nothing formal. It helps to know which tasks wait on you most and roughly how many hours a week they take." },

@@ -150,7 +150,7 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a client moves from first inquiry to rebooking. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us walking through how a client moves from first inquiry to rebooking.",
               },
               {
                 title: "Map",
@@ -196,7 +196,7 @@ export const industries: EntryInput[] = [
       },
       {
         q: "What does the Leak Review cover for a practice?",
-        a: "It's a free call, about 60 minutes on Zoom or in person in Austin, where we walk through how clients move from first inquiry to rebooking and where that stalls. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep whether or not we work together.",
+        a: "It's a free call, about 60 minutes on Zoom or in person in Austin, where we walk through how clients move from first inquiry to rebooking and where that stalls.",
       },
     ],
     related: {
@@ -358,7 +358,7 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us on Zoom or in person in Austin walking through how hours, paperwork and approvals move from the job site to the office. You keep the leak summary and prioritized plan either way.",
+                text: "Apply, then spend about 60 minutes with us on Zoom or in person in Austin walking through how hours, paperwork and approvals move from the job site to the office.",
               },
               {
                 title: "Map",
@@ -570,7 +570,7 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a job moves from first call to paid invoice. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us walking through how a job moves from first call to paid invoice.",
               },
               {
                 title: "Map",
@@ -769,7 +769,7 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a client moves from signed contract to monthly report. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us walking through how a client moves from signed contract to monthly report.",
               },
               {
                 title: "Map",
@@ -974,7 +974,7 @@ export const industries: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply, then spend about 60 minutes with us walking through how a student moves from first email to finished cohort. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep.",
+                text: "Apply, then spend about 60 minutes with us walking through how a student moves from first email to finished cohort.",
               },
               {
                 title: "Map",

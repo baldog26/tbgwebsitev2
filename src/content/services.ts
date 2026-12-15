@@ -9,7 +9,7 @@ const processSection = (id: string, onSite = true): EntryInput["sections"][numbe
     {
       type: "steps",
       items: [
-        { title: "Leak Review", text: "A free call, about an hour on Zoom or in person in Austin. We walk through how work moves through your team and where it stalls. You leave with a leak summary, ranked bottlenecks and a plan, yours to keep." },
+        { title: "Leak Review", text: "A free call, about an hour on Zoom or in person in Austin. We walk through how work moves through your team and where it stalls." },
         { title: "Map", text: "We map every step, handoff, tool and owner. You get the living map before we build anything, and it becomes the spec." },
         { title: "Build", text: "We build the automations, agents and systems you approve, inside the tools you already use. You see a working preview before anything in the business changes." },
         { title: "Launch", text: onSite ? "We put the systems live in your accounts and train your team. Remote by default, or 2 to 3 days on site to collect access, set things up and train people in the room." : "We put the systems live in your accounts, train your team and hand everything over documented." },

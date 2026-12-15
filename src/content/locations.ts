@@ -48,7 +48,7 @@ export const locations: EntryInput[] = [
           },
           {
             type: "p",
-            text: "If you're in Austin, the first conversation can happen face to face. The Leak Review happens in person in Austin or on Zoom, whichever is easier for you. It runs about 60 minutes, and you leave with a leak summary and ranked bottlenecks, plus a prioritized plan that's yours to keep whether or not we work together.",
+            text: "If you're in Austin, the first conversation can happen face to face. The Leak Review happens in person in Austin or on Zoom, whichever is easier for you. It runs about 60 minutes.",
           },
         ],
       },

@@ -33,7 +33,7 @@ const departments = [
 ] as const;
 
 const process = [
-  ["Leak Review", "A free call, about an hour on Zoom or in person in Austin. We walk through how work really moves through your team, where it stalls and what to build first. You leave with a leak summary and a prioritized plan, yours to keep."],
+  ["Leak Review", "A free call, about an hour on Zoom or in person in Austin. We walk through how work really moves through your team, where it stalls and what to build first."],
   ["Map", "If we work together, we map every step, handoff, tool and owner. You get the living map before we build anything."],
   ["Build", "We build the automations, AI agents and systems you approve, inside your tools. You see a working preview first."],
   ["Launch", "We put the systems live in your accounts and train your team, remotely or with 2 to 3 days on site."],
@@ -229,7 +229,7 @@ export default function HomePage() {
         heading="Questions owners ask first"
         faqs={[
           { q: "Who do you work with?", a: "Established service businesses with about 5 to 30 people where work still waits on one person, usually the founder. Agencies, professional services firms, clinics and practices, construction and trades, home services and expert-led training businesses." },
-          { q: "What is the Ops & Om Leak Review?", a: "A free call about how your business actually runs: where work waits on you, what it costs and what to build first. You keep the leak summary and the plan whether or not we work together. It starts with a short application." },
+          { q: "What is the Ops & Om Leak Review?", a: "A free call about how your business actually runs: where work waits on you, what it costs and what to build first. It starts with a short application." },
           { q: "Do you work remotely or on site?", a: "Mostly remote, with teams across the US. We're based in Austin, Texas, and for implementation we can spend 2 to 3 days on site with your team to collect access, set systems up and train people." },
           { q: "Do I need to buy new software?", a: "No. We build inside the tools you already use and connect them with n8n, Make, Zapier, APIs, custom code and webhooks where needed." },
           { q: "How much does it cost?", a: "We don't publish prices because every build is different. After the Leak Review you get either one fixed fee for a project or a monthly fee for ongoing support." },
