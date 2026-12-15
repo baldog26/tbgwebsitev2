@@ -14,7 +14,7 @@ export const metadata = staticMetadata("howItWorks");
 const p = staticPages.howItWorks;
 
 const steps = [
-  { id: "leak-review", title: "Leak Review", text: "You apply, and if it's a fit you pick a time. On a free call, about an hour on Zoom or in person in Austin, we walk through how work really moves through your team, where it stalls and what to build first. You leave with a leak summary, ranked bottlenecks and a prioritized plan, yours to keep whether or not we work together." },
+  { id: "leak-review", title: "Leak Review", text: "You apply, and if it's a fit you pick a time. On a free call, about an hour on Zoom or in person in Austin, we walk through how work really moves through your team, where it stalls and what to build first." },
   { id: "map", title: "Map", text: "If we work together, we map the full operation: every step, handoff, tool and owner. You get that living map as a deliverable before we build anything. It becomes the spec we build from, and you approve it first." },
   { id: "build", title: "Build", text: "We build the automations, AI agents and systems you approved, inside the tools you already use. You see a working preview before anything in the business changes. Research comes first when rules apply, like I-9s, e-signatures or PTO accrual." },
   { id: "launch", title: "Launch", text: "We put the systems live in your accounts, train your team and hand everything over documented, so it's yours. Launch is remote by default. When it helps, we come on site." },
@@ -85,7 +85,7 @@ export default function HowItWorksPage() {
       </Section>
 
       <FAQ tone="dark" faqs={[
-        { q: "What happens on the Leak Review?", a: "We walk through how work moves through your team: where it waits on you, what it costs in hours and what to build first. You keep the leak summary, ranked bottlenecks and plan whether or not we work together." },
+        { q: "What happens on the Leak Review?", a: "We walk through how work moves through your team: where it waits on you, what it costs in hours and what to build first." },
         { q: "Why do you map before you build?", a: "Automating a messy process makes the mess faster. The map shows every step, handoff, tool and owner, and becomes the spec you approve before we build anything." },
         { q: "How long until the first system is live?", a: "Usually weeks, not months, once the map is approved. One client's HR portal had version 1 delivered within 30 days." },
         { q: "Do you come on site?", a: "When it helps. We're based in Austin and travel for implementation: typically 2 to 3 days on site to collect access, set systems up and train the team." },

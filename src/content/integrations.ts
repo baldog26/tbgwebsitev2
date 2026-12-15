@@ -149,7 +149,7 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and walk us through what runs today, in n8n or anywhere else, in about 60 minutes. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and walk us through what runs today, in n8n or anywhere else, in about 60 minutes.",
               },
               {
                 title: "Map",
@@ -367,7 +367,7 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through your Zaps and where they break. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes walking us through your Zaps and where they break.",
               },
               {
                 title: "Map",
@@ -572,7 +572,7 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through how work moves through your workspace today. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes walking us through how work moves through your workspace today.",
               },
               {
                 title: "Map",
@@ -786,7 +786,7 @@ export const integrations: EntryInput[] = [
             items: [
               {
                 title: "Leak Review",
-                text: "Apply and spend about 60 minutes walking us through how a lead moves from form fill to closed deal. You keep the leak summary, ranked bottlenecks and prioritized plan.",
+                text: "Apply and spend about 60 minutes walking us through how a lead moves from form fill to closed deal.",
               },
               {
                 title: "Map",
