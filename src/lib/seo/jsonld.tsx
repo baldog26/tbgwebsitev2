@@ -30,6 +30,7 @@ export function organizationLd(): Thing {
     areaServed: [
       { "@type": "Country", name: "United States" },
       { "@type": "City", name: "Austin", containedInPlace: { "@type": "State", name: "Texas" } },
+      { "@type": "City", name: "Bulverde", containedInPlace: { "@type": "State", name: "Texas" } },
     ],
     knowsLanguage: site.founder.knowsLanguage,
     sameAs: site.sameAs,
@@ -102,7 +103,10 @@ export function entryLd(e: Entry, path: string): Thing[] {
       url,
       provider: { "@id": ORG_ID },
       areaServed: e.kind === "location"
-        ? { "@type": "City", name: "Austin", containedInPlace: { "@type": "State", name: "Texas" } }
+        ? [
+            { "@type": "City", name: "Austin", containedInPlace: { "@type": "State", name: "Texas" } },
+            { "@type": "City", name: "Bulverde", containedInPlace: { "@type": "State", name: "Texas" } },
+          ]
         : [{ "@type": "Country", name: "United States" }, { "@type": "City", name: "Austin" }],
       ...(e.kind === "industry" ? { audience: { "@type": "BusinessAudience", name: e.name } } : {}),
       potentialAction: { "@type": "ReserveAction", name: site.cta.label, target: absoluteUrl("/apply") },

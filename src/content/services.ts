@@ -596,7 +596,7 @@ export const services: EntryInput[] = [
       industries: ["construction-contractors", "home-services", "health-wellness-practices"],
       integrations: ["clickup"],
       cases: ["construction-hr-portal"],
-      guides: ["automate-employee-onboarding", "founder-dependent-business"],
+      guides: ["automate-employee-onboarding", "seasonal-hiring-onboarding", "founder-dependent-business"],
     },
   },
   {

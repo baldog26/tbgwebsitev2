@@ -411,7 +411,7 @@ export const industries: EntryInput[] = [
       services: ["hr-onboarding-automation", "business-process-automation", "fractional-operations"],
       cases: ["construction-hr-portal"],
       integrations: ["n8n", "zapier"],
-      guides: ["automate-employee-onboarding"],
+      guides: ["automate-employee-onboarding", "seasonal-hiring-onboarding"],
     },
     cta: {
       heading: "Get the office out of the paper",
@@ -623,7 +623,7 @@ export const industries: EntryInput[] = [
       services: ["crm-lead-follow-up-automation", "ai-agents", "business-process-automation"],
       cases: ["construction-hr-portal", "supplement-email-program"],
       integrations: ["zapier", "n8n"],
-      guides: ["lead-follow-up-automation"],
+      guides: ["lead-follow-up-automation", "seasonal-hiring-onboarding"],
     },
     cta: {
       heading: "Close the quote gap",
