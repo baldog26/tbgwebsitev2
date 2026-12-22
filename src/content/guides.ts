@@ -228,7 +228,7 @@ export const guides: EntryInput[] = [
     slug: "automate-client-onboarding",
     title: "How to Automate Client Onboarding",
     description:
-      "How to automate client onboarding for a service business: map the first 30 days, find the leaks and build each step inside the tools you already use.",
+      "How to automate client and customer onboarding for a service business: map the first 30 days, find the leaks and build each step in the tools you use.",
     h1: "Automate client onboarding so new clients never wait on you",
     eyebrow: "Client success guide",
     intro:
@@ -243,10 +243,11 @@ export const guides: EntryInput[] = [
         "automated client onboarding process",
         "client onboarding checklist",
         "onboarding automation for service businesses",
+        "customer onboarding automation",
       ],
     },
     intent: "informational",
-    updated: "2026-12-11",
+    updated: "2026-12-21",
     published: "2026-12-11",
     sections: [
       {
@@ -458,6 +459,10 @@ export const guides: EntryInput[] = [
         a: "A welcome, an intake form, access to any tools you need, project setup, a kickoff call, a handoff to the delivery team and check-ins at day 7 and day 30. Each item needs an owner and a due date. Put it in your project tool as a template so it's the same every time.",
       },
       {
+        q: "Is client onboarding the same as customer onboarding?",
+        a: "Yes, for a service business they're the same job. Some teams say client and some say customer. Customer onboarding automation follows the same steps covered here: one trigger after the sale, a welcome in your voice, intake, access, a kickoff and check-ins at day 7 and day 30.",
+      },
+      {
         q: "What's the difference between client onboarding and employee onboarding?",
         a: "Client onboarding gets a paying customer from signed contract to productive work with your team. Employee onboarding gets a new hire through forms, signatures, accounts and training. The automation pattern is similar: one trigger, one checklist and a person for the judgment calls.",
       },
@@ -491,10 +496,11 @@ export const guides: EntryInput[] = [
         "HR portal for small business",
         "employee onboarding checklist",
         "automate new hire paperwork",
+        "temporary employee onboarding",
       ],
     },
     intent: "informational",
-    updated: "2026-12-11",
+    updated: "2026-12-21",
     published: "2026-12-11",
     sections: [
       {
@@ -700,11 +706,15 @@ export const guides: EntryInput[] = [
         q: "What should an employee onboarding checklist include?",
         a: "Every form and signature from offer accepted to day one, account and payroll setup, a first-day welcome from a person and a day-30 check-in. Each item needs an owner and a due date. Keep the checklist where the admin can see what's done and what's stuck.",
       },
+      {
+        q: "How do you automate onboarding for temporary or seasonal workers?",
+        a: "Use the same system with a shorter clock. One link sends every form before day one, returning workers skip what's still valid, and their end-of-season tasks are created the day they start. Our seasonal hiring guide walks through it step by step.",
+      },
     ],
     related: {
       services: ["hr-onboarding-automation", "business-process-automation", "ai-automation"],
       cases: ["construction-hr-portal"],
-      guides: ["automate-client-onboarding", "founder-dependent-business"],
+      guides: ["seasonal-hiring-onboarding", "automate-client-onboarding", "founder-dependent-business"],
       industries: ["construction-contractors"],
     },
   },
@@ -1931,6 +1941,197 @@ export const guides: EntryInput[] = [
       services: ["business-process-automation", "fractional-operations"],
       cases: ["training-business-ecosystem"],
       guides: ["automate-client-onboarding"],
+    },
+  },
+
+  // 10. Seasonal hiring and temporary worker onboarding
+  {
+    kind: "guide",
+    slug: "seasonal-hiring-onboarding",
+    title: "Seasonal Hiring: Onboard Temporary Workers",
+    description:
+      "Seasonal hiring without the paperwork pileup: how to onboard temporary workers in days, bring back returning crew faster and close out cleanly at season's end.",
+    h1: "Seasonal hiring: onboard temporary workers without burying your admin",
+    eyebrow: "HR operations guide",
+    intro:
+      "Your busy season starts in three weeks and you need eight more people. Every one of them brings the same forms, signatures and accounts as a permanent hire, squeezed into a few days. Here's how to run seasonal hiring and temporary worker onboarding from one checklist, so the rush doesn't land on one person's desk.",
+    name: "Seasonal hiring and onboarding",
+    summary:
+      "How to onboard seasonal and temporary workers fast, bring returning workers back without redoing everything, and close out cleanly when the season ends.",
+    keywords: {
+      primary: "seasonal hiring",
+      secondary: [
+        "onboarding temporary workers",
+        "automate temporary worker onboarding",
+        "seasonal employee onboarding",
+        "temporary employee onboarding checklist",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-21",
+    published: "2026-12-21",
+    sections: [
+      {
+        id: "why-seasonal-hiring-breaks-onboarding",
+        heading: "Why seasonal hiring breaks your onboarding",
+        blocks: [
+          {
+            type: "p",
+            text: "A seasonal worker needs almost everything a permanent hire needs. Federal forms, tax forms, a signed handbook, payroll setup, maybe a uniform and a truck assignment. The difference is time. You have days, and you have several of them at once.",
+          },
+          {
+            type: "p",
+            text: "So the stack lands on whoever handles HR, usually an admin or the owner, right when the rest of the business is busiest. Steps get skipped because nobody had time, and nobody notices until a payroll run or an audit.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** add up the hours your last seasonal hire's paperwork took, counting everyone who touched it, then multiply by how many seasonal people you hire a year. That's the time a checklist and one link can win back.",
+          },
+          {
+            type: "p",
+            text: "Then check one more thing. How many of last season's workers came back, and did they fill out everything again from scratch?",
+          },
+        ],
+      },
+      {
+        id: "what-is-different-about-temporary-workers",
+        heading: "What's different about onboarding temporary workers",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              {
+                lead: "Same forms, less time.",
+                text: "Temporary workers carry the full stack. The I-9 and tax forms apply to seasonal employees the same way they apply to anyone else you hire directly.",
+              },
+              {
+                lead: "Some of them have done this before.",
+                text: "Returning workers are your fastest hires, if the system remembers them. Most small teams make them start over.",
+              },
+              {
+                lead: "The end date is known on day one.",
+                text: "Accounts, keys, equipment and final pay all need closing out, and the time to plan that is when they start.",
+              },
+              {
+                lead: "Agency or direct makes a difference.",
+                text: "If a staffing agency employs the worker, the agency usually handles their hiring forms and payroll. Your job is site access, safety and training. Check your agreement to see who owns what.",
+              },
+            ],
+          },
+          {
+            type: "callout",
+            title: "Who owns compliance",
+            text: "We research the rules and build to them. Compliance review stays with the business, so confirm your process with your own HR or legal advisor, especially your state's rules on final pay.",
+          },
+        ],
+      },
+      {
+        id: "seasonal-onboarding-step-by-step",
+        heading: "How to onboard seasonal workers, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Build the checklist before the season",
+                text: "Write down every form, account and item one seasonal hire needs, from accepted offer to their first full shift. Note who does each one. Do it in the quiet month before the season.",
+              },
+              {
+                title: "Keep a list of who's coming back",
+                text: "At the end of each season, mark who you'd hire again and keep their details on file. When they say yes, the system knows what's still valid and what has to be redone.",
+              },
+              {
+                title: "Send one link from the accepted offer",
+                text: "One event starts everything. The worker gets a welcome and a single link to their forms, and the admin gets a checklist with due dates for each hire.",
+              },
+              {
+                title: "Collect forms and signatures in one place",
+                text: "Use official forms with a compliant e-signature process. Each submitted form lands where one person approves it or sends it back with a note. ID images don't sit in email.",
+              },
+              {
+                title: "Set the close-out on day one",
+                text: "When someone starts, create their end-of-season tasks too: return equipment, turn off accounts, process final pay under your state's rule, and ask whether they'd come back.",
+              },
+              {
+                title: "Make failures loud",
+                text: "If a form is stuck or a worker hasn't finished by their start date, the admin hears about it that day. During a rush, silent gaps turn into payroll problems.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "This is the same pattern as [how to automate employee onboarding](/guides/automate-employee-onboarding), squeezed into a shorter window. We built it for a 22-person construction company as an HR portal with onboarding forms, compliant e-signatures, PTO and timesheets. It gave the HR admin and owner about 10 hours a week back. The [HR portal case study](/work/construction-hr-portal) walks through the build.",
+          },
+          {
+            type: "p",
+            text: "If you want it built for you, that's our [employee onboarding automation](/services/hr-onboarding-automation) service. Crew-based businesses can also see [automation for construction companies](/industries/construction-contractors) and [automation for home services businesses](/industries/home-services).",
+          },
+        ],
+      },
+      {
+        id: "seasonal-onboarding-score",
+        heading: "Seasonal onboarding checklist: how ready are you?",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "Your seasonal onboarding checklist exists before the season starts.",
+              "New seasonal hires get their forms from one link before day one.",
+              "Returning workers don't fill out everything again from scratch.",
+              "End-of-season tasks are created on the day each worker starts.",
+              "If a form is missing on someone's start date, a person knows that day.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** you're ready; look at timesheets and scheduling next. **2 or 3:** build the checklist and the one link first. **0 or 1:** your season runs on memory, so start with step one this month.",
+          },
+        ],
+      },
+      {
+        id: "plan-seasonal-hiring-with-ai",
+        heading: "Use AI to plan your seasonal onboarding",
+        blocks: [
+          {
+            type: "p",
+            text: "Paste in what happens today when a seasonal worker starts. Leave out names and personal details.",
+          },
+          {
+            type: "prompt",
+            label: "Plan your seasonal onboarding",
+            text: "I own a __________ business in __________ (state) and I hire about __ seasonal or temporary workers each year, mostly in __________ (months). I want to get them onboarded faster and close them out cleanly at the end of the season. Below is every step we take today, from offer accepted to their last day, with who does it. For each step, tell me: whether it's a form, a signature, an account, equipment or pay, whether a returning worker needs to redo it, and whether it involves a rule I should confirm with an advisor. Then give me: a checklist for day one, a checklist for the last day, the steps to automate first, and questions for my HR or legal advisor. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
+          },
+          {
+            type: "p",
+            text: "If this rush lands on you every year, that's the clearest sign of a [founder dependent business](/guides/founder-dependent-business). The fix is the same: write it down once and let a system carry it.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do seasonal employees need to fill out an I-9?",
+        a: "Yes. If you hire them directly, seasonal and temporary employees complete Form I-9 like any other employee. If a staffing agency employs them, the agency usually handles it. Confirm your process with your own HR or legal advisor.",
+      },
+      {
+        q: "Do returning seasonal workers have to redo their paperwork?",
+        a: "Not always. For the I-9, a worker rehired within three years of their original form can often be handled with the rehire supplement instead of a new form. Tax and state forms depend on what changed. Keep returning workers' records organized so your advisor can tell you what's still valid.",
+      },
+      {
+        q: "How early should seasonal hiring start?",
+        a: "Work back from your first busy day. Have the checklist built and tested with one hire before the rush, so the system has its problems found while you still have time to fix them.",
+      },
+      {
+        q: "Can you automate onboarding for temporary workers?",
+        a: "Yes. The form collection, signatures, reminders, account setup and end-of-season tasks can all run from one trigger. A person still welcomes them on site, answers questions and makes any legal judgment calls.",
+      },
+    ],
+    related: {
+      services: ["hr-onboarding-automation", "business-process-automation"],
+      cases: ["construction-hr-portal"],
+      guides: ["automate-employee-onboarding", "founder-dependent-business"],
+      industries: ["construction-contractors", "home-services"],
     },
   },
 ];
