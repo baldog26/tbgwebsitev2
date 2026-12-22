@@ -20,10 +20,10 @@ export const locations: EntryInput[] = [
       "An Austin-based AI automation and operations consultant for growing service businesses. In-person Leak Reviews in Austin, and on-site implementation anywhere in the US.",
     keywords: {
       primary: "ai automation consultant austin",
-      secondary: ["business automation austin", "operations consultant austin", "ai consultant austin texas"],
+      secondary: ["business automation austin", "operations consultant austin", "ai consultant austin texas", "ai automation bulverde"],
     },
     intent: "local",
-    updated: "2026-12-11",
+    updated: "2026-12-21",
     stats: [
       { value: "5 to 30", label: "person teams we build for" },
       { value: "2 to 3 days", label: "on site to implement" },
@@ -121,7 +121,7 @@ export const locations: EntryInput[] = [
         blocks: [
           {
             type: "p",
-            text: "We work with growing, established service businesses of about 5 to 30 people where work still waits on one person, usually the founder. In Austin and Central Texas, that often looks like:",
+            text: "We work with growing, established service businesses of about 5 to 30 people where work still waits on one person, usually the founder. In Austin and Central Texas, including Bulverde and the Hill Country, that often looks like:",
           },
           {
             type: "list",
@@ -225,6 +225,10 @@ export const locations: EntryInput[] = [
       {
         q: "What happens during on-site implementation days?",
         a: "We spend 2 to 3 days with your stakeholders. We collect logins and access first. Then we set the systems up inside your own tools and train your team on them. Everything is documented so your team owns it after we leave.",
+      },
+      {
+        q: "Do you work with businesses in Bulverde?",
+        a: "Yes. We work with businesses in Bulverde and across Central Texas. The Leak Review happens on Zoom or in person in Austin, and implementation days happen on site at your business.",
       },
       {
         q: "Do you work in Spanish?",

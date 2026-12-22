@@ -23,7 +23,7 @@ export const site = {
     regionName: "Texas",
     country: "US",
   },
-  areaServed: ["United States", "Austin, TX"],
+  areaServed: ["United States", "Austin, TX", "Bulverde, TX"],
   twitter: "@thebaldogarza",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/thebaldogarza/" },
