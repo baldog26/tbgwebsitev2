@@ -18,6 +18,7 @@ export function Footer() {
         { href: "/how-it-works", label: "How it works" },
         { href: "/work", label: "Work and case studies" },
         { href: "/guides", label: "Guides" },
+        { href: "/workflows", label: "Workflows" },
         { href: "/newsletter", label: "Ops & Om newsletter" },
         { href: "/faq", label: "FAQ" },
         { href: "/austin", label: "Austin" },
