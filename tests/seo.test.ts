@@ -1,7 +1,8 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allEntries, entries, entryPath, getEntry } from "@/content/registry";
+import { allEntries, entries, entryPath, getEntry, workflowLibrary } from "@/content/registry";
+import { WORKFLOW_SECTION_IDS } from "@/content/workflowEntry";
 import { staticPageList } from "@/content/pages";
 import { KINDS } from "@/content/types";
 import { allRoutes } from "@/lib/seo/routes";
@@ -9,7 +10,7 @@ import { allRoutes } from "@/lib/seo/routes";
 const routes = allRoutes();
 const indexable = routes.filter((r) => r.index);
 const paths = new Set(routes.map((r) => r.path));
-const hubPaths = ["/services", "/industries", "/integrations", "/work", "/guides"];
+const hubPaths = ["/services", "/industries", "/integrations", "/work", "/guides", "/workflows"];
 
 describe("page inventory", () => {
   it("has the planned 41 indexable pages, counting legal pages and lead magnets", () => {
@@ -21,6 +22,7 @@ describe("page inventory", () => {
     expect(entries("integration")).toHaveLength(5);
     expect(entries("case")).toHaveLength(5);
     expect(entries("guide")).toHaveLength(10);
+    expect(entries("workflow").length).toBeGreaterThanOrEqual(13);
     expect(entries("location")).toHaveLength(1);
   });
   it("has no duplicate paths", () => {
@@ -67,7 +69,7 @@ describe("titles, descriptions and headings", () => {
 
 describe("internal linking", () => {
   it("every related slug resolves", () => {
-    const kindOf = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide" } as const;
+    const kindOf = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide", workflows: "workflow" } as const;
     for (const e of allEntries()) {
       for (const [key, kind] of Object.entries(kindOf)) {
         for (const slug of e.related[key as keyof typeof kindOf]) {
@@ -92,7 +94,7 @@ describe("internal linking", () => {
     const add = (p: string) => inbound.set(p, (inbound.get(p) ?? 0) + 1);
     for (const e of allEntries()) {
       add(entryPath(e)); // hub card (or footer for location)
-      for (const [kind, key] of [["service", "services"], ["industry", "industries"], ["integration", "integrations"], ["case", "cases"], ["guide", "guides"]] as const) {
+      for (const [kind, key] of [["service", "services"], ["industry", "industries"], ["integration", "integrations"], ["case", "cases"], ["guide", "guides"], ["workflow", "workflows"]] as const) {
         for (const slug of e.related[key]) add(entryPath({ kind, slug }));
       }
       for (const href of contentLinks(JSON.stringify(e.sections))) add(href);
@@ -157,5 +159,27 @@ describe("voice and brand rules (tbg-voice + humanizer)", () => {
   it("static pages and entries never share a title", () => {
     const s = new Set(staticPageList.map((p) => p.title));
     for (const e of allEntries()) expect(s.has(e.title), e.slug).toBe(false);
+  });
+});
+
+describe("workflow library", () => {
+  it("maps every structured record to a workflow entry with the required sections", () => {
+    expect(workflowLibrary.length).toBe(entries("workflow").length);
+    for (const w of workflowLibrary) {
+      const entry = getEntry("workflow", w.slug);
+      expect(entry, w.slug).toBeDefined();
+      expect(entry!.title).toBe(w.title);
+      expect(entry!.description).toBe(w.description);
+      expect(entry!.sections.map((s) => s.id)).toEqual([...WORKFLOW_SECTION_IDS]);
+      expect(Boolean(w.prompt || w.steps), w.slug).toBe(true);
+      expect(w.proof.length, w.slug).toBeGreaterThanOrEqual(1);
+      for (const p of w.proof) {
+        expect(paths.has(p.href) || hubPaths.includes(p.href) || p.href === "/", `${w.slug} proof ${p.href}`).toBe(true);
+      }
+    }
+  });
+  it("includes the workflows hub and every workflow in the route list", () => {
+    expect(paths.has("/workflows")).toBe(true);
+    for (const e of entries("workflow")) expect(paths.has(entryPath(e)), e.slug).toBe(true);
   });
 });

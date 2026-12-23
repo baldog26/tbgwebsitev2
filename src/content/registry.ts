@@ -1,10 +1,12 @@
-import { entrySchema, type Entry, type EntryInput, type Kind } from "./types";
+import { entrySchema, workflowSchema, type Entry, type EntryInput, type Kind, type Workflow, type WorkflowInput } from "./types";
 import { services } from "./services";
 import { industries } from "./industries";
 import { integrations } from "./integrations";
 import { cases } from "./cases";
 import { guides } from "./guides";
 import { locations } from "./locations";
+import { workflows as workflowRecords } from "./workflows";
+import { workflowToEntry } from "./workflowEntry";
 
 /** URL prefix per template. Changing one here changes every link, canonical and sitemap entry. */
 export const kindBase: Record<Kind, string> = {
@@ -13,6 +15,7 @@ export const kindBase: Record<Kind, string> = {
   integration: "/integrations",
   case: "/work",
   guide: "/guides",
+  workflow: "/workflows",
   location: "",
 };
 
@@ -22,6 +25,7 @@ export const kindHub: Record<Kind, { path: string; name: string }> = {
   integration: { path: "/integrations", name: "Integrations" },
   case: { path: "/work", name: "Work" },
   guide: { path: "/guides", name: "Guides" },
+  workflow: { path: "/workflows", name: "Workflows" },
   location: { path: "/", name: "Home" },
 };
 
@@ -34,12 +38,27 @@ function parse(kind: Kind, list: EntryInput[]): Entry[] {
   });
 }
 
+function parseWorkflows(list: WorkflowInput[]): { records: Workflow[]; entries: Entry[] } {
+  const records = list.map((raw) => {
+    const result = workflowSchema.safeParse(raw);
+    if (!result.success) throw new Error(`Invalid workflow "${raw.slug}": ${result.error.message}`);
+    return result.data;
+  });
+  return { records, entries: parse("workflow", records.map(workflowToEntry)) };
+}
+
+const parsedWorkflows = parseWorkflows(workflowRecords);
+
+/** Structured workflow records, in library order. Append to `workflows.ts` to add a page. */
+export const workflowLibrary = parsedWorkflows.records;
+
 const byKind: Record<Kind, Entry[]> = {
   service: parse("service", services),
   industry: parse("industry", industries),
   integration: parse("integration", integrations),
   case: parse("case", cases),
   guide: parse("guide", guides),
+  workflow: parsedWorkflows.entries,
   location: parse("location", locations),
 };
 
@@ -63,5 +82,6 @@ export function relatedEntries(e: Entry) {
     integrations: pick("integration", e.related.integrations),
     cases: pick("case", e.related.cases),
     guides: pick("guide", e.related.guides),
+    workflows: pick("workflow", e.related.workflows),
   };
 }

@@ -112,7 +112,7 @@ export function entryLd(e: Entry, path: string): Thing[] {
       potentialAction: { "@type": "ReserveAction", name: site.cta.label, target: absoluteUrl("/apply") },
     });
   }
-  if (e.kind === "guide" || e.kind === "case") {
+  if (e.kind === "guide" || e.kind === "case" || e.kind === "workflow") {
     out.push({
       "@type": "Article",
       "@id": `${url}#article`,
@@ -126,7 +126,7 @@ export function entryLd(e: Entry, path: string): Thing[] {
       datePublished: e.published ?? e.updated,
       dateModified: e.updated,
       inLanguage: "en-US",
-      articleSection: e.kind === "case" ? "Case study" : "Guide",
+      articleSection: e.kind === "case" ? "Case study" : e.kind === "workflow" ? "Workflow" : "Guide",
       keywords: [e.keywords.primary, ...e.keywords.secondary].join(", "),
     });
   }

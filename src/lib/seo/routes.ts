@@ -11,7 +11,7 @@ export function staticMetadata(key: StaticPageKey) {
 
 /** Metadata for a template entry. */
 export function entryMetadata(e: Entry) {
-  const article = e.kind === "guide" || e.kind === "case";
+  const article = e.kind === "guide" || e.kind === "case" || e.kind === "workflow";
   return buildMetadata({
     path: entryPath(e),
     title: e.title,
