@@ -8,7 +8,7 @@ import { FAQ } from "@/design-system/components/FAQ";
 import { Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
 import { itemListLd, JsonLd, webPageLd } from "@/lib/seo/jsonld";
 
-/** Hub pages (services, industries, integrations, work, guides): intro, every child card, FAQ, CTA. */
+/** Hub pages (services, industries, integrations, work, guides, workflows): intro, every child card, FAQ, CTA. */
 export function HubTemplate({
   path, name, title, description, eyebrow, h1, intro, items, faqs = [], ctaSrc, children, gridHeading,
 }: {

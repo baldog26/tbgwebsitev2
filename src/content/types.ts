@@ -25,7 +25,7 @@ export type Section = z.infer<typeof sectionSchema>;
 export const faqSchema = z.object({ q: z.string().min(5), a: z.string().min(20) });
 export type Faq = z.infer<typeof faqSchema>;
 
-export const KINDS = ["service", "industry", "integration", "case", "guide", "location"] as const;
+export const KINDS = ["service", "industry", "integration", "case", "guide", "workflow", "location"] as const;
 export type Kind = (typeof KINDS)[number];
 
 export const relatedSchema = z.object({
@@ -34,6 +34,7 @@ export const relatedSchema = z.object({
   integrations: z.array(z.string()).default([]),
   cases: z.array(z.string()).default([]),
   guides: z.array(z.string()).default([]),
+  workflows: z.array(z.string()).default([]),
 });
 export type Related = z.infer<typeof relatedSchema>;
 
@@ -61,7 +62,7 @@ export const entrySchema = z.object({
   stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
   sections: z.array(sectionSchema).min(2),
   faqs: z.array(faqSchema).default([]),
-  related: relatedSchema.default({ services: [], industries: [], integrations: [], cases: [], guides: [] }),
+  related: relatedSchema.default({ services: [], industries: [], integrations: [], cases: [], guides: [], workflows: [] }),
   /** Case studies: the client label and any disclosure. */
   client: z.string().optional(),
   disclosure: z.string().optional(),
@@ -72,3 +73,47 @@ export const entrySchema = z.object({
 });
 export type Entry = z.infer<typeof entrySchema>;
 export type EntryInput = z.input<typeof entrySchema>;
+
+const dated = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const stepItem = z.object({ title: z.string().min(1), text: z.string().min(1) });
+
+/**
+ * One workflow = one library page. Weekly automation appends a record here.
+ * The mapper turns it into an Entry so the hub card, detail page, SEO, sitemap
+ * and llms.txt line all come from that one object.
+ */
+export const workflowSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  /** Meta title without the brand suffix. Keep at 44 characters so the full title stays within 62. */
+  title: z.string().min(10).max(44),
+  description: z.string().min(120).max(158),
+  h1: z.string().min(10),
+  eyebrow: z.string().min(2),
+  intro: z.string().min(40),
+  name: z.string().min(2),
+  summary: z.string().min(20),
+  keywords: z.object({ primary: z.string(), secondary: z.array(z.string()).default([]) }),
+  updated: dated,
+  published: dated.optional(),
+  problem: z.string().min(40),
+  problemPoints: z.array(z.object({ lead: z.string(), text: z.string() })).optional(),
+  howItRuns: z.array(stepItem).min(2),
+  tools: z.array(z.string().min(2)).min(1),
+  prompt: z.object({ label: z.string().min(1), text: z.string().min(40) }).optional(),
+  steps: z.array(stepItem).min(2).optional(),
+  numberToCheck: z.object({
+    value: z.string().min(1),
+    label: z.string().min(1),
+    text: z.string().min(20),
+  }),
+  proof: z.array(z.object({
+    href: z.string().regex(/^\//),
+    label: z.string().min(2),
+    text: z.string().min(20),
+  })).min(1),
+  faqs: z.array(faqSchema).min(4).max(6),
+  related: relatedSchema.default({ services: [], industries: [], integrations: [], cases: [], guides: [], workflows: [] }),
+  cta: z.object({ heading: z.string(), text: z.string() }).optional(),
+}).refine((w) => Boolean(w.prompt || w.steps), { message: "Each workflow needs a copyable prompt or actionable steps" });
+export type Workflow = z.infer<typeof workflowSchema>;
+export type WorkflowInput = z.input<typeof workflowSchema>;

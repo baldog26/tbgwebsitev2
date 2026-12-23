@@ -111,6 +111,16 @@ export const staticPages = {
     updated,
     priority: 0.7,
   },
+  workflows: {
+    path: "/workflows",
+    name: "Workflows",
+    title: "Workflow Library for Service Teams",
+    description: "The Workflow Library for service-business owners: lead follow-up, onboarding, reporting, content and HR, each with a prompt you can run this week.",
+    h1: "The Workflow Library for owners who still sit in the middle of the work",
+    index: true,
+    updated: "2026-12-23",
+    priority: 0.7,
+  },
   newsletter: {
     path: "/newsletter",
     name: "Newsletter",

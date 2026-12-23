@@ -20,6 +20,7 @@ const config: Record<Kind, { toc: boolean; midCta: "leak-review" | "newsletter" 
   integration: { toc: false, midCta: "leak-review", secondary: { href: "/integrations", label: "All integrations" }, relatedOrder: ["services", "cases", "integrations", "industries", "guides"] },
   case: { toc: false, midCta: "leak-review", secondary: { href: "/work", label: "More case studies" }, relatedOrder: ["services", "industries", "cases", "integrations", "guides"] },
   guide: { toc: true, midCta: "desk", secondary: { href: "/newsletter", label: "Get Ops & Om free" }, relatedOrder: ["services", "guides", "cases", "industries", "integrations"] },
+  workflow: { toc: true, midCta: "leak-review", secondary: { href: "/workflows", label: "All workflows" }, relatedOrder: ["services", "cases", "guides", "workflows", "integrations", "industries"] },
   location: { toc: false, midCta: "leak-review", secondary: { href: "/how-it-works", label: "How it works" }, relatedOrder: ["services", "cases", "industries", "integrations", "guides"] },
 };
 
@@ -29,9 +30,10 @@ const relatedTitles = {
   integrations: "Tools we build in",
   cases: "Case studies",
   guides: "Guides",
+  workflows: "Related workflows",
 } as const;
 
-const relatedKind = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide" } as const satisfies Record<keyof typeof relatedTitles, Kind>;
+const relatedKind = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide", workflows: "workflow" } as const satisfies Record<keyof typeof relatedTitles, Kind>;
 
 /**
  * `visual` is an optional slot shown between the hero and the content, for case studies only.
@@ -45,8 +47,8 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
   const related = relatedEntries(entry);
   const crumbs = entry.kind === "location" ? [{ name: entry.name, path }] : [{ name: hub.name, path: hub.path }, { name: entry.name, path }];
   // Mid-page CTA goes after the second section on commercial pages and after the first third on guides.
-  const midIndex = entry.kind === "guide" ? Math.max(1, Math.floor(entry.sections.length / 3)) : Math.min(2, entry.sections.length - 1);
-  const isArticle = entry.kind === "guide" || entry.kind === "case";
+  const midIndex = entry.kind === "guide" || entry.kind === "workflow" ? Math.max(1, Math.floor(entry.sections.length / 3)) : Math.min(2, entry.sections.length - 1);
+  const isArticle = entry.kind === "guide" || entry.kind === "case" || entry.kind === "workflow";
   const caseVisualNode = entry.kind === "case" ? (visual ?? caseVisual(entry)) : null;
 
   return (
@@ -106,7 +108,7 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
               </div>
             ))}
             {entry.disclosure && <p className="!mt-10 border-t border-line pt-5 text-sm !text-muted">{entry.disclosure}</p>}
-            {entry.kind === "guide" && <CTAInline variant="leak-review" src={`${src}-end`} />}
+            {(entry.kind === "guide" || entry.kind === "workflow") && <CTAInline variant="leak-review" src={`${src}-end`} />}
           </article>
         </Container>
       </Section>
@@ -127,7 +129,7 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
         );
       })}
 
-      <FAQ faqs={entry.faqs} heading={entry.kind === "guide" ? "Common questions" : `${entry.name}: common questions`} />
+      <FAQ faqs={entry.faqs} heading={entry.kind === "guide" || entry.kind === "workflow" ? "Common questions" : `${entry.name}: common questions`} />
 
       <CTABand src={`${src}-end`} heading={entry.cta?.heading} text={entry.cta?.text} />
     </>
