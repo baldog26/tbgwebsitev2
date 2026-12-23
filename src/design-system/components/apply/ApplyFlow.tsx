@@ -82,6 +82,17 @@ function Questions({ step, answers: a, setAnswers }: { step: number; answers: An
   );
 }
 
+function PaidAdsProof() {
+  return (
+    <aside aria-labelledby="paid-ads-proof-heading" className="mx-auto mt-10 max-w-lg tbg-card p-5 text-left md:p-6">
+      <h2 id="paid-ads-proof-heading" className="text-base font-medium leading-snug md:text-lg">What this looks like: paid ads for one online store</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">One planning call a month, about an hour of my time.</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">Claude builds the campaign from the transcript, logs what worked and what didn&apos;t, and checks it every Monday and Thursday against a floor of $3 back for every $1 in ads. A tired ad gets swapped within 24 hours.</p>
+      <p className="mt-3 text-sm leading-relaxed text-muted md:text-base">The store averages ~$30K/mo with ads running on $2K to $3K in spend.</p>
+    </aside>
+  );
+}
+
 function FitCalendar({ answers, utm, bookingNotes, sourceNotes }: { answers: Answers; utm: Record<string, string>; bookingNotes: string; sourceNotes: string }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -148,6 +159,7 @@ export function ApplyFlow() {
         <div className="py-6 text-center">
           <p className="mx-auto mb-10 max-w-lg text-lg text-muted">Answer like you would on a call with me. The more specific you are, the more useful our time together will be.</p>
           <Button size="lg" onClick={() => setState((s) => ({ ...s, step: 1 }))} disabled={!ready}>Start</Button>
+          <PaidAdsProof />
         </div>
       )}
       {!o && state.step > 0 && (
