@@ -123,7 +123,7 @@ export const guides: EntryInput[] = [
               },
               {
                 title: "Document the work before you automate it",
-                text: "Write each one as an SOP, the way you'd explain it to a smart new hire: the trigger, the steps, the decisions and what done looks like. A screen recording with you talking through it is fine. Messy and written down beats perfect and stuck in your head.",
+                text: "Write each one as an [SOP](/guides/how-to-write-an-sop), the way you'd explain it to a smart new hire: the trigger, the steps, the decisions and what done looks like. A screen recording with you talking through it is fine. Messy and written down beats perfect and stuck in your head.",
               },
               {
                 title: "Automate the repeatable parts",
@@ -217,7 +217,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["business-process-automation", "fractional-operations", "ai-automation"],
       cases: ["construction-hr-portal", "health-creator-content-engine"],
-      guides: ["ai-automation-small-business", "automate-client-onboarding", "fractional-coo-vs-operations-manager", "founder-led-sales"],
+      guides: ["how-to-write-an-sop", "ai-automation-small-business", "automate-client-onboarding", "fractional-coo-vs-operations-manager", "founder-led-sales"],
       integrations: ["clickup"],
     },
   },
@@ -714,7 +714,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["hr-onboarding-automation", "business-process-automation", "ai-automation"],
       cases: ["construction-hr-portal"],
-      guides: ["seasonal-hiring-onboarding", "automate-client-onboarding", "founder-dependent-business"],
+      guides: ["seasonal-hiring-onboarding", "how-to-write-an-sop", "automate-client-onboarding", "founder-dependent-business"],
       industries: ["construction-contractors"],
     },
   },
@@ -1416,7 +1416,7 @@ export const guides: EntryInput[] = [
     related: {
       services: ["fractional-operations", "business-process-automation"],
       cases: ["construction-hr-portal"],
-      guides: ["founder-dependent-business", "founder-led-sales"],
+      guides: ["founder-dependent-business", "how-to-write-an-sop", "founder-led-sales"],
     },
   },
 
@@ -1940,7 +1940,7 @@ export const guides: EntryInput[] = [
       integrations: ["clickup", "zapier"],
       services: ["business-process-automation", "fractional-operations"],
       cases: ["training-business-ecosystem"],
-      guides: ["automate-client-onboarding"],
+      guides: ["how-to-write-an-sop", "automate-client-onboarding"],
     },
   },
 
@@ -2132,6 +2132,224 @@ export const guides: EntryInput[] = [
       cases: ["construction-hr-portal"],
       guides: ["automate-employee-onboarding", "founder-dependent-business"],
       industries: ["construction-contractors", "home-services"],
+    },
+  },
+
+  // 11. How to write an SOP (from the Dec 28 search report)
+  {
+    kind: "guide",
+    slug: "how-to-write-an-sop",
+    title: "How to Write an SOP: Template and Steps",
+    description:
+      "How to write an SOP your team will follow without asking you: a simple SOP template, examples for small businesses and the steps to write one in an afternoon.",
+    h1: "How to write an SOP your team can follow without asking you",
+    eyebrow: "Operations guide",
+    intro:
+      "Someone asks you how to send a quote. You explain it. Two weeks later a different person asks the same question, and you explain it again. That answer belongs in an SOP. Here's how to write one in an afternoon, with a template you can copy and examples from real small-business work.",
+    name: "How to write an SOP",
+    summary:
+      "A plain SOP template, examples for small businesses and the steps to turn a task that lives in your head into one your team runs without you.",
+    keywords: {
+      primary: "how to write an sop",
+      secondary: [
+        "how to write sops",
+        "how to write standard operating procedures",
+        "sop template",
+        "sop examples",
+        "sop for small business",
+        "business process documentation",
+      ],
+    },
+    intent: "informational",
+    updated: "2026-12-29",
+    published: "2026-12-29",
+    sections: [
+      {
+        id: "why-sops-dont-get-written",
+        heading: "Why SOPs don't get written",
+        blocks: [
+          {
+            type: "p",
+            text: "Every owner knows they should write things down. It never happens, because explaining a task takes two minutes and writing it down feels like an hour. So you explain it, again and again, and the business keeps running through you.",
+          },
+          {
+            type: "p",
+            text: "The ones that do get written often sit unused. They're long, they live in a folder nobody opens, and they describe how the task worked a year ago.",
+          },
+          {
+            type: "p",
+            text: "**One number to check:** for one week, make a tally mark every time someone asks you how to do something you've explained before. Multiply by the minutes each answer took. That's the time your first few SOPs can win back, and it usually points straight at which one to write first.",
+          },
+        ],
+      },
+      {
+        id: "what-a-good-sop-includes",
+        heading: "What a good SOP includes",
+        blocks: [
+          {
+            type: "leads",
+            items: [
+              { lead: "A trigger.", text: "What starts the task. \"A customer accepts a quote\" is a trigger. \"Sales stuff\" isn't." },
+              { lead: "An owner.", text: "One role that does it. If two people share it, nobody does." },
+              { lead: "Numbered steps that start with a verb.", text: "Open, check, send, file. One action per step, written the way you'd say it to a smart new hire." },
+              { lead: "The decisions.", text: "The places where you'd normally use judgment. Write the rule you follow, like \"if a customer asks for a discount, the owner decides.\"" },
+              { lead: "What done looks like.", text: "The finished state someone can check, so the task doesn't quietly stall at step four." },
+            ],
+          },
+          {
+            type: "p",
+            text: "Here's a simple SOP template. Copy the left column into a doc or a task template and fill in the right.",
+          },
+          {
+            type: "table",
+            head: ["Section", "What to write", "Example: book a job after a quote"],
+            rows: [
+              ["Trigger", "What starts it", "Customer accepts the quote"],
+              ["Owner", "One role", "Office coordinator"],
+              ["Steps", "Numbered, one verb each", "1. Mark the quote won. 2. Book the date. 3. Send the confirmation. 4. Order materials."],
+              ["Decisions", "The rule you follow", "Jobs over a set size go to the owner before booking"],
+              ["Done", "What someone can check", "Job is on the calendar and the customer has a confirmation"],
+              ["Where it lives", "The tool the work happens in", "Attached to the job task template"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-write-an-sop-step-by-step",
+        heading: "How to write an SOP, step by step",
+        blocks: [
+          {
+            type: "steps",
+            items: [
+              {
+                title: "Pick the task that interrupts you most",
+                text: "Use your tally from the week. The best first SOP is a task that comes up often and follows the same steps every time.",
+              },
+              {
+                title: "Record yourself doing it once",
+                text: "Share your screen and talk through it the next time the task comes up for real. Say why you do each step, and say it out loud when you make a call. Ten minutes of recording beats an hour of staring at a blank doc.",
+              },
+              {
+                title: "Turn the recording into steps",
+                text: "Paste the transcript into an AI assistant with the prompt below and ask for a draft in the template. Then read it as if you'd never done the task. Cut anything that's there only because you were thinking out loud.",
+              },
+              {
+                title: "Write down the decisions and the done line",
+                text: "This is where most SOPs fall short. If a step needs your judgment, write the rule you actually use. If it really does need you, say so, and name when.",
+              },
+              {
+                title: "Hand it over and watch it get used",
+                text: "Give it to the person who will do the task and sit with them the first time, without helping. Every question they ask is a missing line. Add it.",
+              },
+              {
+                title: "Put it where the work happens",
+                text: "Attach the SOP to the task, the form or the template that kicks off the work, so nobody has to go looking for it. Update it when something goes wrong, while it's fresh.",
+              },
+            ],
+          },
+          {
+            type: "p",
+            text: "If your team already works in ClickUp, a task template with the SOP inside is the easiest home for it. The [ClickUp best practices guide](/guides/clickup-best-practices) shows how to set that up.",
+          },
+          {
+            type: "p",
+            text: "We did this for a training business. Member onboarding had to work without the founder, so we wrote step-by-step SOPs that let the team onboard members without technical hurdles or a call to him. The [course and membership launch case study](/work/training-business-ecosystem) covers the full build.",
+          },
+          {
+            type: "callout",
+            title: "Write it before you automate it",
+            text: "An SOP is also the spec for automation. Once the steps are written down, it's clear which ones a system can do and which ones need a person. Automating a task nobody has written down makes the mess faster.",
+          },
+        ],
+      },
+      {
+        id: "sop-examples-small-business",
+        heading: "SOP examples for a small business",
+        blocks: [
+          {
+            type: "p",
+            text: "Start with the tasks that repeat every week and currently need you to answer a question. A few examples, each with the trigger and the done line that make it work:",
+          },
+          {
+            type: "table",
+            head: ["Business", "SOP", "Trigger", "Done looks like"],
+            rows: [
+              ["Clinic or practice", "Confirm tomorrow's appointments", "3 PM every weekday", "Every appointment is confirmed, moved or flagged"],
+              ["Trades or home services", "Close out a finished job", "Tech marks the job complete", "Photos saved, invoice sent, review request out"],
+              ["Consulting firm", "Kick off a new client", "Contract signed", "Welcome sent, kickoff booked, shared folder set up"],
+              ["Any team", "Onboard a new hire", "Offer accepted", "Forms signed, accounts working, first week planned"],
+            ],
+          },
+          {
+            type: "p",
+            text: "New hire onboarding is usually the biggest one. The guide to [how to automate employee onboarding](/guides/automate-employee-onboarding) starts from exactly this kind of written checklist.",
+          },
+        ],
+      },
+      {
+        id: "sop-score",
+        heading: "SOP check: how much of your business is written down?",
+        blocks: [
+          { type: "p", text: "Score one point for each yes." },
+          {
+            type: "list",
+            items: [
+              "Your three most frequent tasks each have a written SOP.",
+              "Each SOP names one owner and what done looks like.",
+              "Your SOPs live inside the tool where the work starts.",
+              "Someone other than you has followed each SOP without asking a question.",
+              "An SOP got updated in the last month because something went wrong.",
+            ],
+          },
+          {
+            type: "p",
+            text: "**4 or 5:** you're ready to automate the steps that repeat. **2 or 3:** finish the top three before writing more. **0 or 1:** start with the tally this week and record one task.",
+          },
+        ],
+      },
+      {
+        id: "write-an-sop-with-ai",
+        heading: "Use AI to turn a recording into an SOP",
+        blocks: [
+          {
+            type: "p",
+            text: "Record yourself doing the task once, then paste the transcript in. Leave out client names and personal details.",
+          },
+          {
+            type: "prompt",
+            label: "Turn a recording into an SOP",
+            text: "I own a __________ business and I want to turn one task into an SOP someone on my team can follow without asking me. The task is __________ and the person who will do it is our __________ (role). Below is a transcript of me doing it once and talking through it. For each step, tell me: 1. the action, starting with a verb, 2. any decision I made and the rule behind it, 3. anything I skipped over that a new person wouldn't know. Then give me: - the SOP in this order: trigger, owner, numbered steps, decisions, done looks like - the steps that could be automated later - the questions I should answer before I hand it over. If anything in my transcript is unclear, ask me before you answer.\n\n[paste here]",
+          },
+          {
+            type: "p",
+            text: "Every SOP you write takes one more task off your plate. Keep going and you end up with a business that doesn't run through you, which is the whole point of fixing a [founder dependent business](/guides/founder-dependent-business).",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is an SOP?",
+        a: "An SOP, or standard operating procedure, is a written set of steps for doing a recurring task the same way every time. A useful one names what starts the task, who owns it, the steps, the decisions along the way and what done looks like.",
+      },
+      {
+        q: "What's the best format for an SOP?",
+        a: "A numbered checklist works for most small-business tasks, with a short screen recording for anything visual. Keep it inside the tool where the work starts, such as a task template, so people see it at the moment they need it.",
+      },
+      {
+        q: "How long should an SOP be?",
+        a: "One page or less for most tasks. If it runs longer, it's usually two tasks stuck together. Split it at the point where a different person takes over or the trigger changes.",
+      },
+      {
+        q: "Can AI write SOPs for me?",
+        a: "AI can write a good first draft from a recording or transcript of you doing the task. The person who does the task should still read it, try it and fix what's missing. AI doesn't know the judgment calls you never said out loud.",
+      },
+    ],
+    related: {
+      services: ["fractional-operations", "business-process-automation"],
+      cases: ["training-business-ecosystem"],
+      guides: ["founder-dependent-business", "clickup-best-practices", "automate-employee-onboarding"],
+      integrations: ["clickup"],
     },
   },
 ];
