@@ -222,7 +222,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "construction-contractors", "home-services"],
       integrations: ["n8n", "zapier", "clickup"],
       cases: ["construction-hr-portal", "training-business-ecosystem"],
-      guides: ["automate-client-onboarding", "founder-dependent-business", "clickup-best-practices"],
+      guides: ["automate-client-onboarding", "how-to-write-an-sop", "founder-dependent-business", "clickup-best-practices"],
     },
   },
 
@@ -320,7 +320,7 @@ export const services: EntryInput[] = [
       industries: ["marketing-agencies", "training-education"],
       integrations: ["clickup", "hubspot"],
       cases: ["training-business-ecosystem", "solo-newsletter-rhythm"],
-      guides: ["founder-dependent-business", "fractional-coo-vs-operations-manager"],
+      guides: ["founder-dependent-business", "how-to-write-an-sop", "fractional-coo-vs-operations-manager"],
     },
   },
 

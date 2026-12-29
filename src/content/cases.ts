@@ -374,7 +374,7 @@ export const cases: EntryInput[] = [
       services: ["business-process-automation", "fractional-operations", "crm-lead-follow-up-automation"],
       industries: ["training-education"],
       cases: ["health-creator-content-engine", "solo-newsletter-rhythm"],
-      guides: ["founder-dependent-business"],
+      guides: ["founder-dependent-business", "how-to-write-an-sop"],
     },
   },
   {
