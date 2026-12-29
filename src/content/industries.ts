@@ -13,13 +13,13 @@ export const industries: EntryInput[] = [
     summary:
       "Intake, reminder, no-show and rebooking systems for clinics and wellness practices, built inside the scheduling and email tools you already use.",
     intro:
-      "If your front desk spends the morning chasing intake forms and the afternoon calling no-shows, work is leaking. We build automations and AI steps that handle the routine part inside the systems you already run, so your staff can stay with the people in the room.",
+      "If your front desk spends the morning chasing intake forms and the afternoon calling no-shows, work is leaking. We build wellness-focused automation, with AI steps where they help, that handles the routine part inside the systems you already run, so your staff can stay with the people in the room.",
     keywords: {
       primary: "automation for health and wellness practices",
-      secondary: ["medical practice automation", "wellness clinic automation", "practice front desk automation"],
+      secondary: ["medical practice automation", "wellness clinic automation", "practice front desk automation", "wellness-focused automation"],
     },
     intent: "commercial",
-    updated: "2026-12-11",
+    updated: "2026-12-29",
     sections: [
       {
         id: "where-work-leaks",
