@@ -25,7 +25,7 @@ export const guides: EntryInput[] = [
       ],
     },
     intent: "informational",
-    updated: "2026-12-11",
+    updated: "2026-12-29",
     published: "2026-11-14",
     stats: [
       { value: "~10 hrs/week", label: "back for a one-person HR team, no new hire" },
@@ -208,6 +208,10 @@ export const guides: EntryInput[] = [
       {
         q: "Where should a small business start with AI?",
         a: "Start with one workflow that happens often and has a person reviewing the output, like drafting replies or summarizing calls. Measure the time it saves for a few weeks before adding the next one. AI works best inside a process that's already written down.",
+      },
+      {
+        q: "How do you keep a business from depending on one platform?",
+        a: "Treat it like founder dependency. Keep your customer list and records somewhere you can export, write your processes down outside the tool that runs them, and have more than one channel bringing in leads. Then losing an app or an account is a bad week, not a shutdown.",
       },
       {
         q: "How long does the shift from founder-led to system-run take?",
@@ -1948,9 +1952,9 @@ export const guides: EntryInput[] = [
   {
     kind: "guide",
     slug: "seasonal-hiring-onboarding",
-    title: "Seasonal Hiring: Onboard Temporary Workers",
+    title: "Seasonal Hiring Checklist and Onboarding",
     description:
-      "Seasonal hiring without the paperwork pileup: how to onboard temporary workers in days, bring back returning crew faster and close out cleanly at season's end.",
+      "A seasonal hiring checklist for onboarding temporary workers in days: what to collect, how to bring returning crew back faster and how to close out the season.",
     h1: "Seasonal hiring: onboard temporary workers without burying your admin",
     eyebrow: "HR operations guide",
     intro:
@@ -1965,10 +1969,11 @@ export const guides: EntryInput[] = [
         "automate temporary worker onboarding",
         "seasonal employee onboarding",
         "temporary employee onboarding checklist",
+        "seasonal hiring checklist",
       ],
     },
     intent: "informational",
-    updated: "2026-12-21",
+    updated: "2026-12-29",
     published: "2026-12-21",
     sections: [
       {
@@ -2117,6 +2122,10 @@ export const guides: EntryInput[] = [
       {
         q: "Do returning seasonal workers have to redo their paperwork?",
         a: "Not always. For the I-9, a worker rehired within three years of their original form can often be handled with the rehire supplement instead of a new form. Tax and state forms depend on what changed. Keep returning workers' records organized so your advisor can tell you what's still valid.",
+      },
+      {
+        q: "What should a seasonal hiring checklist include?",
+        a: "Every form, account and item one hire needs from accepted offer to first full shift, with who handles each: hiring and tax forms, a signed handbook, payroll setup, uniform, equipment and site access. Add a last-day list too: equipment back, accounts off, final pay under your state's rule, and a note on whether you'd hire them again. Mark which items a returning worker can skip.",
       },
       {
         q: "How early should seasonal hiring start?",
