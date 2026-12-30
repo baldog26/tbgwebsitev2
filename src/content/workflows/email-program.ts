@@ -37,7 +37,18 @@ const workflow: WorkflowInput = {
       text: "Story-driven campaigns go out on a schedule, next to the flows that run on their own.",
     },
   ],
-  tools: ["Shopify or the store you already use", "Klaviyo for flows and segments", "Zapier to connect store events to email"],
+  tools: [
+    "Shopify or the store you already use",
+    "Klaviyo for flows and segments",
+    "Zapier to connect store events to email",
+    "Gmail only if a person still reviews claims from the inbox",
+  ],
+  stack: [
+    "Shopify",
+    "Klaviyo",
+    "Zapier",
+    "Gmail",
+  ],
   steps: [
     {
       title: "List the events you already have",
@@ -98,9 +109,16 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["email-marketing", "crm-lead-follow-up-automation"],
-    cases: ["supplement-email-program"],
-    guides: ["lead-follow-up-automation"],
-    integrations: ["klaviyo", "zapier"],
+    cases: [
+    "supplement-email-program",
+  ],
+    guides: [
+    "lead-follow-up-automation",
+  ],
+    integrations: [
+    "klaviyo",
+    "zapier",
+  ],
     workflows: ["weekly-newsletter", "lead-follow-up", "content-system"],
   },
 };

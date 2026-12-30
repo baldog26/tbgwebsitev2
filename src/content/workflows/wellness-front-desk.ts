@@ -37,7 +37,21 @@ const workflow: WorkflowInput = {
       text: "Reminders go out on schedule. No-shows get a same-day message. Regulars who go quiet get flagged.",
     },
   ],
-  tools: ["Mindbody, SimplePractice or the scheduling tool you already use", "Your website form or inbox as the inquiry trigger", "n8n, Make or Zapier if the scheduler does not send every message on its own"],
+  tools: [
+    "Mindbody, SimplePractice or the scheduling tool you already use",
+    "Website form, Gmail or the front desk inbox as the inquiry trigger",
+    "SMS only if the scheduling tool already sends texts",
+    "n8n, Make or Zapier if the scheduler does not send every message on its own",
+  ],
+  stack: [
+    "Mindbody",
+    "SimplePractice",
+    "Gmail",
+    "SMS",
+    "n8n",
+    "Make",
+    "Zapier",
+  ],
   prompt: {
     label: "Map your front desk",
     text: "I own a __________ (wellness studio, spa or clinic) and I want to automate the routine work at my front desk. Below is every type of message my front desk sent by hand last week, with how many of each. There are no client names in it. For each message type, tell me: whether it follows the same pattern every time, which step of the client path it belongs to, and whether a scheduling tool can usually send it on its own. Then give me: the message types to automate first, a draft of each message in a warm, plain tone, and which messages should always come from a person. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -84,8 +98,14 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["crm-lead-follow-up-automation", "business-process-automation", "ai-automation"],
-    cases: ["health-creator-content-engine"],
-    guides: ["wellness-studio-automation", "lead-follow-up-automation"],
+    cases: [
+    "health-creator-content-engine",
+  ],
+    guides: [
+    "wellness-studio-automation",
+    "lead-follow-up-automation",
+  ],
+    integrations: ["n8n", "zapier"],
     industries: ["health-wellness-practices"],
     workflows: ["lead-follow-up", "client-onboarding", "first-ai-workflow"],
   },

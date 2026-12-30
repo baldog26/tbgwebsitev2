@@ -37,7 +37,27 @@ const workflow: WorkflowInput = {
       text: "The briefing lands by email or Slack before the team starts, with actions assigned.",
     },
   ],
-  tools: ["HubSpot or the CRM you already use", "ClickUp, Asana or monday.com for project status", "QuickBooks or your invoicing tool", "Slack or email for delivery", "n8n for the weekly pull, which is how TBG runs its own automations"],
+  tools: [
+    "HubSpot or the CRM you already use",
+    "ClickUp, Asana or monday.com for project status",
+    "QuickBooks or your invoicing tool",
+    "Slack or Gmail for delivery",
+    "Google Sheets if a number still lives in a spreadsheet",
+    "Claude to draft the plain-English summary, with a person reviewing",
+    "n8n for the weekly pull",
+  ],
+  stack: [
+    "HubSpot",
+    "ClickUp",
+    "Asana",
+    "monday.com",
+    "QuickBooks",
+    "Slack",
+    "Gmail",
+    "Google Sheets",
+    "Claude",
+    "n8n",
+  ],
   prompt: {
     label: "Draft your Monday briefing",
     text: "I own a __________ business with __ people and I want a Monday briefing my team can read instead of build. Below are last week's numbers from my CRM, project tool and invoices, with no client names. For each number, tell me: whether it moved from the week before, whether it needs a person to act, and who should own that action. Then give me: a one-page briefing in plain English, a list of items to act on, and the three numbers I should keep checking every Monday. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -102,9 +122,19 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["ai-agents", "fractional-operations", "ai-automation"],
-    cases: ["solo-newsletter-rhythm"],
-    guides: ["ai-automation-small-business", "founder-dependent-business"],
-    integrations: ["n8n", "clickup"],
+    cases: [
+    "solo-newsletter-rhythm",
+  ],
+    guides: [
+    "ai-automation-small-business",
+    "founder-dependent-business",
+    "fractional-coo-vs-operations-manager",
+  ],
+    integrations: [
+    "n8n",
+    "clickup",
+    "hubspot",
+  ],
     workflows: ["map-what-waits", "invoice-reminders", "weekly-ads-report"],
   },
 };

@@ -51,7 +51,26 @@ const workflow: WorkflowInput = {
       text: "If a lead sits at any stage past the set number of days, the owner gets a task with a date on it.",
     },
   ],
-  tools: ["HubSpot, Salesforce or HighLevel for the CRM record", "Your website form or shared inbox as the trigger", "n8n, Make or Zapier to connect the pieces", "Claude or ChatGPT to draft the first reply, with a person reviewing"],
+  tools: [
+    "Website form or shared inbox as the trigger",
+    "Gmail or the shared inbox the inquiry lands in",
+    "HubSpot, Salesforce or HighLevel for the CRM record",
+    "n8n, Make or Zapier to connect the pieces",
+    "Claude or ChatGPT to draft the first reply, with a person reviewing",
+    "Calendly or the booking link in the first reply",
+  ],
+  stack: [
+    "Gmail",
+    "HubSpot",
+    "Salesforce",
+    "HighLevel",
+    "n8n",
+    "Make",
+    "Zapier",
+    "Claude",
+    "ChatGPT",
+    "Calendly",
+  ],
   prompt: {
     label: "Find where your leads go quiet",
     text: "I own a __________ business and I want to find out where my leads go quiet. Below are my inquiries from the last 30 days, with initials only. For each lead, tell me: when they first reached out, when we first replied, every touch after that, and the last stage they reached (before first reply, after the call, after a proposal, or closed). Then give me: a count of quiet leads at each stage, our average time to first reply, the one stage I should fix first, and why. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -116,9 +135,19 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["crm-lead-follow-up-automation", "ai-agents", "ai-automation"],
-    cases: ["supplement-email-program"],
-    guides: ["lead-follow-up-automation", "founder-led-sales"],
-    integrations: ["hubspot"],
+    cases: [
+    "supplement-email-program",
+  ],
+    guides: [
+    "lead-follow-up-automation",
+    "founder-led-sales",
+    "ai-automation-small-business",
+  ],
+    integrations: [
+    "hubspot",
+    "n8n",
+    "zapier",
+  ],
     workflows: ["founder-led-sales", "client-onboarding", "wellness-front-desk", "meeting-prep-brief"],
   },
 };

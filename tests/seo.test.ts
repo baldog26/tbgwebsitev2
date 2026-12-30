@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { allEntries, entries, entryPath, getEntry, workflowLibrary } from "@/content/registry";
+import { findTool, toolLogos } from "@/design-system/components/visuals/tools";
 import { WORKFLOW_SECTION_IDS } from "@/content/workflowEntry";
 import { staticPageList } from "@/content/pages";
 import { KINDS } from "@/content/types";
@@ -107,7 +108,7 @@ describe("internal linking", () => {
   it("each template page links out to at least 2 services and 1 case", () => {
     for (const e of allEntries().filter((x) => x.kind !== "service")) {
       expect(e.related.services.length, e.slug).toBeGreaterThanOrEqual(2);
-      expect(e.related.cases.length + (e.kind === "case" ? 1 : 0), e.slug).toBeGreaterThanOrEqual(1);
+      if (e.kind !== "workflow") expect(e.related.cases.length + (e.kind === "case" ? 1 : 0), e.slug).toBeGreaterThanOrEqual(1);
     }
   });
 });
@@ -174,6 +175,17 @@ describe("workflow library", () => {
       expect(Boolean(w.prompt || w.steps), w.slug).toBe(true);
       expect(w.source === "tbg" || w.source === "curated", w.slug).toBe(true);
       expect(w.tags.length, w.slug).toBeGreaterThanOrEqual(1);
+      expect(w.stack.length, w.slug).toBeGreaterThanOrEqual(1);
+      for (const name of w.stack) expect(findTool(name), `${w.slug} stack ${name}`).toBeDefined();
+      const copy = JSON.stringify({ tools: w.tools, howItRuns: w.howItRuns, intro: w.intro, steps: w.steps, problem: w.problem });
+      const named = (label: string) => new RegExp(`(?:^|[^A-Za-z])${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^A-Za-z])`).test(copy);
+      for (const tool of toolLogos) {
+        const labels = [tool.name, ...(tool.aliases ?? [])];
+        if (!labels.some(named)) continue;
+        const coveredByLonger = toolLogos.some((other) => other.name !== tool.name && other.name.startsWith(`${tool.name} `) && [other.name, ...(other.aliases ?? [])].some(named));
+        if (coveredByLonger) continue;
+        expect(w.stack.some((name) => labels.includes(name) || name === tool.name), `${w.slug} names ${tool.name} but stack omits it`).toBe(true);
+      }
       if (w.source === "tbg") expect(w.proof.length, w.slug).toBeGreaterThanOrEqual(1);
       if (w.source === "curated") expect(w.sourceCredit?.url, w.slug).toMatch(/^https:\/\//);
       for (const p of w.proof) {

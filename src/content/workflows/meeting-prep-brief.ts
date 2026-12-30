@@ -35,8 +35,18 @@ const workflow: WorkflowInput = {
   ],
   tools: [
     "HubSpot, or the CRM that already holds the meeting and the deal",
-    "The calendar the meeting was booked on",
+    "Calendly or the calendar the meeting was booked on",
+    "Zoom if the call itself happens there",
+    "Slack if the brief is delivered to the meeting owner there",
     "Claude or ChatGPT to draft the brief, with a person reviewing until the format holds",
+  ],
+  stack: [
+    "HubSpot",
+    "Calendly",
+    "Zoom",
+    "Slack",
+    "Claude",
+    "ChatGPT",
   ],
   prompt: {
     label: "Draft a meeting prep brief",
@@ -85,9 +95,14 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["crm-lead-follow-up-automation", "ai-agents"],
-    cases: ["supplement-email-program"],
-    guides: ["lead-follow-up-automation", "founder-led-sales"],
-    integrations: ["hubspot"],
+    cases: [],
+    guides: [
+    "lead-follow-up-automation",
+    "founder-led-sales",
+  ],
+    integrations: [
+    "hubspot",
+  ],
     workflows: ["lead-follow-up", "founder-led-sales"],
   },
 };

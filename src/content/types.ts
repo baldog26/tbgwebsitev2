@@ -75,6 +75,8 @@ export const entrySchema = z.object({
   category: z.string().optional(),
   tags: z.array(z.string()).default([]),
   sourceCredit: z.object({ name: z.string(), url: z.string().url() }).optional(),
+  /** Catalog tool names shown on workflow pages. */
+  stack: z.array(z.string()).default([]),
 });
 export type Entry = z.infer<typeof entrySchema>;
 export type EntryInput = z.input<typeof entrySchema>;
@@ -120,6 +122,8 @@ export const workflowSchema = z.object({
   problemPoints: z.array(z.object({ lead: z.string(), text: z.string() })).optional(),
   howItRuns: z.array(stepItem).min(2),
   tools: z.array(z.string().min(2)).min(1),
+  /** Catalog names for the rendered tool stack. Every tool named in the copy must appear here. */
+  stack: z.array(z.string().min(2)).min(1),
   prompt: z.object({ label: z.string().min(1), text: z.string().min(40) }).optional(),
   steps: z.array(stepItem).min(2).optional(),
   numberToCheck: z.object({

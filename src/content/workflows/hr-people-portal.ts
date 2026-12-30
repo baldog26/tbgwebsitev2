@@ -37,7 +37,20 @@ const workflow: WorkflowInput = {
       text: "If a request sits or a timesheet is missing, HR hears about it the same day. Silent gaps turn into payroll problems.",
     },
   ],
-  tools: ["The HR portal or forms tool in the client's own account", "Google Workspace or Microsoft 365 for identity and calendar", "Gusto or your payroll tool for the handoff after approval", "n8n or custom code when two tools do not connect"],
+  tools: [
+    "The HR portal or forms tool in the client's own account",
+    "Google Workspace or Microsoft 365 for identity and calendar",
+    "Gusto or your payroll tool for the handoff after approval",
+    "Slack for the same-day alert when a request sits",
+    "n8n or custom code when two tools do not connect",
+  ],
+  stack: [
+    "Google",
+    "Microsoft",
+    "Gusto",
+    "Slack",
+    "n8n",
+  ],
   steps: [
     {
       title: "List every people request from last month",
@@ -98,8 +111,15 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["hr-onboarding-automation", "business-process-automation", "fractional-operations"],
-    cases: ["construction-hr-portal"],
-    guides: ["automate-employee-onboarding", "seasonal-hiring-onboarding"],
+    cases: [
+    "construction-hr-portal",
+  ],
+    guides: [
+    "automate-employee-onboarding",
+    "seasonal-hiring-onboarding",
+    "how-to-write-an-sop",
+  ],
+    integrations: ["n8n"],
     industries: ["construction-contractors"],
     workflows: ["employee-onboarding", "clickup-workspace", "invoice-reminders"],
   },

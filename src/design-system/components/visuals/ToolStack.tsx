@@ -15,16 +15,22 @@ function ToolTile({ tool, highlighted }: { tool: ToolLogo; highlighted: boolean 
       )}
     >
       <span className={cx("flex h-9 w-full items-center justify-center", tool.lightSurface && "rounded-sm bg-sand-200 px-1.5")}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={`/images/tools/${tool.file}`}
-          alt={tool.name}
-          width={tool.wordmark ? 88 : 32}
-          height={32}
-          loading="lazy"
-          decoding="async"
-          className={tool.wordmark ? "h-6 w-full max-w-24 object-contain" : "size-7 object-contain sm:size-8"}
-        />
+        {tool.file ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`/images/tools/${tool.file}`}
+              alt={tool.name}
+              width={tool.wordmark ? 88 : 32}
+              height={32}
+              loading="lazy"
+              decoding="async"
+              className={tool.wordmark ? "h-6 w-full max-w-24 object-contain" : "size-7 object-contain sm:size-8"}
+            />
+          </>
+        ) : (
+          <span className="text-xs font-medium">{tool.name}</span>
+        )}
       </span>
     </li>
   );

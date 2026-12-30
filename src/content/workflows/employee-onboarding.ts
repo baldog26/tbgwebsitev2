@@ -37,7 +37,20 @@ const workflow: WorkflowInput = {
       text: "For seasonal roles, create the last-day tasks when they start: equipment, accounts, final pay, and whether they would come back.",
     },
   ],
-  tools: ["The HR portal or forms tool in your own account", "A compliant e-signature process for handbook and tax forms", "Gusto or your payroll tool", "Google Workspace or Microsoft 365 for accounts"],
+  tools: [
+    "The HR portal or forms tool in your own account",
+    "DocuSign or another compliant e-signature process for handbook and tax forms",
+    "Gusto or your payroll tool",
+    "Google Workspace or Microsoft 365 for accounts",
+    "n8n when the accepted offer needs to start the checklist",
+  ],
+  stack: [
+    "DocuSign",
+    "Gusto",
+    "Google",
+    "Microsoft",
+    "n8n",
+  ],
   prompt: {
     label: "Plan your onboarding system",
     text: "I own a __________ business with __ employees in __________ (state) and I want to automate employee onboarding. Below is every step we take today from offer accepted to day 30, with who does it. For each step, tell me: whether it's a form, a signature, an account setup or a check-in, whether it's the same for every hire, and whether it involves a compliance rule I should confirm with an advisor. Then give me: a checklist in order, the steps to automate first, and a list of questions for my HR or legal advisor. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -84,8 +97,15 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["hr-onboarding-automation", "business-process-automation"],
-    cases: ["construction-hr-portal"],
-    guides: ["automate-employee-onboarding", "seasonal-hiring-onboarding"],
+    cases: [
+    "construction-hr-portal",
+  ],
+    guides: [
+    "automate-employee-onboarding",
+    "seasonal-hiring-onboarding",
+    "how-to-write-an-sop",
+  ],
+    integrations: ["n8n"],
     industries: ["construction-contractors", "home-services"],
     workflows: ["hr-people-portal", "client-onboarding", "map-what-waits"],
   },

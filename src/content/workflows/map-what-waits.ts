@@ -37,7 +37,17 @@ const workflow: WorkflowInput = {
       text: "Document it, automate it, add AI with a person reviewing, or hand it off. One move, then the next.",
     },
   ],
-  tools: ["A notes app or spreadsheet for the two-week log", "Claude or ChatGPT to sort the log, with no client names", "The tools the work already lives in, once you pick the first build"],
+  tools: [
+    "Google Sheets, Notion or a notes app for the two-week log",
+    "Claude or ChatGPT to sort the log, with no client names",
+    "The tools the work already lives in, once you pick the first build",
+  ],
+  stack: [
+    "Google Sheets",
+    "Notion",
+    "Claude",
+    "ChatGPT",
+  ],
   prompt: {
     label: "Two-week task log to build list",
     text: "I own a __________ business with __ people. For two weeks I wrote down every task that waited on me. I want to turn this log into a build list of systems that take me out of the loop. For each task, tell me: how often it happened, roughly how long it took me, whether it follows the same steps every time, and who on my team could own it with a written process. Then give me: the tasks grouped into 4 to 6 categories, the 3 that cost me the most time, and for each of those a first step (document it, automate it, add AI with a person reviewing, or hand it off). If anything in my list is unclear, ask me before you answer.\n\n[paste your task log here]",
@@ -84,8 +94,15 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["fractional-operations", "business-process-automation", "ai-automation"],
-    cases: ["construction-hr-portal"],
-    guides: ["founder-dependent-business", "ai-automation-small-business"],
+    cases: [
+    "construction-hr-portal",
+    "training-business-ecosystem",
+  ],
+    guides: [
+    "founder-dependent-business",
+    "ai-automation-small-business",
+    "how-to-write-an-sop",
+  ],
     workflows: ["first-ai-workflow", "lead-follow-up", "founder-led-sales"],
   },
 };

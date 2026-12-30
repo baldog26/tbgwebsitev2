@@ -77,6 +77,7 @@ export function workflowToEntry(w: Workflow): EntryInput {
     category: w.category,
     tags: w.tags,
     sourceCredit: w.sourceCredit,
+    stack: w.stack,
     cta: w.cta ?? {
       heading: "Want this workflow built in your tools?",
       text: "Apply for a free Leak Review. We walk through how work moves through your team, where it stalls, and what to build first.",

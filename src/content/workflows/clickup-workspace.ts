@@ -41,7 +41,20 @@ const workflow: WorkflowInput = {
       text: "Once the structure holds, automate assignments and reminders. Train the team and write down how the workspace is set up.",
     },
   ],
-  tools: ["ClickUp as the system of record", "Slack for the questions that should have been a task comment", "n8n, Make or Zapier to connect HubSpot or other tools after the board is trusted"],
+  tools: [
+    "ClickUp as the system of record",
+    "Slack for the questions that should have been a task comment",
+    "HubSpot when a sale needs to create the project",
+    "n8n, Make or Zapier to connect HubSpot or other tools after the board is trusted",
+  ],
+  stack: [
+    "ClickUp",
+    "Slack",
+    "HubSpot",
+    "n8n",
+    "Make",
+    "Zapier",
+  ],
   prompt: {
     label: "Plan your ClickUp structure",
     text: "I own a __________ business with __ people and I want to set up or clean up our ClickUp workspace. Below are the stages a typical project goes through from sale to done, the lists and statuses we use today, and the custom fields we have. For each stage, tell me: which list it belongs in, which status names to use, and which fields should be required at that stage. Then give me: a proposed space, folder and list structure, a status set for each list, the fields to delete, and the first automations to add. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -88,9 +101,19 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["business-process-automation", "fractional-operations"],
-    cases: ["training-business-ecosystem"],
-    guides: ["clickup-best-practices", "automate-client-onboarding"],
-    integrations: ["clickup", "n8n"],
+    cases: [
+    "training-business-ecosystem",
+  ],
+    guides: [
+    "clickup-best-practices",
+    "automate-client-onboarding",
+    "how-to-write-an-sop",
+  ],
+    integrations: [
+    "clickup",
+    "n8n",
+    "hubspot",
+  ],
     workflows: ["client-onboarding", "monday-briefing", "hr-people-portal"],
   },
 };

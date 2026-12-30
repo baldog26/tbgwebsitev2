@@ -35,8 +35,15 @@ const workflow: WorkflowInput = {
   ],
   tools: [
     "Google Ads Report editor, if that is where the campaigns run",
-    "Email for the scheduled report",
-    "A spreadsheet only if you need to combine the export with other numbers",
+    "Meta Ads if the spend also lives there",
+    "Gmail for the scheduled report",
+    "Google Sheets if you need to combine the export with other numbers",
+  ],
+  stack: [
+    "Google Ads",
+    "Meta",
+    "Gmail",
+    "Google Sheets",
   ],
   steps: [
     { title: "Choose the columns you will actually read", text: "Campaign, plus the few metrics you use to decide. Leave the rest off the first version." },
@@ -81,8 +88,10 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["ai-automation", "fractional-operations"],
-    cases: ["solo-newsletter-rhythm"],
-    guides: ["ai-automation-small-business"],
+    cases: [],
+    guides: [
+    "ai-automation-small-business",
+  ],
     workflows: ["monday-briefing", "content-system"],
   },
 };

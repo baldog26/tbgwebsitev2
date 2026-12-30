@@ -10,6 +10,7 @@ import { EntryGrid, StatRow } from "@/design-system/components/Cards";
 import { CTABand, CTAInline } from "@/design-system/components/CTACard";
 import { WorkflowNewsletter } from "@/design-system/components/WorkflowNewsletter";
 import { WorkflowSponsorSlot } from "@/design-system/components/WorkflowSponsorSlot";
+import { WorkflowToolStack } from "@/design-system/components/WorkflowToolStack";
 import { FAQ } from "@/design-system/components/FAQ";
 import { caseVisual } from "@/design-system/components/visuals/case-visuals";
 import { Arrow, ButtonLink, Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
@@ -22,7 +23,7 @@ const config: Record<Kind, { toc: boolean; midCta: "leak-review" | "newsletter" 
   integration: { toc: false, midCta: "leak-review", secondary: { href: "/integrations", label: "All integrations" }, relatedOrder: ["services", "cases", "integrations", "industries", "guides"] },
   case: { toc: false, midCta: "leak-review", secondary: { href: "/work", label: "More case studies" }, relatedOrder: ["services", "industries", "cases", "integrations", "guides"] },
   guide: { toc: true, midCta: "desk", secondary: { href: "/newsletter", label: "Get Ops & Om free" }, relatedOrder: ["services", "guides", "cases", "industries", "integrations"] },
-  workflow: { toc: true, midCta: "leak-review", secondary: { href: "/workflows", label: "All workflows" }, relatedOrder: ["services", "cases", "guides", "workflows", "integrations", "industries"] },
+  workflow: { toc: true, midCta: "leak-review", secondary: { href: "/workflows", label: "All workflows" }, relatedOrder: ["cases", "guides", "workflows", "services", "industries"] },
   location: { toc: false, midCta: "leak-review", secondary: { href: "/how-it-works", label: "How it works" }, relatedOrder: ["services", "cases", "industries", "integrations", "guides"] },
 };
 
@@ -127,20 +128,33 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
             {entry.kind === "workflow" && (
               <div className="mt-10 grid gap-6">
                 <WorkflowNewsletter src={`${src}-nl`} />
-                <WorkflowSponsorSlot placement="detail" />
+                <WorkflowSponsorSlot placement="detail" workflowTitle={entry.name} />
               </div>
             )}
           </article>
         </Container>
       </Section>
 
-      {cfg.relatedOrder.map((key) => {
-        const items = related[key];
+      {entry.kind === "workflow" && entry.stack.length > 0 && (
+        <Section tone="dark" spacing="md" labelledBy="workflow-tools" className="border-t border-line">
+          <Container>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <Heading level={2} size="h3" id="workflow-tools">Tools we build in</Heading>
+              <Link href="/integrations" className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all integrations</Link>
+            </div>
+            <WorkflowToolStack names={entry.stack} />
+          </Container>
+        </Section>
+      )}
+
+      {cfg.relatedOrder.map((key, index) => {
+        const items = related[key].slice(0, entry.kind === "workflow" ? 3 : undefined);
         if (!items.length) return null;
+        const workflowTone = (["dark-alt", "tint", "dark", "light"] as const)[index % 4];
         return (
-          <Section key={key} tone="dark-alt" spacing="md" labelledBy={`related-${key}`}>
+          <Section key={key} tone={entry.kind === "workflow" ? workflowTone : "dark-alt"} spacing="md" labelledBy={`related-${key}`} className={entry.kind === "workflow" ? "border-t border-line" : undefined}>
             <Container>
-              <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                 <Heading level={2} size="h3" id={`related-${key}`}>{relatedTitles[key]}</Heading>
                 <Link href={kindHub[relatedKind[key]].path} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all {relatedTitles[key].toLowerCase().replace(/^related /, "")}</Link>
               </div>

@@ -37,7 +37,20 @@ const workflow: WorkflowInput = {
       text: "AI drafts. A person compares. Measure one number. Loosen review only after the drafts need few edits.",
     },
   ],
-  tools: ["Claude or ChatGPT for drafts and scoring", "The system of record the task already lives in", "n8n, Make or Zapier once the steps are stable"],
+  tools: [
+    "Claude or ChatGPT for drafts and scoring",
+    "The system of record the task already lives in",
+    "Google Sheets for the weekly task list",
+    "n8n, Make or Zapier once the steps are stable",
+  ],
+  stack: [
+    "Claude",
+    "ChatGPT",
+    "Google Sheets",
+    "n8n",
+    "Make",
+    "Zapier",
+  ],
   prompt: {
     label: "Find your first AI workflow",
     text: "I own a __________ business with __ people and I want to find my first AI workflow. Below is a list of tasks my team does every week, with roughly how often and how long each takes. For each task, tell me: the volume, how similar it is each time, the cost of a mistake, and who could review the output. Then give me: a score from 0 to 8 for each task using those four factors, and the top two to start with and why. If anything in my list is unclear, ask me before you answer.\n\n[paste here, with no client or patient names]",
@@ -84,9 +97,19 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["ai-automation", "ai-agents", "business-process-automation"],
-    cases: ["health-creator-content-engine"],
-    guides: ["ai-automation-small-business", "founder-dependent-business"],
-    integrations: ["n8n"],
+    cases: [
+    "health-creator-content-engine",
+    "supplement-email-program",
+  ],
+    guides: [
+    "ai-automation-small-business",
+    "founder-dependent-business",
+    "lead-follow-up-automation",
+  ],
+    integrations: [
+    "n8n",
+    "zapier",
+  ],
     workflows: ["map-what-waits", "lead-follow-up", "content-system"],
   },
 };

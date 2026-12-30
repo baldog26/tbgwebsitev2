@@ -37,7 +37,25 @@ const workflow: WorkflowInput = {
       text: "Drafts go to the content lead. Nothing publishes until that person says yes. The calendar updates after approval.",
     },
   ],
-  tools: ["The recording tool you already use", "Claude or ChatGPT for drafts, with a person reviewing", "Beehiiv or your newsletter tool", "n8n to move files and drafts on schedule"],
+  tools: [
+    "Riverside or the recording tool you already use",
+    "YouTube or the channel the episode publishes to",
+    "Google Drive for the recording and drafts",
+    "Claude or ChatGPT for drafts, with a person reviewing",
+    "Beehiiv or your newsletter tool",
+    "Canva for clip covers when the team already uses it",
+    "n8n to move files and drafts on schedule",
+  ],
+  stack: [
+    "Riverside",
+    "YouTube",
+    "Google Drive",
+    "Claude",
+    "ChatGPT",
+    "Beehiiv",
+    "Canva",
+    "n8n",
+  ],
   prompt: {
     label: "Turn one recording into drafts",
     text: "I own a __________ business and I want to turn one recording into a week of drafts. Below is the transcript of one episode or talk, with no client or patient names. For each section, tell me: the one idea worth keeping, a quote I could use, and whether it belongs in show notes, a blog post, a newsletter or a short clip. Then give me: show notes, a blog outline, a newsletter draft in a plain spoken voice, and 3 clip ideas with timestamps. If anything in the transcript is unclear, ask me before you answer.\n\n[paste here]",
@@ -84,9 +102,17 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["ai-automation", "email-marketing"],
-    cases: ["health-creator-content-engine"],
-    guides: ["ai-automation-small-business"],
-    integrations: ["n8n"],
+    cases: [
+    "health-creator-content-engine",
+    "solo-newsletter-rhythm",
+  ],
+    guides: [
+    "ai-automation-small-business",
+    "how-to-write-an-sop",
+  ],
+    integrations: [
+    "n8n",
+  ],
     workflows: ["weekly-newsletter", "email-program", "weekly-ads-report"],
   },
 };

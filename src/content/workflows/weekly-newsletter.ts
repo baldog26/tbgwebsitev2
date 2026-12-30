@@ -37,7 +37,18 @@ const workflow: WorkflowInput = {
       text: "The issue ships even when input is late. The founder feeds it. Someone else runs the back end.",
     },
   ],
-  tools: ["Beehiiv, or the newsletter tool you already use", "A capture form on the site", "A written template for subject, body and links"],
+  tools: [
+    "Beehiiv, or the newsletter tool you already use",
+    "A capture form on the site",
+    "Gmail or the inbox where the founder's input arrives",
+    "Google Docs or a written template for subject, body and links",
+  ],
+  stack: [
+    "Beehiiv",
+    "Gmail",
+    "Google",
+    "Google Docs",
+  ],
   steps: [
     {
       title: "Pick the send day",
@@ -98,9 +109,14 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["email-marketing", "ai-automation"],
-    cases: ["solo-newsletter-rhythm"],
-    guides: ["ai-automation-small-business"],
-    integrations: ["n8n"],
+    cases: [
+    "solo-newsletter-rhythm",
+    "supplement-email-program",
+  ],
+    guides: [
+    "ai-automation-small-business",
+  ],
+    integrations: [],
     workflows: ["content-system", "email-program", "monday-briefing"],
   },
 };

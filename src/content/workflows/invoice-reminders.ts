@@ -34,9 +34,15 @@ const workflow: WorkflowInput = {
     { title: "A person handles exceptions", text: "Anything unusual, like a payment plan or an angry reply, comes back to a person." },
   ],
   tools: [
-    "The invoicing tool you already use. The credited template uses Xero.",
+    "Xero on the credited Zapier template, or QuickBooks if that is the invoicing tool you use",
     "Gmail, or the mailbox your reminders already go from",
     "Zapier to filter, delay and send",
+  ],
+  stack: [
+    "Xero",
+    "QuickBooks",
+    "Gmail",
+    "Zapier",
   ],
   steps: [
     { title: "Export last month's overdue invoices", text: "List invoice date, due date, paid date and whether a reminder went out. Use initials, not client names." },
@@ -81,8 +87,12 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["business-process-automation", "fractional-operations"],
-    cases: ["construction-hr-portal"],
-    guides: ["founder-dependent-business"],
+    cases: [],
+    guides: [
+    "founder-dependent-business",
+    "fractional-coo-vs-operations-manager",
+  ],
+    integrations: ["zapier"],
     workflows: ["monday-briefing", "hr-people-portal"],
   },
 };

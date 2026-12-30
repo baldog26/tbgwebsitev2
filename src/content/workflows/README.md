@@ -16,8 +16,9 @@ The mapper builds `/workflows/your-slug`, the hub card, SEO, sitemap and `llms.t
 
 - `slug`, `source` (`tbg` or `curated`), `category`, `tags`
 - SEO: `title`, `description`, `h1`, `eyebrow`, `intro`, `name`, `summary`, `keywords`
-- Body: `problem`, `howItRuns`, `tools`, a `prompt` or `steps`, `numberToCheck`
-- `faqs` (4 to 6), `related` (at least 2 services and 1 case)
+- Body: `problem`, `howItRuns`, `tools`, `stack`, a `prompt` or `steps`, `numberToCheck`
+- `stack` uses names from `src/design-system/components/visuals/tools.ts`. Every tool named in the copy must be in `stack`.
+- `faqs` (4 to 6), `related` (at least 2 services). Add cases and guides only when a real page on this site matches. The detail page shows up to 3 per section and hides a section with no matches.
 - `updated` as `YYYY-MM-DD`
 
 ### Source

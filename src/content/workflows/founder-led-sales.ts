@@ -45,7 +45,21 @@ const workflow: WorkflowInput = {
       text: "Which deals still come to you, by size or type. Everything else goes to whoever owns sales.",
     },
   ],
-  tools: ["Your CRM for the pipeline", "A proposal template in the tool you already send from", "Calendar booking for the calls you still take", "Claude or ChatGPT to draft replies and proposals, with you reviewing"],
+  tools: [
+    "HubSpot or the CRM that holds the pipeline",
+    "Gmail for replies and proposal send",
+    "PandaDoc or the proposal template you already send from",
+    "Calendly for the calls you still take",
+    "Claude or ChatGPT to draft replies and proposals, with you reviewing",
+  ],
+  stack: [
+    "HubSpot",
+    "Gmail",
+    "PandaDoc",
+    "Calendly",
+    "Claude",
+    "ChatGPT",
+  ],
   prompt: {
     label: "Find what to hand off",
     text: "I own a __________ business and I want to take founder-led sales off my plate. Below is every step from first inquiry to signed deal for my last three deals, with who did each step and how long it took. For each step, tell me: whether it follows the same pattern every deal, whether it needs my judgment, and what it would take to hand it to a person or a system. Then give me: the steps to hand off first, a draft rule for which deals still come to me, and the questions I should answer before I finalize that rule. If anything in my list is unclear, ask me before you answer.\n\n[paste here]",
@@ -92,9 +106,17 @@ const workflow: WorkflowInput = {
   ],
   related: {
     services: ["crm-lead-follow-up-automation", "ai-agents", "fractional-operations"],
-    cases: ["supplement-email-program"],
-    guides: ["founder-led-sales", "lead-follow-up-automation", "founder-dependent-business"],
-    integrations: ["hubspot"],
+    cases: [
+    "supplement-email-program",
+  ],
+    guides: [
+    "founder-led-sales",
+    "lead-follow-up-automation",
+    "founder-dependent-business",
+  ],
+    integrations: [
+    "hubspot",
+  ],
     workflows: ["lead-follow-up", "monday-briefing", "meeting-prep-brief"],
   },
 };
