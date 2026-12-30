@@ -36,6 +36,8 @@ ${section("Case studies", "case")}
 
 ${section("Guides", "guide")}
 
+${section("Workflows", "workflow")}
+
 ## Optional
 
 - [Ops & Om newsletter](${absoluteUrl("/newsletter")}): ${staticPages.newsletter.description}

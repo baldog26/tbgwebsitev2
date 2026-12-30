@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { allEntries, entries, entryPath, getEntry } from "@/content/registry";
+import { allEntries, entries, entryPath, getEntry, workflowLibrary } from "@/content/registry";
+import { findTool, toolLogos } from "@/design-system/components/visuals/tools";
+import { WORKFLOW_SECTION_IDS } from "@/content/workflowEntry";
 import { staticPageList } from "@/content/pages";
 import { KINDS } from "@/content/types";
 import { allRoutes } from "@/lib/seo/routes";
@@ -9,7 +11,7 @@ import { allRoutes } from "@/lib/seo/routes";
 const routes = allRoutes();
 const indexable = routes.filter((r) => r.index);
 const paths = new Set(routes.map((r) => r.path));
-const hubPaths = ["/services", "/industries", "/integrations", "/work", "/guides"];
+const hubPaths = ["/services", "/industries", "/integrations", "/work", "/guides", "/workflows"];
 
 describe("page inventory", () => {
   it("has the planned 41 indexable pages, counting legal pages and lead magnets", () => {
@@ -21,6 +23,7 @@ describe("page inventory", () => {
     expect(entries("integration")).toHaveLength(5);
     expect(entries("case")).toHaveLength(5);
     expect(entries("guide")).toHaveLength(11);
+    expect(entries("workflow").length).toBeGreaterThanOrEqual(13);
     expect(entries("location")).toHaveLength(1);
   });
   it("has no duplicate paths", () => {
@@ -67,7 +70,7 @@ describe("titles, descriptions and headings", () => {
 
 describe("internal linking", () => {
   it("every related slug resolves", () => {
-    const kindOf = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide" } as const;
+    const kindOf = { services: "service", industries: "industry", integrations: "integration", cases: "case", guides: "guide", workflows: "workflow" } as const;
     for (const e of allEntries()) {
       for (const [key, kind] of Object.entries(kindOf)) {
         for (const slug of e.related[key as keyof typeof kindOf]) {
@@ -92,7 +95,7 @@ describe("internal linking", () => {
     const add = (p: string) => inbound.set(p, (inbound.get(p) ?? 0) + 1);
     for (const e of allEntries()) {
       add(entryPath(e)); // hub card (or footer for location)
-      for (const [kind, key] of [["service", "services"], ["industry", "industries"], ["integration", "integrations"], ["case", "cases"], ["guide", "guides"]] as const) {
+      for (const [kind, key] of [["service", "services"], ["industry", "industries"], ["integration", "integrations"], ["case", "cases"], ["guide", "guides"], ["workflow", "workflows"]] as const) {
         for (const slug of e.related[key]) add(entryPath({ kind, slug }));
       }
       for (const href of contentLinks(JSON.stringify(e.sections))) add(href);
@@ -105,7 +108,7 @@ describe("internal linking", () => {
   it("each template page links out to at least 2 services and 1 case", () => {
     for (const e of allEntries().filter((x) => x.kind !== "service")) {
       expect(e.related.services.length, e.slug).toBeGreaterThanOrEqual(2);
-      expect(e.related.cases.length + (e.kind === "case" ? 1 : 0), e.slug).toBeGreaterThanOrEqual(1);
+      if (e.kind !== "workflow") expect(e.related.cases.length + (e.kind === "case" ? 1 : 0), e.slug).toBeGreaterThanOrEqual(1);
     }
   });
 });
@@ -157,5 +160,70 @@ describe("voice and brand rules (tbg-voice + humanizer)", () => {
   it("static pages and entries never share a title", () => {
     const s = new Set(staticPageList.map((p) => p.title));
     for (const e of allEntries()) expect(s.has(e.title), e.slug).toBe(false);
+  });
+});
+
+describe("workflow library", () => {
+  it("maps every structured record to a workflow entry with the required sections", () => {
+    expect(workflowLibrary.length).toBe(entries("workflow").length);
+    for (const w of workflowLibrary) {
+      const entry = getEntry("workflow", w.slug);
+      expect(entry, w.slug).toBeDefined();
+      expect(entry!.title).toBe(w.title);
+      expect(entry!.description).toBe(w.description);
+      expect(entry!.sections.map((s) => s.id)).toEqual([...WORKFLOW_SECTION_IDS]);
+      expect(Boolean(w.prompt || w.steps), w.slug).toBe(true);
+      expect(w.source === "tbg" || w.source === "curated", w.slug).toBe(true);
+      expect(w.tags.length, w.slug).toBeGreaterThanOrEqual(1);
+      expect(w.stack.length, w.slug).toBeGreaterThanOrEqual(1);
+      for (const name of w.stack) expect(findTool(name), `${w.slug} stack ${name}`).toBeDefined();
+      const copy = JSON.stringify({ tools: w.tools, howItRuns: w.howItRuns, intro: w.intro, steps: w.steps, problem: w.problem });
+      const named = (label: string) => new RegExp(`(?:^|[^A-Za-z])${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|[^A-Za-z])`).test(copy);
+      for (const tool of toolLogos) {
+        const labels = [tool.name, ...(tool.aliases ?? [])];
+        if (!labels.some(named)) continue;
+        const coveredByLonger = toolLogos.some((other) => other.name !== tool.name && other.name.startsWith(`${tool.name} `) && [other.name, ...(other.aliases ?? [])].some(named));
+        if (coveredByLonger) continue;
+        expect(w.stack.some((name) => labels.includes(name) || name === tool.name), `${w.slug} names ${tool.name} but stack omits it`).toBe(true);
+      }
+      if (w.source === "tbg") expect(w.proof.length, w.slug).toBeGreaterThanOrEqual(1);
+      if (w.source === "curated") expect(w.sourceCredit?.url, w.slug).toMatch(/^https:\/\//);
+      for (const p of w.proof) {
+        expect(paths.has(p.href) || hubPaths.includes(p.href) || p.href === "/", `${w.slug} proof ${p.href}`).toBe(true);
+      }
+    }
+  });
+  it("includes the workflows hub and every workflow in the route list", () => {
+    expect(paths.has("/workflows")).toBe(true);
+    for (const e of entries("workflow")) expect(paths.has(entryPath(e)), e.slug).toBe(true);
+  });
+  it("keeps one data file per workflow, named after the slug", () => {
+    const dir = path.resolve(__dirname, "../src/content/workflows");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "index.ts");
+    expect(files.sort()).toEqual(workflowLibrary.map((w) => `${w.slug}.ts`).sort());
+  });
+  it("keeps sponsor and Workflow of the Week copy on workflows and newsletter only", () => {
+    const allowed = [
+      `${path.sep}workflows${path.sep}`,
+      `${path.sep}WorkflowLibrary.tsx`,
+      `${path.sep}WorkflowSponsorSlot.tsx`,
+      `${path.sep}WorkflowNewsletter.tsx`,
+      `${path.sep}newsletter${path.sep}page.tsx`,
+      `${path.sep}EntryTemplate.tsx`,
+    ];
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const f of readdirSync(dir)) {
+        const p = path.join(dir, f);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.(ts|tsx)$/.test(f)) files.push(p);
+      }
+    };
+    walk(path.resolve(__dirname, "../src"));
+    for (const f of files) {
+      const text = readFileSync(f, "utf8");
+      if (!/WorkflowSponsorSlot|Workflow of the Week|WorkflowNewsletter/.test(text)) continue;
+      expect(allowed.some((a) => f.includes(a)), f).toBe(true);
+    }
   });
 });

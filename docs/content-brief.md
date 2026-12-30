@@ -84,6 +84,24 @@ Each page is an entry in `src/content/<kind>.ts` typed by `EntryInput` from `src
 | guide | /guides/automate-employee-onboarding | how to automate employee onboarding |
 | guide | /guides/lead-follow-up-automation | lead follow up automation |
 | guide | /guides/ai-automation-small-business | ai automation for small business (where to start) |
+| workflow | /workflows/lead-follow-up | lead follow-up workflow |
+| workflow | /workflows/client-onboarding | client onboarding workflow |
+| workflow | /workflows/monday-briefing | monday briefing workflow |
+| workflow | /workflows/content-system | content system workflow |
+| workflow | /workflows/hr-people-portal | hr portal workflow |
+| workflow | /workflows/employee-onboarding | employee onboarding workflow |
+| workflow | /workflows/weekly-newsletter | weekly newsletter workflow |
+| workflow | /workflows/email-program | email program workflow |
+| workflow | /workflows/map-what-waits | map what waits on you |
+| workflow | /workflows/first-ai-workflow | first ai workflow |
+| workflow | /workflows/founder-led-sales | founder-led sales workflow |
+| workflow | /workflows/wellness-front-desk | wellness front desk workflow |
+| workflow | /workflows/clickup-workspace | clickup workspace workflow |
+| workflow | /workflows/invoice-reminders | invoice reminder workflow |
+| workflow | /workflows/meeting-prep-brief | meeting prep brief workflow |
+| workflow | /workflows/weekly-ads-report | weekly ads report workflow |
 | location | /austin | ai automation consultant austin / business automation austin |
 
-Other pages you can link to: `/`, `/about`, `/how-it-works`, `/apply` (never link /apply in body copy; CTAs handle it), `/services`, `/industries`, `/integrations`, `/work`, `/guides`, `/newsletter`, `/desk`, `/faq`.
+Other pages you can link to: `/`, `/about`, `/how-it-works`, `/apply` (never link /apply in body copy; CTAs handle it), `/services`, `/industries`, `/integrations`, `/work`, `/guides`, `/workflows`, `/newsletter`, `/desk`, `/faq`.
+
+Workflows live as one file per entry in `src/content/workflows/`. Add a file and import it in `index.ts`. Set `source` to `tbg` or `curated`. Title max is 44 characters without the brand suffix.

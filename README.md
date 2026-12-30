@@ -33,6 +33,10 @@ npm run build
 
 The route, canonical, breadcrumbs, schema, OG image, sitemap entry, llms.txt line and hub card all come from that one entry.
 
+### Adding a workflow
+
+Add one file under `src/content/workflows/`, then import it in `src/content/workflows/index.ts`. The format is documented in `src/content/workflows/README.md`. Set `source` to `tbg` or `curated`. Curated entries need a `sourceCredit` link. The mapper in `workflowEntry.ts` builds the `/workflows/[slug]` page. The hub card, sitemap, llms.txt line and tests pick it up from the registry. Keep `title` at 44 characters or fewer so the full title with the brand suffix stays within 62.
+
 ## Design system and Figma
 
 - Tokens live in `src/design-system/tokens.css`. `npm run tokens` writes `design/tokens.json` for Figma (Tokens Studio).

@@ -10,6 +10,7 @@ export const mainNav = [
   { href: "/work", label: "Work" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/guides", label: "Guides" },
+  { href: "/workflows", label: "Workflows" },
   { href: "/about", label: "About" },
 ];
 

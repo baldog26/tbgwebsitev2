@@ -7,11 +7,11 @@ import { Arrow, ButtonLink, Container, Eyebrow, Heading, Section, type Tone } fr
  * FAQ section: heading and a small "still have questions" card on the left, questions on the right.
  * Native details/summary (no JS), with the matching FAQPage schema.
  */
-export function FAQ({ faqs, heading = "Common questions", tone = "light", id = "faq", schema = true }: { faqs: Faq[]; heading?: string; tone?: Tone; id?: string; schema?: boolean }) {
+export function FAQ({ faqs, heading = "Common questions", tone = "light", id = "faq", schema = true, className }: { faqs: Faq[]; heading?: string; tone?: Tone; id?: string; schema?: boolean; className?: string }) {
   if (!faqs.length) return null;
   const ld = faqLd(faqs);
   return (
-    <Section tone={tone} spacing="lg" id={id} labelledBy={`${id}-heading`}>
+    <Section tone={tone} spacing="lg" id={id} labelledBy={`${id}-heading`} className={className}>
       <Container className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Eyebrow>FAQ</Eyebrow>

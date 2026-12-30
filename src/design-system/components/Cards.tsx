@@ -12,7 +12,11 @@ export function EntryCard({ entry, headingLevel = 3, showStat = true }: { entry:
   return (
     <Link href={entryPath(entry)} className="tbg-card group flex h-full flex-col p-6 md:p-8">
       {entry.logo && <span className="mb-6 grid size-12 place-items-center rounded-xl bg-sand-100"><Image src={entry.logo} alt="" width={32} height={32} className="size-8 object-contain" /></span>}
-      <p className="mb-4 text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">{entry.eyebrow}</p>
+      <div className="mb-4 flex flex-wrap items-center gap-2">
+        <p className="text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted">{entry.eyebrow}</p>
+        {entry.source === "tbg" && <span className="rounded-full border border-line px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.14em] text-accent">Built by TBG</span>}
+        {entry.source === "curated" && <span className="rounded-full border border-line px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted">Curated</span>}
+      </div>
       <H className="text-[1.375rem] leading-tight">{entry.name}</H>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{entry.summary}</p>
       {stat && <p className="mt-5 border-t border-line pt-4 text-sm"><span className="font-display text-xl font-medium tracking-tight text-fg">{stat.value}</span> <span className="text-muted">{stat.label}</span></p>}

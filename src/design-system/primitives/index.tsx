@@ -73,8 +73,8 @@ const buttonClass = (variant: ButtonVariant, size: "md" | "lg") => cx(
 );
 
 export function ButtonLink({ href, variant = "primary", size = "md", className, children, ...rest }: { href: string; variant?: ButtonVariant; size?: "md" | "lg"; className?: string; children: ReactNode } & Omit<ComponentPropsWithoutRef<"a">, "href">) {
-  const external = /^https?:\/\//.test(href);
-  if (external) return <a href={href} className={cx(buttonClass(variant, size), className)} rel="noopener" {...rest}>{children}</a>;
+  const external = /^(https?:\/\/|mailto:)/.test(href);
+  if (external) return <a href={href} className={cx(buttonClass(variant, size), className)} {...(href.startsWith("http") ? { rel: "noopener" } : {})} {...rest}>{children}</a>;
   return <Link href={href} className={cx(buttonClass(variant, size), className)} {...rest}>{children}</Link>;
 }
 

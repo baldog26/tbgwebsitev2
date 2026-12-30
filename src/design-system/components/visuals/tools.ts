@@ -5,18 +5,21 @@ import { industries } from "./industries";
  * Files live in /images/tools. `wordmark` logos get a wider box; `lightSurface` logos are dark marks
  * that need a light chip to read on the dark band. Order matters: the first rows are what people see first.
  */
-export type ToolLogo = { name: string; file: string; wordmark?: boolean; lightSurface?: boolean };
+export type ToolLogo = { name: string; file?: string; href?: string; wordmark?: boolean; lightSurface?: boolean; aliases?: string[] };
 
 export const toolLogos: readonly ToolLogo[] = [
-  { name: "ClickUp", file: "clickup.svg" },
-  { name: "Klaviyo", file: "klaviyo.svg", wordmark: true, lightSurface: true },
-  { name: "Google", file: "google.png", wordmark: true },
+  { name: "ClickUp", file: "clickup.svg", href: "/integrations/clickup" },
+  { name: "Klaviyo", file: "klaviyo.svg", wordmark: true, lightSurface: true, href: "/integrations/klaviyo" },
+  { name: "Google", file: "google.png", wordmark: true, href: "https://workspace.google.com", aliases: ["Google Workspace", "Google Drive"] },
+  { name: "Google Drive", file: "google.png", wordmark: true, href: "https://drive.google.com" },
+  { name: "Google Docs", file: "google.png", wordmark: true, href: "https://docs.google.com" },
+  { name: "Google Ads", href: "https://ads.google.com", aliases: ["Google Ads Report editor"] },
   { name: "Slack", file: "slack.svg" },
-  { name: "n8n", file: "n8n.svg" },
-  { name: "Zapier", file: "zapier.svg" },
-  { name: "Beehiiv", file: "beehiiv.svg", wordmark: true },
+  { name: "n8n", file: "n8n.svg", href: "/integrations/n8n" },
+  { name: "Zapier", file: "zapier.svg", href: "/integrations/zapier" },
+  { name: "Beehiiv", file: "beehiiv.svg", wordmark: true, href: "https://www.beehiiv.com" },
   { name: "Shopify", file: "shopify.svg" },
-  { name: "Microsoft", file: "microsoft.png", wordmark: true },
+  { name: "Microsoft", file: "microsoft.png", wordmark: true, href: "https://www.microsoft.com/microsoft-365", aliases: ["Microsoft 365"] },
   { name: "Notion", file: "notion.svg" },
   { name: "Make", file: "make.svg" },
   { name: "Stripe", file: "stripe.svg" },
@@ -30,17 +33,19 @@ export const toolLogos: readonly ToolLogo[] = [
   { name: "Circle", file: "circle.svg", wordmark: true },
   { name: "Kajabi", file: "kajabi.png", wordmark: true, lightSurface: true },
   { name: "Mailchimp", file: "mailchimp.svg" },
-  { name: "HubSpot", file: "hubspot.svg" },
+  { name: "HubSpot", file: "hubspot.svg", href: "/integrations/hubspot" },
   { name: "Salesforce", file: "salesforce.svg" },
   { name: "Pipedrive", file: "pipedrive.svg", wordmark: true, lightSurface: true },
   { name: "HighLevel", file: "highlevel.png", wordmark: true, lightSurface: true },
   { name: "QuickBooks", file: "quickbooks.svg" },
-  { name: "Claude", file: "claude.svg" },
-  { name: "OpenAI", file: "openai.svg" },
+  { name: "Claude", file: "claude.svg", href: "https://claude.ai" },
+  { name: "OpenAI", file: "openai.svg", href: "https://chatgpt.com", aliases: ["ChatGPT"] },
+  { name: "ChatGPT", file: "openai.svg", href: "https://chatgpt.com" },
   { name: "Canva", file: "canva.svg" },
   { name: "Riverside", file: "riverside.svg", wordmark: true, lightSurface: true },
   { name: "YouTube", file: "youtube.svg" },
-  { name: "Meta", file: "meta.svg" },
+  { name: "Meta", file: "meta.svg", href: "https://www.facebook.com/business/ads", aliases: ["Meta Ads"] },
+  { name: "SMS", href: undefined },
   { name: "LinkedIn", file: "linkedin.svg" },
   { name: "ManyChat", file: "manychat.svg", wordmark: true },
   { name: "Buzzsprout", file: "buzzsprout.svg", wordmark: true, lightSurface: true },
@@ -94,4 +99,10 @@ export const industryToolGroups: Readonly<Record<string, readonly string[]>> = {
 
 export function isToolHighlighted(name: string, industryId: string): boolean {
   return industryId === "all" || alwaysRelevantTools.includes(name) || (industryToolGroups[industryId]?.includes(name) ?? false);
+}
+
+/** Resolve a workflow tool name, including aliases, to a catalog entry. */
+export function findTool(name: string): ToolLogo | undefined {
+  const needle = name.trim().toLowerCase();
+  return toolLogos.find((tool) => tool.name.toLowerCase() === needle || tool.aliases?.some((alias) => alias.toLowerCase() === needle));
 }
