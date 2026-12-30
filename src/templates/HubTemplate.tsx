@@ -10,10 +10,10 @@ import { itemListLd, JsonLd, webPageLd } from "@/lib/seo/jsonld";
 
 /** Hub pages (services, industries, integrations, work, guides, workflows): intro, every child card, FAQ, CTA. */
 export function HubTemplate({
-  path, name, title, description, eyebrow, h1, intro, items, faqs = [], ctaSrc, children, gridHeading, grid,
+  path, name, title, description, eyebrow, h1, intro, items, faqs = [], ctaSrc, children, gridHeading, grid, faqTone, faqClassName,
 }: {
   path: string; name: string; title: string; description: string; eyebrow: string; h1: string; intro: string;
-  items: Entry[]; faqs?: Faq[]; ctaSrc: string; children?: ReactNode; gridHeading: string; grid?: ReactNode;
+  items: Entry[]; faqs?: Faq[]; ctaSrc: string; children?: ReactNode; gridHeading: string; grid?: ReactNode; faqTone?: "dark" | "dark-alt" | "light" | "tint" | "accent"; faqClassName?: string;
 }) {
   return (
     <>
@@ -35,7 +35,7 @@ export function HubTemplate({
         </Container>
       </Section>
       {children}
-      <FAQ faqs={faqs} />
+      <FAQ faqs={faqs} tone={faqTone} className={faqClassName} />
       <CTABand src={ctaSrc} />
     </>
   );

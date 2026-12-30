@@ -135,36 +135,52 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
         </Container>
       </Section>
 
-      {entry.kind === "workflow" && entry.stack.length > 0 && (
-        <Section tone="dark" spacing="md" labelledBy="workflow-tools" className="border-t border-line">
-          <Container>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <Heading level={2} size="h3" id="workflow-tools">Tools we build in</Heading>
-              <Link href="/integrations" className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all integrations</Link>
-            </div>
-            <WorkflowToolStack names={entry.stack} />
-          </Container>
-        </Section>
-      )}
-
-      {cfg.relatedOrder.map((key, index) => {
-        const items = related[key].slice(0, entry.kind === "workflow" ? 3 : undefined);
-        if (!items.length) return null;
-        const workflowTone = (["dark-alt", "tint", "dark", "light"] as const)[index % 4];
+      {(() => {
+        const lowerTones = ["dark", "dark-alt", "tint", "light"] as const;
+        const renderedRelated = cfg.relatedOrder
+          .map((key) => ({ key, items: related[key].slice(0, entry.kind === "workflow" ? 3 : undefined) }))
+          .filter((section) => section.items.length > 0);
+        const showTools = entry.kind === "workflow" && entry.stack.length > 0;
+        let toneIndex = 0;
+        const nextTone = () => lowerTones[toneIndex++ % lowerTones.length];
+        const toolsTone = showTools ? nextTone() : undefined;
+        const relatedTones = entry.kind === "workflow" ? renderedRelated.map(() => nextTone()) : [];
+        const faqTone = entry.kind === "workflow" && entry.faqs.length ? nextTone() : "light";
         return (
-          <Section key={key} tone={entry.kind === "workflow" ? workflowTone : "dark-alt"} spacing="md" labelledBy={`related-${key}`} className={entry.kind === "workflow" ? "border-t border-line" : undefined}>
-            <Container>
-              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-                <Heading level={2} size="h3" id={`related-${key}`}>{relatedTitles[key]}</Heading>
-                <Link href={kindHub[relatedKind[key]].path} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all {relatedTitles[key].toLowerCase().replace(/^related /, "")}</Link>
-              </div>
-              <EntryGrid items={items} />
-            </Container>
-          </Section>
-        );
-      })}
+          <>
+            {showTools && toolsTone && (
+              <Section tone={toolsTone} spacing="md" labelledBy="workflow-tools" className="border-t border-line">
+                <Container>
+                  <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                    <Heading level={2} size="h3" id="workflow-tools">Tools we build in</Heading>
+                    <Link href="/integrations" className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all integrations</Link>
+                  </div>
+                  <WorkflowToolStack names={entry.stack} />
+                </Container>
+              </Section>
+            )}
 
-      <FAQ faqs={entry.faqs} heading={entry.kind === "guide" || entry.kind === "workflow" ? "Common questions" : `${entry.name}: common questions`} />
+            {renderedRelated.map((section, index) => (
+              <Section key={section.key} tone={entry.kind === "workflow" ? relatedTones[index] : "dark-alt"} spacing="md" labelledBy={`related-${section.key}`} className={entry.kind === "workflow" ? "border-t border-line" : undefined}>
+                <Container>
+                  <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                    <Heading level={2} size="h3" id={`related-${section.key}`}>{relatedTitles[section.key]}</Heading>
+                    <Link href={kindHub[relatedKind[section.key]].path} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">View all {relatedTitles[section.key].toLowerCase().replace(/^related /, "")}</Link>
+                  </div>
+                  <EntryGrid items={section.items} />
+                </Container>
+              </Section>
+            ))}
+
+            <FAQ
+              faqs={entry.faqs}
+              heading={entry.kind === "guide" || entry.kind === "workflow" ? "Common questions" : `${entry.name}: common questions`}
+              tone={faqTone}
+              className={entry.kind === "workflow" ? "border-t border-line" : undefined}
+            />
+          </>
+        );
+      })()}
 
       <CTABand src={`${src}-end`} heading={entry.cta?.heading} text={entry.cta?.text} />
     </>

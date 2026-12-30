@@ -21,6 +21,8 @@ export default function WorkflowsHub() {
       items={items}
       grid={<WorkflowLibrary items={items} />}
       ctaSrc="workflows-hub"
+      faqTone="dark-alt"
+      faqClassName="border-t border-line"
       faqs={[
         { q: "What is The Workflow Library?", a: "A directory of practical workflows for service-business owners. Some are built by TBG. Others are curated from public sources and credited on the page." },
         { q: "How is a workflow different from a guide?", a: "A guide walks through the thinking and the order of work. A workflow is the shorter run-sheet: the problem, the steps, the tools, a prompt or checklist, and one number you can check this week." },
