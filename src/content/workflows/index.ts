@@ -15,6 +15,9 @@ import clickupWorkspace from "./clickup-workspace";
 import invoiceReminders from "./invoice-reminders";
 import meetingPrepBrief from "./meeting-prep-brief";
 import weeklyAdsReport from "./weekly-ads-report";
+import sopFromARecording from "./sop-from-a-recording";
+import googleReviewRequests from "./google-review-requests";
+import meetingNoShowReminders from "./meeting-no-show-reminders";
 
 /**
  * The Workflow Library, in hub order.
@@ -37,4 +40,7 @@ export const workflows: WorkflowInput[] = [
   invoiceReminders,
   meetingPrepBrief,
   weeklyAdsReport,
+  sopFromARecording,
+  googleReviewRequests,
+  meetingNoShowReminders,
 ];
