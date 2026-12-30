@@ -1,6 +1,8 @@
 import { entries } from "@/content/registry";
 import { staticPages } from "@/content/pages";
-import { CTAInline } from "@/design-system/components/CTACard";
+import { WorkflowLibrary } from "@/design-system/components/WorkflowLibrary";
+import { WorkflowNewsletter } from "@/design-system/components/WorkflowNewsletter";
+import { WorkflowSponsorSlot } from "@/design-system/components/WorkflowSponsorSlot";
 import { Container, Section } from "@/design-system/primitives";
 import { staticMetadata } from "@/lib/seo/routes";
 import { HubTemplate } from "@/templates/HubTemplate";
@@ -9,25 +11,27 @@ export const metadata = staticMetadata("workflows");
 const p = staticPages.workflows;
 
 export default function WorkflowsHub() {
+  const items = entries("workflow");
   return (
     <HubTemplate
       path={p.path} name={p.name} title={p.title} description={p.description} h1={p.h1}
       eyebrow="The Workflow Library"
-      intro="Each workflow is one job a service business repeats: the problem, how it runs, the tools, a prompt you can copy, one number to check, and a link to the guide or case study behind it."
+      intro="TBG builds and curated business workflows for service owners. Filter by category, search by title or tag, or show only the workflows TBG built."
       gridHeading="All workflows"
-      items={entries("workflow")}
+      items={items}
+      grid={<WorkflowLibrary items={items} />}
       ctaSrc="workflows-hub"
       faqs={[
-        { q: "What is The Workflow Library?", a: "A set of practical workflows for service-business owners. Each one covers a job that still waits on a person: lead follow-up, onboarding, reporting, content, HR and a few others pulled from the systems, guides and case studies already on this site." },
+        { q: "What is The Workflow Library?", a: "A directory of practical workflows for service-business owners. Some are built by TBG. Others are curated from public sources and credited on the page." },
         { q: "How is a workflow different from a guide?", a: "A guide walks through the thinking and the order of work. A workflow is the shorter run-sheet: the problem, the steps, the tools, a prompt or checklist, and one number you can check this week." },
-        { q: "Can I run these without hiring anyone?", a: "Yes. Start with the prompt or the steps on the page. If the same leak keeps coming back, apply for a Leak Review and we will look at where work waits on your team." },
-        { q: "Will you add more workflows?", a: "Yes. New entries are added to the library as structured records, so each one gets a page, a hub card and a sitemap listing without a new layout." },
+        { q: "What does Built by TBG mean?", a: "It means the workflow comes from a system, guide or case study TBG has already published. Curated entries credit the outside source and are not TBG client builds." },
+        { q: "Will you add more workflows?", a: "Yes. Each new workflow is one data file. The hub card, detail page and sitemap entry come from that file." },
       ]}
     >
       <Section tone="light" spacing="md">
-        <Container size="reading">
-          <CTAInline variant="leak-review" src="workflows-hub" />
-          <CTAInline variant="desk" src="workflows-hub" />
+        <Container className="grid gap-6 lg:grid-cols-2">
+          <WorkflowNewsletter src="workflows-hub" />
+          <WorkflowSponsorSlot placement="hub" />
         </Container>
       </Section>
     </HubTemplate>

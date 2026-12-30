@@ -70,6 +70,11 @@ export const entrySchema = z.object({
   logo: z.string().optional(),
   /** Optional overrides for the closing CTA card. */
   cta: z.object({ heading: z.string(), text: z.string() }).optional(),
+  /** Workflow library only. */
+  source: z.enum(["tbg", "curated"]).optional(),
+  category: z.string().optional(),
+  tags: z.array(z.string()).default([]),
+  sourceCredit: z.object({ name: z.string(), url: z.string().url() }).optional(),
 });
 export type Entry = z.infer<typeof entrySchema>;
 export type EntryInput = z.input<typeof entrySchema>;
@@ -77,13 +82,29 @@ export type EntryInput = z.input<typeof entrySchema>;
 const dated = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const stepItem = z.object({ title: z.string().min(1), text: z.string().min(1) });
 
+export const WORKFLOW_CATEGORIES = [
+  { id: "email-lifecycle", label: "Email & Lifecycle" },
+  { id: "ads", label: "Ads" },
+  { id: "ops-automation", label: "Ops & Automation" },
+  { id: "content-social", label: "Content & Social" },
+  { id: "sales-outbound", label: "Sales & Outbound" },
+  { id: "podcast-video", label: "Podcast & Video" },
+  { id: "finance-admin", label: "Finance & Admin" },
+] as const;
+export type WorkflowCategoryId = (typeof WORKFLOW_CATEGORIES)[number]["id"];
+const workflowCategoryIds = WORKFLOW_CATEGORIES.map((c) => c.id) as [WorkflowCategoryId, ...WorkflowCategoryId[]];
+
 /**
- * One workflow = one library page. Weekly automation appends a record here.
+ * One workflow = one library page. Add a file under src/content/workflows/.
  * The mapper turns it into an Entry so the hub card, detail page, SEO, sitemap
  * and llms.txt line all come from that one object.
  */
 export const workflowSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
+  source: z.enum(["tbg", "curated"]),
+  category: z.enum(workflowCategoryIds),
+  tags: z.array(z.string().min(2)).min(1),
+  sourceCredit: z.object({ name: z.string().min(2), url: z.string().url() }).optional(),
   /** Meta title without the brand suffix. Keep at 44 characters so the full title stays within 62. */
   title: z.string().min(10).max(44),
   description: z.string().min(120).max(158),
@@ -110,10 +131,12 @@ export const workflowSchema = z.object({
     href: z.string().regex(/^\//),
     label: z.string().min(2),
     text: z.string().min(20),
-  })).min(1),
+  })).default([]),
   faqs: z.array(faqSchema).min(4).max(6),
   related: relatedSchema.default({ services: [], industries: [], integrations: [], cases: [], guides: [], workflows: [] }),
   cta: z.object({ heading: z.string(), text: z.string() }).optional(),
-}).refine((w) => Boolean(w.prompt || w.steps), { message: "Each workflow needs a copyable prompt or actionable steps" });
+}).refine((w) => Boolean(w.prompt || w.steps), { message: "Each workflow needs a copyable prompt or actionable steps" })
+  .refine((w) => w.source !== "curated" || Boolean(w.sourceCredit), { message: "Curated workflows need a sourceCredit name and url" })
+  .refine((w) => w.source !== "tbg" || w.proof.length >= 1, { message: "TBG workflows need at least one internal proof link" });
 export type Workflow = z.infer<typeof workflowSchema>;
 export type WorkflowInput = z.input<typeof workflowSchema>;

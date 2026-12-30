@@ -62,12 +62,21 @@ export function workflowToEntry(w: Workflow): EntryInput {
       },
       {
         id: "proof",
-        heading: "Where this shows up on the site",
-        blocks: w.proof.map((p) => ({ type: "p" as const, text: `${p.text} [${p.label}](${p.href}).` })),
+        heading: w.source === "curated" ? "Source and related pages" : "Where this shows up on the site",
+        blocks: [
+          ...(w.sourceCredit
+            ? [{ type: "p" as const, text: `Curated from [${w.sourceCredit.name}](${w.sourceCredit.url}). This is not a TBG client build.` }]
+            : []),
+          ...w.proof.map((p) => ({ type: "p" as const, text: `${p.text} [${p.label}](${p.href}).` })),
+        ],
       },
     ],
     faqs: w.faqs,
     related: w.related,
+    source: w.source,
+    category: w.category,
+    tags: w.tags,
+    sourceCredit: w.sourceCredit,
     cta: w.cta ?? {
       heading: "Want this workflow built in your tools?",
       text: "Apply for a free Leak Review. We walk through how work moves through your team, where it stalls, and what to build first.",

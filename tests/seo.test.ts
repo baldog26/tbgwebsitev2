@@ -172,7 +172,10 @@ describe("workflow library", () => {
       expect(entry!.description).toBe(w.description);
       expect(entry!.sections.map((s) => s.id)).toEqual([...WORKFLOW_SECTION_IDS]);
       expect(Boolean(w.prompt || w.steps), w.slug).toBe(true);
-      expect(w.proof.length, w.slug).toBeGreaterThanOrEqual(1);
+      expect(w.source === "tbg" || w.source === "curated", w.slug).toBe(true);
+      expect(w.tags.length, w.slug).toBeGreaterThanOrEqual(1);
+      if (w.source === "tbg") expect(w.proof.length, w.slug).toBeGreaterThanOrEqual(1);
+      if (w.source === "curated") expect(w.sourceCredit?.url, w.slug).toMatch(/^https:\/\//);
       for (const p of w.proof) {
         expect(paths.has(p.href) || hubPaths.includes(p.href) || p.href === "/", `${w.slug} proof ${p.href}`).toBe(true);
       }
@@ -181,5 +184,34 @@ describe("workflow library", () => {
   it("includes the workflows hub and every workflow in the route list", () => {
     expect(paths.has("/workflows")).toBe(true);
     for (const e of entries("workflow")) expect(paths.has(entryPath(e)), e.slug).toBe(true);
+  });
+  it("keeps one data file per workflow, named after the slug", () => {
+    const dir = path.resolve(__dirname, "../src/content/workflows");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".ts") && f !== "index.ts");
+    expect(files.sort()).toEqual(workflowLibrary.map((w) => `${w.slug}.ts`).sort());
+  });
+  it("keeps sponsor and Workflow of the Week copy on workflows and newsletter only", () => {
+    const allowed = [
+      `${path.sep}workflows${path.sep}`,
+      `${path.sep}WorkflowLibrary.tsx`,
+      `${path.sep}WorkflowSponsorSlot.tsx`,
+      `${path.sep}WorkflowNewsletter.tsx`,
+      `${path.sep}newsletter${path.sep}page.tsx`,
+      `${path.sep}EntryTemplate.tsx`,
+    ];
+    const files: string[] = [];
+    const walk = (dir: string) => {
+      for (const f of readdirSync(dir)) {
+        const p = path.join(dir, f);
+        if (statSync(p).isDirectory()) walk(p);
+        else if (/\.(ts|tsx)$/.test(f)) files.push(p);
+      }
+    };
+    walk(path.resolve(__dirname, "../src"));
+    for (const f of files) {
+      const text = readFileSync(f, "utf8");
+      if (!/WorkflowSponsorSlot|Workflow of the Week|WorkflowNewsletter/.test(text)) continue;
+      expect(allowed.some((a) => f.includes(a)), f).toBe(true);
+    }
   });
 });

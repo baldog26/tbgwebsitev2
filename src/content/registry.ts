@@ -5,7 +5,7 @@ import { integrations } from "./integrations";
 import { cases } from "./cases";
 import { guides } from "./guides";
 import { locations } from "./locations";
-import { workflows as workflowRecords } from "./workflows";
+import { workflows as workflowRecords } from "./workflows/index";
 import { workflowToEntry } from "./workflowEntry";
 
 /** URL prefix per template. Changing one here changes every link, canonical and sitemap entry. */
@@ -49,7 +49,7 @@ function parseWorkflows(list: WorkflowInput[]): { records: Workflow[]; entries: 
 
 const parsedWorkflows = parseWorkflows(workflowRecords);
 
-/** Structured workflow records, in library order. Append to `workflows.ts` to add a page. */
+/** Structured workflow records, in library order. Add a file under `workflows/` to add a page. */
 export const workflowLibrary = parsedWorkflows.records;
 
 const byKind: Record<Kind, Entry[]> = {

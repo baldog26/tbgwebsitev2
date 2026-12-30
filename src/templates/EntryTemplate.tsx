@@ -8,6 +8,8 @@ import { LovableExpertBadge } from "@/design-system/components/LovableExpertBadg
 import { ContentSectionView, TableOfContents } from "@/design-system/components/Blocks";
 import { EntryGrid, StatRow } from "@/design-system/components/Cards";
 import { CTABand, CTAInline } from "@/design-system/components/CTACard";
+import { WorkflowNewsletter } from "@/design-system/components/WorkflowNewsletter";
+import { WorkflowSponsorSlot } from "@/design-system/components/WorkflowSponsorSlot";
 import { FAQ } from "@/design-system/components/FAQ";
 import { caseVisual } from "@/design-system/components/visuals/case-visuals";
 import { Arrow, ButtonLink, Container, Eyebrow, Heading, Section, Text } from "@/design-system/primitives";
@@ -63,10 +65,23 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
             <Heading level={1} size="display">{entry.h1}</Heading>
             <Text size="lg" className="mt-6">{entry.intro}</Text>
             {entry.client && <p className="mt-5 text-sm uppercase tracking-[0.16em] text-muted">{entry.client}</p>}
-            {isArticle && (
+            {entry.kind === "workflow" && entry.source === "tbg" && (
+              <p className="mt-5"><span className="rounded-full border border-line px-3 py-1 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-accent">Built by TBG</span></p>
+            )}
+            {entry.kind === "workflow" && entry.source === "curated" && entry.sourceCredit && (
+              <p className="mt-5 text-sm text-muted">
+                Curated workflow. Source: <a href={entry.sourceCredit.url} rel="noopener" className="underline underline-offset-4 hover:text-fg">{entry.sourceCredit.name}</a>
+              </p>
+            )}
+            {isArticle && entry.source !== "curated" && (
               <p className="mt-5 text-sm text-muted">
                 By <Link href="/about" className="underline underline-offset-4 hover:text-fg">{site.founder.name}</Link>
                 {" · "}Updated <time dateTime={entry.updated}>{new Date(`${entry.updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
+              </p>
+            )}
+            {entry.kind === "workflow" && entry.source === "curated" && (
+              <p className="mt-5 text-sm text-muted">
+                Updated <time dateTime={entry.updated}>{new Date(`${entry.updated}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
               </p>
             )}
             {entry.slug === "construction-hr-portal" && (
@@ -109,6 +124,12 @@ export function EntryTemplate({ entry, visual }: { entry: Entry; visual?: ReactN
             ))}
             {entry.disclosure && <p className="!mt-10 border-t border-line pt-5 text-sm !text-muted">{entry.disclosure}</p>}
             {(entry.kind === "guide" || entry.kind === "workflow") && <CTAInline variant="leak-review" src={`${src}-end`} />}
+            {entry.kind === "workflow" && (
+              <div className="mt-10 grid gap-6">
+                <WorkflowNewsletter src={`${src}-nl`} />
+                <WorkflowSponsorSlot placement="detail" />
+              </div>
+            )}
           </article>
         </Container>
       </Section>

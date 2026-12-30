@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { entries } from "@/content/registry";
 import { staticPages } from "@/content/pages";
 import { site } from "@/content/site";
@@ -42,7 +43,7 @@ export default async function NewsletterPage() {
           <Image src="/images/ops-and-om-logo.png" alt="Ops & Om" width={320} height={180} priority className="mx-auto mb-4 h-24 w-auto md:h-32" />
           <Eyebrow align="center">Ops &amp; Om newsletter</Eyebrow>
           <Heading level={1}>{p.h1}</Heading>
-          <Text size="lg" className="mx-auto mt-6">Weekly insights on operations, automation and AI adoption for founder-led companies. Every issue has one number to check against your own business and one prompt you can run that week.</Text>
+          <Text size="lg" className="mx-auto mt-6">Weekly insights on operations, automation and AI adoption for founder-led companies. Every issue has one number to check against your own business and one prompt you can run that week. Subscribers also get the Workflow of the Week from the <Link href="/workflows" className="text-accent underline underline-offset-4">Workflow Library</Link>.</Text>
           <div className="mx-auto mt-10 max-w-xl">
             <iframe src="https://embeds.beehiiv.com/7e5ad496-cb75-49dc-af46-556a04d90ab5?slim=true" height={52} title="Subscribe to Ops & Om" className="w-full border-0 bg-transparent" />
             <p className="mt-3 text-sm text-muted">Free. Unsubscribe anytime.</p>

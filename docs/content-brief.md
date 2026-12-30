@@ -97,8 +97,11 @@ Each page is an entry in `src/content/<kind>.ts` typed by `EntryInput` from `src
 | workflow | /workflows/founder-led-sales | founder-led sales workflow |
 | workflow | /workflows/wellness-front-desk | wellness front desk workflow |
 | workflow | /workflows/clickup-workspace | clickup workspace workflow |
+| workflow | /workflows/invoice-reminders | invoice reminder workflow |
+| workflow | /workflows/meeting-prep-brief | meeting prep brief workflow |
+| workflow | /workflows/weekly-ads-report | weekly ads report workflow |
 | location | /austin | ai automation consultant austin / business automation austin |
 
 Other pages you can link to: `/`, `/about`, `/how-it-works`, `/apply` (never link /apply in body copy; CTAs handle it), `/services`, `/industries`, `/integrations`, `/work`, `/guides`, `/workflows`, `/newsletter`, `/desk`, `/faq`.
 
-Workflows live in `src/content/workflows.ts` as structured records. Append one record to add a library page. Title max is 44 characters without the brand suffix.
+Workflows live as one file per entry in `src/content/workflows/`. Add a file and import it in `index.ts`. Set `source` to `tbg` or `curated`. Title max is 44 characters without the brand suffix.

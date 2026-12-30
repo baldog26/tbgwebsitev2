@@ -35,7 +35,7 @@ The route, canonical, breadcrumbs, schema, OG image, sitemap entry, llms.txt lin
 
 ### Adding a workflow
 
-Append one record to `src/content/workflows.ts`. Fill the structured fields: problem, how it runs, tools, a prompt or steps, one number to check, proof links, SEO fields, FAQs and related slugs. The mapper in `workflowEntry.ts` builds the `/workflows/[slug]` page. The hub card, sitemap, llms.txt line and tests pick it up from the registry. Keep `title` at 44 characters or fewer so the full title with the brand suffix stays within 62.
+Add one file under `src/content/workflows/`, then import it in `src/content/workflows/index.ts`. The format is documented in `src/content/workflows/README.md`. Set `source` to `tbg` or `curated`. Curated entries need a `sourceCredit` link. The mapper in `workflowEntry.ts` builds the `/workflows/[slug]` page. The hub card, sitemap, llms.txt line and tests pick it up from the registry. Keep `title` at 44 characters or fewer so the full title with the brand suffix stays within 62.
 
 ## Design system and Figma
 

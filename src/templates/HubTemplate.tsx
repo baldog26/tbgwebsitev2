@@ -10,10 +10,10 @@ import { itemListLd, JsonLd, webPageLd } from "@/lib/seo/jsonld";
 
 /** Hub pages (services, industries, integrations, work, guides, workflows): intro, every child card, FAQ, CTA. */
 export function HubTemplate({
-  path, name, title, description, eyebrow, h1, intro, items, faqs = [], ctaSrc, children, gridHeading,
+  path, name, title, description, eyebrow, h1, intro, items, faqs = [], ctaSrc, children, gridHeading, grid,
 }: {
   path: string; name: string; title: string; description: string; eyebrow: string; h1: string; intro: string;
-  items: Entry[]; faqs?: Faq[]; ctaSrc: string; children?: ReactNode; gridHeading: string;
+  items: Entry[]; faqs?: Faq[]; ctaSrc: string; children?: ReactNode; gridHeading: string; grid?: ReactNode;
 }) {
   return (
     <>
@@ -31,7 +31,7 @@ export function HubTemplate({
       <Section tone="dark-alt" spacing="lg" labelledBy="hub-grid">
         <Container>
           <Heading level={2} id="hub-grid" className="mb-10">{gridHeading}</Heading>
-          <EntryGrid items={items} />
+          {grid ?? <EntryGrid items={items} />}
         </Container>
       </Section>
       {children}
