@@ -2,6 +2,7 @@
 // Ported from the Lovable site (src/pages/Apply.tsx, components/leakReview/Questions.tsx, FitCalendar.tsx).
 // Behavior is unchanged: 10 steps, early exits, Turnstile, apply-submit edge function, Calendly for fits.
 import { useCallback, useEffect, useRef, useState } from "react";
+import posthog from "posthog-js";
 import { APPLICATION_STORE_KEY, calendlyUrl, earlyDecision, emptyAnswers, OPTIONS, stepError, validateApplication, type Answers, type ResultCard, type Route } from "@/lib/leakReview/application";
 import { invokeFunction } from "@/lib/leakReview/supabase";
 import { Button, cx } from "../../primitives";
@@ -104,7 +105,15 @@ function FitCalendar({ answers, utm, bookingNotes, sourceNotes }: { answers: Ans
     const script = document.createElement("script");
     script.src = "https://assets.calendly.com/assets/external/widget.js"; script.async = true; script.onload = mount;
     document.body.appendChild(script); mount();
-    return () => { cancelled = true; script.remove(); };
+    // Calendly posts a message when someone books, so the Leak Review booking shows up in PostHog.
+    const onMessage = (e: MessageEvent) => {
+      let host = "";
+      try { host = new URL(e.origin).hostname; } catch { return; }
+      if (!/(^|\.)calendly\.com$/.test(host)) return;
+      if ((e.data as { event?: string } | null)?.event === "calendly.event_scheduled") posthog.capture("leak_review_booked", { ...utm });
+    };
+    window.addEventListener("message", onMessage);
+    return () => { cancelled = true; script.remove(); window.removeEventListener("message", onMessage); };
   }, [answers, utm, bookingNotes, sourceNotes]);
   return <div ref={box} className="mt-8 h-[800px] w-full min-w-0" aria-label="Leak Review booking calendar" />;
 }
@@ -134,12 +143,17 @@ export function ApplyFlow() {
     const { data, error: err } = await invokeFunction<Outcome>("apply-submit", { action: "submit", answers: state.answers, src: state.src, mc: state.mc || undefined, utm: state.utm, turnstile_token: token, submission_key: state.submissionKey, access_token: state.accessToken });
     setBusy(false);
     if (!data?.id) { setError(err ?? "We couldn't save your application. Please try again."); setBotReset((v) => v + 1); return; }
+    // Link this visit to the applicant (email is the only stable id on a site with no login), then record the result.
+    const email = state.answers.email.trim().toLowerCase();
+    if (email) posthog.identify(email, { email, name: state.answers.name.trim(), business: state.answers.business.trim() });
+    posthog.capture("apply_submitted", { src: state.src, route: data.route, early_exit: pendingEarly, step: state.step, ...state.utm });
     setState((s) => ({ ...s, outcome: data }));
   };
   const next = () => {
     const issue = stepError(state.answers, state.step);
     if (issue) { setError(issue); return; }
     if (pendingEarly || state.step === 10) { void submit(); return; }
+    posthog.capture(state.step === 0 ? "apply_started" : "apply_step_completed", { step: state.step, src: state.src });
     setError(""); setState((s) => ({ ...s, step: s.step + 1 }));
   };
   const subscribe = async () => {
@@ -148,7 +162,7 @@ export function ApplyFlow() {
     const { data, error: err } = await invokeFunction<{ subscribed: boolean }>("apply-submit", { action: "subscribe", id: state.outcome.id, access_token: state.accessToken, newsletter_opt_in: true });
     setBusy(false);
     if (!data?.subscribed) setError(err ?? "Newsletter signup failed. Please try again.");
-    else setState((s) => ({ ...s, subscribed: true }));
+    else { posthog.capture("apply_newsletter_subscribed", { src: state.src }); setState((s) => ({ ...s, subscribed: true })); }
   };
   const firstName = state.answers.name.trim().split(/\s+/)[0];
   const o = state.outcome;

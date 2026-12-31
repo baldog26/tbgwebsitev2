@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useCallback, useId, useRef, useState, type FormEvent } from "react";
+import posthog from "posthog-js";
 import { Button } from "../../primitives";
 import { BotCheck } from "./BotCheck";
 
@@ -49,6 +50,9 @@ export function OptinForm({ list, src, submitLabel, next, consent, theme = "dark
       ok = result.success;
     } catch { ok = false; }
     if (!ok) { setError("Something went wrong. Please try again."); resetWidget(); setSending(false); return; }
+    // The server records "optin_submitted"; here we only tie this browser to the subscriber's email.
+    const address = email.trim().toLowerCase();
+    if (address) posthog.identify(address, { email: address, first_name: firstName.trim() });
     if (next) { router.push(next); return; }
     setDone(true); setSending(false);
   }
