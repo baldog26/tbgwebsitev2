@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <Container size="reading">
         <Breadcrumbs items={[{ name: "Privacy", path: staticPages.privacy.path }]} />
         <Heading level={1}>Privacy</Heading>
-        <p className="mt-3 text-sm text-muted">Last updated: December 31, 2026</p>
+        <p className="mt-3 text-sm text-muted">Last updated: January 1, 2027</p>
         <article className="prose-tbg mt-10">
           <h2>Who we are</h2>
           <p>This site is run by TBG (Baldomero Garza), a business systems practice. Questions about your information go to <a href="mailto:baldo@thebaldogarza.com">baldo@thebaldogarza.com</a>.</p>
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <h2>How we use it</h2>
           <p>To review your application, prepare for your call, send what you asked for and reply when you write back or book a call. When you sign up for a guide or the newsletter, we add your email to Ops &amp; Om through Beehiiv. You can unsubscribe anytime. We don&apos;t sell your information.</p>
           <h2>Site analytics</h2>
-          <p>We use Google Analytics to measure visits, the pages people read and where they came from, and Microsoft Clarity for session analytics, which records clicks, scrolls and page interactions. We also use PostHog to see how people move through the site, which pages lead to a sign-up or an application, and recordings of visits with what you type in forms hidden. When you apply or sign up, we connect that visit to the email you gave us, so we know which pages helped. All of this helps us improve the site.</p>
+          <p>We use Google Analytics to measure visits, the pages people read and where they came from. We also use PostHog to see how people move through the site, which pages lead to a sign-up or an application, and recordings of visits with what you type in forms hidden. When you apply or sign up, we connect that visit to the email you gave us, so we know which pages helped. All of this helps us improve the site.</p>
           <h2>Who helps us run this</h2>
           <ul>
             <li><em>Vercel</em> hosts this website.</li>
@@ -39,7 +39,6 @@ export default function PrivacyPage() {
             <li><em>Anthropic</em> wrote the personal part of earlier Business Leak Finder plans. Anthropic says it doesn&apos;t use inputs and outputs from its commercial API to train its models by default.</li>
             <li><em>Beehiiv</em> handles Ops &amp; Om sign-ups, welcome emails, newsletter delivery and the newsletter archive.</li>
             <li><em>Google Analytics</em> measures site traffic.</li>
-            <li><em>Microsoft Clarity</em> records session interactions for site analytics.</li>
             <li><em>PostHog</em> runs product analytics and session recordings for the site.</li>
             <li><em>Cloudflare</em> runs a quick bot check on our forms.</li>
             <li><em>Calendly</em> handles Leak Review booking.</li>
